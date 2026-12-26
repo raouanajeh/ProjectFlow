@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/ProjectController.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/NotificationController.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/TaskController.java">
+<error line="40" column="31" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 8)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/DashboardController.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/UserController.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/AuthController.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/CorsProperties.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/JwtProperties.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/OpenApiConfig.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/NotificationService.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java">
+<error line="44" column="5" severity="warning" message="La complexité cyclomatique de la classe est de 26 alors que le maximum autorisé est de 10." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="44" column="5" severity="warning" message="La méthode getDashboard contient 97 lignes alors que le maximum autorisé est de 40." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="89" column="78" severity="warning" message="&apos;7&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="99" column="80" severity="warning" message="&apos;100.0&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="103" column="45" severity="warning" message="&apos;5&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/UserService.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ProjectService.java">
+<error line="47" column="12" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 6)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="191" column="52" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="191" column="79" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="249" column="65" severity="warning" message="&apos;100.0&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java">
+<error line="1" severity="warning" message="Le fichier contient 432 lignes alors que le maximum autorisé est de 400." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="47" column="12" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 6)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="61" column="5" severity="warning" message="La complexité cyclomatique de la classe est de 38 alors que le maximum autorisé est de 10." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="61" column="5" severity="warning" message="La méthode searchTasks contient 86 lignes alors que le maximum autorisé est de 40." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="62" column="31" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 8)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="160" column="5" severity="warning" message="La complexité cyclomatique de la classe est de 15 alors que le maximum autorisé est de 10." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="160" column="5" severity="warning" message="La méthode createTask contient 51 lignes alors que le maximum autorisé est de 40." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="161" column="25" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 7)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="205" column="56" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="205" column="83" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="214" column="5" severity="warning" message="La complexité cyclomatique de la classe est de 16 alors que le maximum autorisé est de 10." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="214" column="5" severity="warning" message="La méthode updateTask contient 52 lignes alors que le maximum autorisé est de 40." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="215" column="25" severity="warning" message="La méthode ou le constructeur a plus de 5 paramètres (trouvé 7)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="259" column="60" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="259" column="87" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="298" column="56" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="298" column="83" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="312" column="5" severity="warning" message="La complexité cyclomatique de la classe est de 15 alors que le maximum autorisé est de 10." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="312" column="5" severity="warning" message="La méthode changeStatus contient 51 lignes alors que le maximum autorisé est de 40." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="356" column="56" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="356" column="83" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="401" column="5" severity="warning" message="Le nombre de return est de 5 alors que le maximum méthodes non-nulles/lambdas 3." source="com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck"/>
+<error line="404" column="24" severity="warning" message="&apos;4&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="406" column="24" severity="warning" message="&apos;3&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ActivityLogger.java">
+<error line="23" column="56" severity="warning" message="&apos;500&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="23" column="87" severity="warning" message="&apos;497&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/AuthService.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/SecurityConfig.java">
+<error line="77" column="33" severity="warning" message="&apos;3600L&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/CurrentUserService.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JwtService.java">
+<error line="57" column="36" severity="warning" message="&apos;60&apos; devrait être défini comme une constante." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/mapper/UserMapper.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/LoginRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/AuthResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/MemberResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/AddMemberRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/TaskResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/UpdateTaskStatusRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/AssignTaskRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/TaskRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/dashboard/ActivityResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/dashboard/DashboardResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UserSummary.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateStatusRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateRoleRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/ChangePasswordRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UserResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateProfileRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/notification/NotificationResponse.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/NotificationRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/UserRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/TaskRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ActivityRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ProjectRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ProjectMemberRepository.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ConflictException.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/BusinessRuleException.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ForbiddenOperationException.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ApiError.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ResourceNotFoundException.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/ValidDateRange.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/DateRangeValidator.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/PasswordPolicy.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/DateRange.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/ProjectFlowApplication.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/User.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Notification.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/NotificationType.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ProjectStatus.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Activity.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Project.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ProjectMember.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/TaskStatus.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ActivityType.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Role.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Task.java">
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/TaskPriority.java">
+</file>
+</checkstyle>

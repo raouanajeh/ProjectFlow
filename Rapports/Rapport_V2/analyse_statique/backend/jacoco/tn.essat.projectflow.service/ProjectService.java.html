@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">ProjectService.java</span></div><h1>ProjectService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.util.List;
+import java.util.function.Predicate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.common.TextUtils;
+import tn.essat.projectflow.dto.project.ProjectRequest;
+import tn.essat.projectflow.dto.project.ProjectResponse;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.mapper.ProjectMapper;
+import tn.essat.projectflow.repository.ProjectRepository;
+import tn.essat.projectflow.security.ProjectAccessPolicy;
+
+/** Gestion du cycle de vie des projets (création, modification, archivage, suppression). */
+@Service
+@Transactional
+public class ProjectService {
+
+    private static final String MANAGE_DENIED = &quot;Vous ne pouvez pas modifier ce projet&quot;;
+
+    private final ProjectRepository projectRepository;
+    private final ProjectAccessPolicy accessPolicy;
+    private final ProjectEventPublisher events;
+    private final ProjectMapper projectMapper;
+
+    public ProjectService(ProjectRepository projectRepository, ProjectAccessPolicy accessPolicy,
+<span class="fc" id="L31">                          ProjectEventPublisher events, ProjectMapper projectMapper) {</span>
+<span class="fc" id="L32">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L33">        this.accessPolicy = accessPolicy;</span>
+<span class="fc" id="L34">        this.events = events;</span>
+<span class="fc" id="L35">        this.projectMapper = projectMapper;</span>
+<span class="fc" id="L36">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;ProjectResponse&gt; listProjects(String search, ProjectStatus status) {
+<span class="fc bfc" id="L40" title="All 4 branches covered.">        Predicate&lt;Project&gt; matchesStatus = project -&gt; status == null || project.getStatus() == status;</span>
+<span class="pc bpc" id="L41" title="1 of 4 branches missed.">        Predicate&lt;Project&gt; matchesSearch = project -&gt; search == null || search.isBlank()</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">                || TextUtils.containsIgnoreCase(project.getName(), search.trim());</span>
+<span class="fc" id="L43">        return accessPolicy.visibleProjects(accessPolicy.currentUser()).stream()</span>
+<span class="fc" id="L44">                .filter(matchesStatus.and(matchesSearch))</span>
+<span class="fc" id="L45">                .map(projectMapper::toResponse)</span>
+<span class="fc" id="L46">                .toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public ProjectResponse getProject(Long id) {
+<span class="fc" id="L51">        return projectMapper.toResponse(accessPolicy.loadViewable(id));</span>
+    }
+
+    public ProjectResponse createProject(ProjectRequest request) {
+<span class="fc" id="L55">        User actor = accessPolicy.currentUser();</span>
+<span class="fc" id="L56">        accessPolicy.requireProjectCreator(actor);</span>
+<span class="fc" id="L57">        Project project = new Project();</span>
+<span class="fc" id="L58">        project.setOwner(actor);</span>
+<span class="fc" id="L59">        applyDetails(project, request);</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        project.setStatus(request.status() == null ? ProjectStatus.ACTIVE : request.status());</span>
+<span class="fc" id="L61">        Project saved = projectRepository.save(project);</span>
+<span class="fc" id="L62">        events.created(saved, actor);</span>
+<span class="fc" id="L63">        return projectMapper.toResponse(saved);</span>
+    }
+
+    public ProjectResponse updateProject(Long id, ProjectRequest request) {
+<span class="fc" id="L67">        Project project = accessPolicy.loadManageable(id, MANAGE_DENIED);</span>
+<span class="fc" id="L68">        applyDetails(project, request);</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (request.status() != null) {</span>
+<span class="fc" id="L70">            project.setStatus(request.status());</span>
+        }
+<span class="fc" id="L72">        events.updated(project, accessPolicy.currentUser());</span>
+<span class="fc" id="L73">        return projectMapper.toResponse(project);</span>
+    }
+
+    public ProjectResponse archiveProject(Long id) {
+<span class="fc" id="L77">        Project project = accessPolicy.loadManageable(id, &quot;Vous ne pouvez pas archiver ce projet&quot;);</span>
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        if (project.isArchived()) {</span>
+<span class="fc" id="L79">            throw new BusinessRuleException(&quot;Le projet est déjà archivé&quot;);</span>
+        }
+<span class="fc" id="L81">        project.setStatus(ProjectStatus.ARCHIVED);</span>
+<span class="fc" id="L82">        events.archived(project, accessPolicy.currentUser());</span>
+<span class="fc" id="L83">        return projectMapper.toResponse(project);</span>
+    }
+
+    public void deleteProject(Long id) {
+<span class="fc" id="L87">        Project project = accessPolicy.loadManageable(id, &quot;Vous ne pouvez pas supprimer ce projet&quot;);</span>
+<span class="fc" id="L88">        projectRepository.delete(project);</span>
+<span class="fc" id="L89">        events.deleted(project.getName(), accessPolicy.currentUser());</span>
+<span class="fc" id="L90">    }</span>
+
+    private static void applyDetails(Project project, ProjectRequest request) {
+<span class="fc" id="L93">        project.setName(request.name().trim());</span>
+<span class="fc" id="L94">        project.setDescription(request.description());</span>
+<span class="fc" id="L95">        project.setStartDate(request.startDate());</span>
+<span class="fc" id="L96">        project.setDeadline(request.deadline());</span>
+<span class="fc" id="L97">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

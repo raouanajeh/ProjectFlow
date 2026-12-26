@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectAccessPolicy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.security</a> &gt; <span class="el_source">ProjectAccessPolicy.java</span></div><h1>ProjectAccessPolicy.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.security;
+
+import java.util.List;
+import org.springframework.stereotype.Component;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.Role;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.ForbiddenOperationException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.repository.ProjectRepository;
+
+/**
+ * Règles d'accès aux projets et aux tâches, regroupées en un seul endroit
+ * (elles étaient recopiées dans plusieurs services en v1).
+ */
+@Component
+public class ProjectAccessPolicy {
+
+    private final CurrentUserService currentUserService;
+    private final ProjectRepository projectRepository;
+
+<span class="fc" id="L24">    public ProjectAccessPolicy(CurrentUserService currentUserService, ProjectRepository projectRepository) {</span>
+<span class="fc" id="L25">        this.currentUserService = currentUserService;</span>
+<span class="fc" id="L26">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L27">    }</span>
+
+    public User currentUser() {
+<span class="fc" id="L30">        return currentUserService.getCurrentUser();</span>
+    }
+
+    public boolean canView(User user, Project project) {
+<span class="fc bfc" id="L34" title="All 4 branches covered.">        return user.hasRole(Role.ADMIN) || project.acceptsAssignee(user);</span>
+    }
+
+    public boolean canManage(User user, Project project) {
+<span class="fc bfc" id="L38" title="All 6 branches covered.">        return user.hasRole(Role.ADMIN) || (user.hasRole(Role.PROJECT_MANAGER) &amp;&amp; project.isOwnedBy(user));</span>
+    }
+
+    /** Projets visibles par l'utilisateur : tous pour l'administrateur, sinon ceux dont il est responsable ou membre. */
+    public List&lt;Project&gt; visibleProjects(User user) {
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">        if (user.hasRole(Role.ADMIN)) {</span>
+<span class="nc" id="L44">            return projectRepository.findAllByOrderByCreatedAtDesc();</span>
+        }
+<span class="fc" id="L46">        return projectRepository.findVisibleForUser(user.getId());</span>
+    }
+
+    /** Charge un projet et vérifie que l'utilisateur connecté peut le consulter. */
+    public Project loadViewable(Long projectId) {
+<span class="fc" id="L51">        Project project = findProject(projectId);</span>
+<span class="fc" id="L52">        requireView(currentUser(), project, &quot;Vous n'avez pas accès à ce projet&quot;);</span>
+<span class="fc" id="L53">        return project;</span>
+    }
+
+    /** Charge un projet et vérifie que l'utilisateur connecté peut le gérer. */
+    public Project loadManageable(Long projectId, String deniedMessage) {
+<span class="fc" id="L58">        Project project = findProject(projectId);</span>
+<span class="fc" id="L59">        requireManage(currentUser(), project, deniedMessage);</span>
+<span class="fc" id="L60">        return project;</span>
+    }
+
+    public void requireView(User user, Project project, String deniedMessage) {
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (!canView(user, project)) {</span>
+<span class="fc" id="L65">            throw new ForbiddenOperationException(deniedMessage);</span>
+        }
+<span class="fc" id="L67">    }</span>
+
+    public void requireManage(User user, Project project, String deniedMessage) {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (!canManage(user, project)) {</span>
+<span class="fc" id="L71">            throw new ForbiddenOperationException(deniedMessage);</span>
+        }
+<span class="fc" id="L73">    }</span>
+
+    public void requireProjectCreator(User user) {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (user.hasRole(Role.TEAM_MEMBER)) {</span>
+<span class="fc" id="L77">            throw new ForbiddenOperationException(&quot;Seuls les responsables de projet peuvent créer un projet&quot;);</span>
+        }
+<span class="fc" id="L79">    }</span>
+
+    /** Le responsable du projet ou le membre affecté peuvent changer le statut d'une tâche. */
+    public void requireStatusParticipant(User user, Task task) {
+<span class="fc bfc" id="L83" title="All 4 branches covered.">        if (!canManage(user, task.getProject()) &amp;&amp; !task.isAssignedTo(user)) {</span>
+<span class="fc" id="L84">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas modifier le statut de cette tâche&quot;);</span>
+        }
+<span class="fc" id="L86">    }</span>
+
+    /** Certains statuts (DONE) exigent la validation du responsable du projet. */
+    public void requireApproval(User user, Task task, TaskStatus target) {
+<span class="fc bfc" id="L90" title="All 4 branches covered.">        if (target.requiresManagerApproval() &amp;&amp; !canManage(user, task.getProject())) {</span>
+<span class="fc" id="L91">            throw new ForbiddenOperationException(</span>
+                    &quot;Seul le responsable du projet peut valider une tâche (statut DONE)&quot;);
+        }
+<span class="fc" id="L94">    }</span>
+
+    private Project findProject(Long id) {
+<span class="fc" id="L97">        return projectRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Projet&quot;, id));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

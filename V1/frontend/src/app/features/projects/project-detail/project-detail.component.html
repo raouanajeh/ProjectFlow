@@ -1,0 +1,97 @@
+<a mat-button routerLink="/projects" class="back"><mat-icon>arrow_back</mat-icon> Projets</a>
+
+@if (loading()) {
+  <app-loading-state label="Chargement du projet…" />
+} @else if (error()) {
+  <app-empty-state icon="error" title="Projet indisponible" [message]="error()!">
+    <a mat-stroked-button routerLink="/projects">Retour aux projets</a>
+  </app-empty-state>
+} @else if (project(); as p) {
+  <header class="detail-header">
+    <div>
+      <div class="chips">
+        <span class="chip" [class]="'chip p-' + p.status.toLowerCase()">{{ projectStatusLabel(p.status) }}</span>
+        @if (p.overdue) { <span class="chip overdue">Date limite dépassée</span> }
+      </div>
+      <h1>{{ p.name }}</h1>
+      <p class="muted">{{ p.description || 'Aucune description' }}</p>
+    </div>
+    @if (canManage()) {
+      <div class="actions">
+        <button mat-flat-button (click)="createTask(p)" [disabled]="p.status === 'ARCHIVED'"><mat-icon>add_task</mat-icon> Nouvelle tâche</button>
+        <button mat-stroked-button (click)="edit(p)"><mat-icon>edit</mat-icon> Modifier</button>
+        <button mat-icon-button [matMenuTriggerFor]="more" aria-label="Plus d'actions"><mat-icon>more_vert</mat-icon></button>
+        <mat-menu #more="matMenu">
+          <button mat-menu-item (click)="archive(p)" [disabled]="p.status === 'ARCHIVED'"><mat-icon>archive</mat-icon> Archiver</button>
+          <button mat-menu-item (click)="remove(p)"><mat-icon>delete</mat-icon> Supprimer</button>
+        </mat-menu>
+      </div>
+    }
+  </header>
+
+  <section class="summary">
+    <div class="card info">
+      <div><span class="muted">Responsable</span><strong>{{ p.owner.fullName }}</strong></div>
+      <div><span class="muted">Début</span><strong>{{ p.startDate | date: 'dd/MM/yyyy' }}</strong></div>
+      <div><span class="muted">Date limite</span><strong>{{ p.deadline | date: 'dd/MM/yyyy' }}</strong></div>
+      <div><span class="muted">Tâches</span><strong>{{ p.completedTaskCount }} / {{ p.taskCount }}</strong></div>
+    </div>
+    <div class="card">
+      <div class="progress-head"><span>Progression</span><strong>{{ p.progress }}%</strong></div>
+      <div class="progress-track"><div class="progress-fill" [style.width.%]="p.progress"></div></div>
+      <a mat-button [routerLink]="['/kanban']" [queryParams]="{ projectId: p.id }"><mat-icon>view_kanban</mat-icon> Voir le Kanban</a>
+    </div>
+  </section>
+
+  <section class="columns">
+    <div class="card">
+      <div class="section-head">
+        <h2>Tâches ({{ tasks().length }})</h2>
+        <a mat-button [routerLink]="['/tasks']" [queryParams]="{ projectId: p.id }">Tout voir</a>
+      </div>
+      @for (task of tasks(); track task.id) {
+        <div class="task-row">
+          <span class="chip" [class]="'chip status-' + task.status.toLowerCase()">{{ statusLabel(task.status) }}</span>
+          <span class="title">{{ task.title }}</span>
+          <span class="chip" [class]="'chip priority-' + task.priority.toLowerCase()">{{ priorityLabel(task.priority) }}</span>
+          <span class="due" [class.overdue]="task.overdue">{{ task.dueDate ? (task.dueDate | date: 'dd/MM') : '—' }}</span>
+          @if (task.assignee) {
+            <app-user-avatar [name]="task.assignee.fullName" [size]="26" />
+          } @else {
+            <mat-icon class="muted" matTooltip="Non affectée">person_off</mat-icon>
+          }
+        </div>
+      } @empty {
+        <p class="muted">Aucune tâche dans ce projet.</p>
+      }
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <h2>Membres ({{ p.members.length + 1 }})</h2>
+        @if (canManage()) {
+          <button mat-button (click)="addMember(p)"><mat-icon>person_add</mat-icon> Ajouter</button>
+        }
+      </div>
+      <div class="member">
+        <app-user-avatar [name]="p.owner.fullName" />
+        <div><strong>{{ p.owner.fullName }}</strong><small class="muted">Responsable du projet</small></div>
+      </div>
+      @for (member of p.members; track member.userId) {
+        <div class="member">
+          <app-user-avatar [name]="member.fullName" />
+          <div>
+            <strong>{{ member.fullName }}</strong>
+            <small class="muted">{{ member.jobTitle ?? member.email }} · {{ member.assignedTaskCount }} tâche(s)</small>
+          </div>
+          @if (canManage()) {
+            <button mat-icon-button (click)="removeMember(p, member.userId, member.fullName)" matTooltip="Retirer du projet"
+              [attr.aria-label]="'Retirer ' + member.fullName">
+              <mat-icon>person_remove</mat-icon>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </section>
+}

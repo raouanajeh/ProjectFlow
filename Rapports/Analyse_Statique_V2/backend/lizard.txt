@@ -1,0 +1,434 @@
+======================================================
+  NLOC    CCN   token  PARAM  length   NS   location  
+------------------------------------------------------
+       4      1     22      2       4     0 ProjectController::ProjectController@35-38@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       4      1     34      2       4     0 ProjectController::list@42-45@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     17      1       3     0 ProjectController::get@48-50@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     19      1       3     0 ProjectController::create@55-57@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     26      2       3     0 ProjectController::update@60-62@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     17      1       3     0 ProjectController::archive@66-68@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     16      1       3     0 ProjectController::delete@72-74@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     17      1       3     0 ProjectController::members@77-79@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     30      2       3     0 ProjectController::addMember@84-86@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     23      2       3     0 ProjectController::removeMember@90-92@src/main/java/tn/essat/projectflow/controller/ProjectController.java
+       3      1     13      1       3     0 NotificationController::NotificationController@23-25@src/main/java/tn/essat/projectflow/controller/NotificationController.java
+       3      1     12      0       3     0 NotificationController::list@28-30@src/main/java/tn/essat/projectflow/controller/NotificationController.java
+       3      1     19      0       3     0 NotificationController::unreadCount@33-35@src/main/java/tn/essat/projectflow/controller/NotificationController.java
+       3      1     17      1       3     0 NotificationController::markAsRead@38-40@src/main/java/tn/essat/projectflow/controller/NotificationController.java
+       3      1     11      0       3     0 NotificationController::markAllAsRead@44-46@src/main/java/tn/essat/projectflow/controller/NotificationController.java
+       6      1     31      3       6     0 TaskController::TaskController@38-43@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     19      1       3     0 TaskController::search@47-49@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     17      1       3     0 TaskController::get@52-54@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     19      1       3     0 TaskController::create@59-61@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     26      2       3     0 TaskController::update@64-66@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     30      2       3     0 TaskController::changeStatus@70-72@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     28      2       3     0 TaskController::assign@76-78@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     16      1       3     0 TaskController::delete@82-84@src/main/java/tn/essat/projectflow/controller/TaskController.java
+       3      1     13      1       3     0 DashboardController::DashboardController@18-20@src/main/java/tn/essat/projectflow/controller/DashboardController.java
+       3      1     12      0       3     0 DashboardController::get@24-26@src/main/java/tn/essat/projectflow/controller/DashboardController.java
+       3      1     13      1       3     0 UserController::UserController@34-36@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     22      1       3     0 UserController::list@40-42@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     17      1       3     0 UserController::get@45-47@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     19      1       3     0 UserController::create@53-55@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     30      2       3     0 UserController::updateRole@60-62@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     30      2       3     0 UserController::updateStatus@67-69@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     12      0       3     0 UserController::me@72-74@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     19      1       3     0 UserController::updateProfile@78-80@src/main/java/tn/essat/projectflow/controller/UserController.java
+       3      1     18      1       3     0 UserController::changePassword@85-87@src/main/java/tn/essat/projectflow/controller/UserController.java
+       4      1     22      2       4     0 AuthController::AuthController@28-31@src/main/java/tn/essat/projectflow/controller/AuthController.java
+       3      1     19      1       3     0 AuthController::register@36-38@src/main/java/tn/essat/projectflow/controller/AuthController.java
+       3      1     19      1       3     0 AuthController::login@42-44@src/main/java/tn/essat/projectflow/controller/AuthController.java
+       3      1     12      0       3     0 AuthController::me@48-50@src/main/java/tn/essat/projectflow/controller/AuthController.java
+       2      1      5      0       2     0 TextUtils::TextUtils@10-11@src/main/java/tn/essat/projectflow/common/TextUtils.java
+       6      3     47      2       6     1 TextUtils::abbreviate@14-19@src/main/java/tn/essat/projectflow/common/TextUtils.java
+       3      2     36      2       3     0 TextUtils::containsIgnoreCase@22-24@src/main/java/tn/essat/projectflow/common/TextUtils.java
+       2      1      5      0       2     0 Percentages::Percentages@8-9@src/main/java/tn/essat/projectflow/common/Percentages.java
+       6      2     36      2       6     1 Percentages::of@11-16@src/main/java/tn/essat/projectflow/common/Percentages.java
+      12      1     84      0      12     0 OpenApiConfig::projectFlowOpenApi@18-29@src/main/java/tn/essat/projectflow/config/OpenApiConfig.java
+       3      1     12      0       3     0 ClockConfig::clock@12-14@src/main/java/tn/essat/projectflow/config/ClockConfig.java
+       3      1     13      1       3     0 DatabaseNotificationPublisher::DatabaseNotificationPublisher@17-19@src/main/java/tn/essat/projectflow/service/impl/DatabaseNotificationPublisher.java
+       8      1     68      4       8     0 DatabaseNotificationPublisher::publish@22-29@src/main/java/tn/essat/projectflow/service/impl/DatabaseNotificationPublisher.java
+       3      1     13      1       3     0 DatabaseActivityRecorder::DatabaseActivityRecorder@18-20@src/main/java/tn/essat/projectflow/service/impl/DatabaseActivityRecorder.java
+       8      1     68      4       8     0 DatabaseActivityRecorder::record@23-30@src/main/java/tn/essat/projectflow/service/impl/DatabaseActivityRecorder.java
+       7      1     40      4       7     0 TaskStatisticsService::TaskStatisticsService@29-35@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       6      2     39      1       6     1 TaskStatisticsService::countOverdue@37-42@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       6      2     40      2       6     1 TaskStatisticsService::countOpenAssignedTo@44-49@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       8      2     76      1       8     1 TaskStatisticsService::countByStatus@51-58@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       8      2     76      1       8     1 TaskStatisticsService::countByPriority@60-67@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       9      2     87      1       9     1 TaskStatisticsService::upcomingDeadlines@70-78@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       3      1     13      0       3     0 TaskStatisticsService::today@80-82@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       7      2     52      2       7     1 TaskStatisticsService::zeroes@84-90@src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+       4      1     22      2       4     0 UserAccountFactory::UserAccountFactory@18-21@src/main/java/tn/essat/projectflow/service/UserAccountFactory.java
+      14      2    136      1      14     1 UserAccountFactory::create@23-36@src/main/java/tn/essat/projectflow/service/UserAccountFactory.java
+       4      1     22      2       4     0 ProjectEventPublisher::ProjectEventPublisher@16-19@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       3      1     32      2       3     0 ProjectEventPublisher::created@21-23@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       3      1     32      2       3     0 ProjectEventPublisher::updated@25-27@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       3      1     32      2       3     0 ProjectEventPublisher::archived@29-31@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       4      1     35      2       4     0 ProjectEventPublisher::deleted@34-37@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       6      1     79      3       6     0 ProjectEventPublisher::memberAdded@39-44@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       4      1     50      3       4     0 ProjectEventPublisher::memberRemoved@46-49@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       3      1     34      3       3     0 ProjectEventPublisher::describe@51-53@src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+       6      1     31      3       6     0 NotificationService::NotificationService@21-26@src/main/java/tn/essat/projectflow/service/NotificationService.java
+       5      1     32      0       5     0 NotificationService::listMine@29-33@src/main/java/tn/essat/projectflow/service/NotificationService.java
+       3      1     17      0       3     0 NotificationService::countUnread@36-38@src/main/java/tn/essat/projectflow/service/NotificationService.java
+       7      1     51      1       7     0 NotificationService::markAsRead@41-47@src/main/java/tn/essat/projectflow/service/NotificationService.java
+       4      1     23      0       4     0 NotificationService::markAllAsRead@50-53@src/main/java/tn/essat/projectflow/service/NotificationService.java
+       9      1     49      5       9     0 DashboardService::DashboardService@32-40@src/main/java/tn/essat/projectflow/service/DashboardService.java
+      14      1    226      0      14     0 DashboardService::getDashboard@42-55@src/main/java/tn/essat/projectflow/service/DashboardService.java
+      11      3    130      2      11     1 DashboardService::recentActivities@58-68@src/main/java/tn/essat/projectflow/service/DashboardService.java
+       9      1     49      5       9     0 UserService::UserService@30-38@src/main/java/tn/essat/projectflow/service/UserService.java
+       3      1     17      0       3     0 UserService::getCurrentProfile@41-43@src/main/java/tn/essat/projectflow/service/UserService.java
+       7      3     69      1       7     0 UserService::listUsers@46-52@src/main/java/tn/essat/projectflow/service/UserService.java
+       3      1     18      1       3     0 UserService::getUser@55-57@src/main/java/tn/essat/projectflow/service/UserService.java
+       7      1     65      1       7     0 UserService::updateProfile@60-66@src/main/java/tn/essat/projectflow/service/UserService.java
+       7      2     61      1       7     1 UserService::changePassword@69-75@src/main/java/tn/essat/projectflow/service/UserService.java
+       3      1     24      1       3     0 UserService::createUser@78-80@src/main/java/tn/essat/projectflow/service/UserService.java
+       8      2     59      2       8     1 UserService::updateRole@83-90@src/main/java/tn/essat/projectflow/service/UserService.java
+       8      2     59      2       8     1 UserService::updateStatus@93-100@src/main/java/tn/essat/projectflow/service/UserService.java
+       3      1     29      1       3     0 UserService::findUser@102-104@src/main/java/tn/essat/projectflow/service/UserService.java
+       4      2     47      2       4     0 UserService::matches@106-109@src/main/java/tn/essat/projectflow/service/UserService.java
+       7      1     40      4       7     0 ProjectService::ProjectService@30-36@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       9      4    102      2       9     0 ProjectService::listProjects@39-47@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       3      1     20      1       3     0 ProjectService::getProject@50-52@src/main/java/tn/essat/projectflow/service/ProjectService.java
+      11      2     95      1      11     0 ProjectService::createProject@54-64@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       9      2     73      2       9     1 ProjectService::updateProject@66-74@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       9      2     66      1       9     1 ProjectService::archiveProject@76-84@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       5      1     43      1       5     0 ProjectService::deleteProject@86-90@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       6      1     58      2       6     0 ProjectService::applyDetails@92-97@src/main/java/tn/essat/projectflow/service/ProjectService.java
+       8      1     49      5       8     0 TaskWorkflowService::TaskWorkflowService@26-33@src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java
+      12      2    101      2      12     1 TaskWorkflowService::assign@36-47@src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java
+      16      3    132      2      16     1 TaskWorkflowService::changeStatus@49-64@src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java
+       3      1     29      1       3     0 TaskWorkflowService::findTask@66-68@src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java
+       8      1     49      5       8     0 TaskCommandService::TaskCommandService@30-37@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+      21      3    218      1      23     0 TaskCommandService::create@39-61@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+      19      4    183      2      20     1 TaskCommandService::update@63-82@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       8      1     70      1       8     0 TaskCommandService::delete@84-91@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       8      4     77      3       8     1 TaskCommandService::reassign@94-101@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       3      1     29      1       3     0 TaskCommandService::findTask@103-105@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       5      2     24      1       5     1 TaskCommandService::requireNotArchived@107-111@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       5      3     36      2       5     1 TaskCommandService::requireDueDateWithinProject@113-117@src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+       3      1     13      1       3     0 AssigneeResolver::AssigneeResolver@16-18@src/main/java/tn/essat/projectflow/service/AssigneeResolver.java
+      14      4     85      2      14     1 AssigneeResolver::resolve@21-34@src/main/java/tn/essat/projectflow/service/AssigneeResolver.java
+       7      1     40      4       7     0 TaskQueryService::TaskQueryService@34-40@src/main/java/tn/essat/projectflow/service/TaskQueryService.java
+      13      2     98      1      13     1 TaskQueryService::search@42-54@src/main/java/tn/essat/projectflow/service/TaskQueryService.java
+       5      1     58      1       5     0 TaskQueryService::getTask@56-60@src/main/java/tn/essat/projectflow/service/TaskQueryService.java
+       4      1     22      2       4     0 TaskEventPublisher::TaskEventPublisher@20-23@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       4      1     37      2       4     0 TaskEventPublisher::created@25-28@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       4      1     37      2       4     0 TaskEventPublisher::updated@30-33@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       4      1     37      2       4     0 TaskEventPublisher::deleted@35-38@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       5      1     54      2       5     0 TaskEventPublisher::assigned@40-44@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       4      1     37      2       4     0 TaskEventPublisher::unassigned@46-49@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       9      3     81      2       9     1 TaskEventPublisher::notifyAssignee@52-60@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       9      3    120      4       9     1 TaskEventPublisher::statusChanged@63-71@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       3      1     33      4       3     0 TaskEventPublisher::record@73-75@src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+       8      1     49      5       8     0 AuthService::AuthService@27-34@src/main/java/tn/essat/projectflow/service/AuthService.java
+       3      1     22      1       3     0 AuthService::register@37-39@src/main/java/tn/essat/projectflow/service/AuthService.java
+       7      1     71      1       7     0 AuthService::login@42-48@src/main/java/tn/essat/projectflow/service/AuthService.java
+       4      1     43      1       4     0 AuthService::buildResponse@50-53@src/main/java/tn/essat/projectflow/service/AuthService.java
+       9      1     49      5       9     0 ProjectMemberService::ProjectMemberService@31-39@src/main/java/tn/essat/projectflow/service/ProjectMemberService.java
+       4      1     46      1       4     0 ProjectMemberService::listMembers@42-45@src/main/java/tn/essat/projectflow/service/ProjectMemberService.java
+      16      3    134      2      16     1 ProjectMemberService::addMember@47-62@src/main/java/tn/essat/projectflow/service/ProjectMemberService.java
+      10      1    116      2      10     0 ProjectMemberService::removeMember@65-74@src/main/java/tn/essat/projectflow/service/ProjectMemberService.java
+      17      1    162      3      17     0 SecurityConfig::securityFilterChain@42-58@src/main/java/tn/essat/projectflow/security/SecurityConfig.java
+       3      1     11      0       3     0 SecurityConfig::passwordEncoder@61-63@src/main/java/tn/essat/projectflow/security/SecurityConfig.java
+       6      1     33      2       6     0 SecurityConfig::authenticationManager@66-71@src/main/java/tn/essat/projectflow/security/SecurityConfig.java
+      11      2    111      1      11     0 SecurityConfig::corsConfigurationSource@74-84@src/main/java/tn/essat/projectflow/security/SecurityConfig.java
+       4      1     22      2       4     0 JwtAuthenticationFilter::JwtAuthenticationFilter@29-32@src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java
+      10      4     93      3      10     1 JwtAuthenticationFilter::doFilterInternal@35-44@src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java
+      14      3     92      2      14     2 JwtAuthenticationFilter::authenticate@46-59@src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java
+       3      1     13      1       3     0 AppUserDetailsService::AppUserDetailsService@15-17@src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java
+       5      1     34      1       5     0 AppUserDetailsService::loadUserByUsername@20-24@src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java
+       3      1     13      1       3     0 CurrentUserService::CurrentUserService@17-19@src/main/java/tn/essat/projectflow/security/CurrentUserService.java
+       7      3     52      0       7     1 CurrentUserService::getCurrentUserId@21-27@src/main/java/tn/essat/projectflow/security/CurrentUserService.java
+       4      1     34      0       4     0 CurrentUserService::getCurrentUser@29-32@src/main/java/tn/essat/projectflow/security/CurrentUserService.java
+       3      1     13      1       3     0 JsonSecurityHandlers::JsonSecurityHandlers@22-24@src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java
+       4      1     28      3       4     0 JsonSecurityHandlers::commence@27-30@src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java
+       4      1     28      3       4     0 JsonSecurityHandlers::handle@33-36@src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java
+       8      1     81      4       8     0 JsonSecurityHandlers::write@38-45@src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java
+       4      1     22      2       4     0 ProjectAccessPolicy::ProjectAccessPolicy@24-27@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       3      1     12      0       3     0 ProjectAccessPolicy::currentUser@29-31@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       3      2     27      2       3     0 ProjectAccessPolicy::canView@33-35@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       3      3     38      2       3     0 ProjectAccessPolicy::canManage@37-39@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       6      2     39      1       6     1 ProjectAccessPolicy::visibleProjects@42-47@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      1     29      1       5     0 ProjectAccessPolicy::loadViewable@50-54@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      1     32      2       5     0 ProjectAccessPolicy::loadManageable@57-61@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      2     32      3       5     1 ProjectAccessPolicy::requireView@63-67@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      2     32      3       5     1 ProjectAccessPolicy::requireManage@69-73@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      2     27      1       5     1 ProjectAccessPolicy::requireProjectCreator@75-79@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       5      3     41      2       5     1 ProjectAccessPolicy::requireStatusParticipant@82-86@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       6      3     42      3       6     1 ProjectAccessPolicy::requireApproval@89-94@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       3      1     29      1       3     0 ProjectAccessPolicy::findProject@96-98@src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+       7      1     49      5       7     0 AuthenticatedUser::AuthenticatedUser@22-28@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       4      1     42      1       4     0 AuthenticatedUser::from@30-33@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1      8      0       3     0 AuthenticatedUser::getId@35-37@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1      8      0       3     0 AuthenticatedUser::getRole@39-41@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1     23      0       3     0 AuthenticatedUser::getAuthorities@44-46@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1      8      0       3     0 AuthenticatedUser::getPassword@49-51@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1      8      0       3     0 AuthenticatedUser::getUsername@54-56@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       3      1      8      0       3     0 AuthenticatedUser::isEnabled@59-61@src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+       4      1     39      1       4     0 JwtService::JwtService@29-32@src/main/java/tn/essat/projectflow/security/JwtService.java
+      11      1     96      1      11     0 JwtService::generateToken@34-44@src/main/java/tn/essat/projectflow/security/JwtService.java
+       9      2     65      1       9     1 JwtService::extractValidSubject@47-55@src/main/java/tn/essat/projectflow/security/JwtService.java
+       3      1     17      0       3     0 JwtService::getExpirationSeconds@57-59@src/main/java/tn/essat/projectflow/security/JwtService.java
+       4      1     22      2       4     0 ProjectMapper::ProjectMapper@21-24@src/main/java/tn/essat/projectflow/mapper/ProjectMapper.java
+      11      1    146      1      11     0 ProjectMapper::toResponse@26-36@src/main/java/tn/essat/projectflow/mapper/ProjectMapper.java
+       6      1     91      2       6     0 ProjectMapper::toMemberResponse@38-43@src/main/java/tn/essat/projectflow/mapper/ProjectMapper.java
+       4      1     22      2       4     0 TaskMapper::TaskMapper@16-19@src/main/java/tn/essat/projectflow/mapper/TaskMapper.java
+       7      1    120      1       7     0 TaskMapper::toResponse@21-27@src/main/java/tn/essat/projectflow/mapper/TaskMapper.java
+       7      4     94      1       7     0 ActivityMapper::toResponse@14-20@src/main/java/tn/essat/projectflow/mapper/ActivityMapper.java
+       4      1     66      1       4     0 UserMapper::toResponse@12-15@src/main/java/tn/essat/projectflow/mapper/UserMapper.java
+       6      2     53      1       6     1 UserMapper::toSummary@17-22@src/main/java/tn/essat/projectflow/mapper/UserMapper.java
+       4      1     48      1       4     0 NotificationMapper::toResponse@11-14@src/main/java/tn/essat/projectflow/mapper/NotificationMapper.java
+       3      1     24      0       3     0 RegisterRequest::toNewAccount@18-20@src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java
+       3      1     26      3       3     0 AuthResponse::bearer@7-9@src/main/java/tn/essat/projectflow/dto/auth/AuthResponse.java
+       3      1      8      0       3     0 ProjectRequest::rangeStart@20-22@src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java
+       3      1      8      0       3     0 ProjectRequest::rangeEnd@25-27@src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java
+       3      1     26      0       3     0 TaskFilter::empty@22-24@src/main/java/tn/essat/projectflow/dto/task/TaskFilter.java
+       3      2     17      0       3     0 TaskFilter::hasSearch@26-28@src/main/java/tn/essat/projectflow/dto/task/TaskFilter.java
+       3      1     15      0       3     0 TaskFilter::onlyOverdue@30-32@src/main/java/tn/essat/projectflow/dto/task/TaskFilter.java
+       3      1     22      0       3     0 CreateUserRequest::toNewAccount@18-20@src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java
+       2      1      5      0       2     0 TaskSpecifications::TaskSpecifications@26-27@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+      15      3    150      3      15     0 TaskSpecifications::matching@30-44@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+      12      3     90      2      12     1 TaskSpecifications::equalTo@47-58@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       3      2     36      1       3     0 TaskSpecifications::dueOnOrAfter@60-62@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       3      2     36      1       3     0 TaskSpecifications::dueOnOrBefore@64-66@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       3      1     36      1       3     0 TaskSpecifications::inProjects@68-70@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       6      1     79      1       6     0 TaskSpecifications::textContains@72-77@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       5      1     51      1       5     0 TaskSpecifications::overdue@79-83@src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+       3      1     26      2       3     0 GlobalExceptionHandler::handleNotFound@33-35@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     22      2       3     0 GlobalExceptionHandler::handleNoResource@38-40@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     26      2       3     0 GlobalExceptionHandler::handleBusiness@43-45@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     26      2       3     0 GlobalExceptionHandler::handleConflict@48-50@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     26      2       3     0 GlobalExceptionHandler::handleForbidden@53-55@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     22      2       3     0 GlobalExceptionHandler::handleBadCredentials@58-60@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     22      2       3     0 GlobalExceptionHandler::handleMissingAuthentication@63-65@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+      13      3    155      2      13     1 GlobalExceptionHandler::handleValidation@69-81@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     22      2       3     0 GlobalExceptionHandler::handleUnreadable@85-87@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       4      1     37      2       4     0 GlobalExceptionHandler::handleUnexpected@90-93@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       4      1     49      3       4     0 GlobalExceptionHandler::build@95-98@src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+       3      1     12      1       3     0 ConflictException::ConflictException@6-8@src/main/java/tn/essat/projectflow/exception/ConflictException.java
+       3      1     12      1       3     0 BusinessRuleException::BusinessRuleException@6-8@src/main/java/tn/essat/projectflow/exception/BusinessRuleException.java
+       3      1     12      1       3     0 ForbiddenOperationException::ForbiddenOperationException@6-8@src/main/java/tn/essat/projectflow/exception/ForbiddenOperationException.java
+       3      1     41      4       3     0 ApiError::of@15-17@src/main/java/tn/essat/projectflow/exception/ApiError.java
+       3      1     21      2       3     0 ResourceNotFoundException::ResourceNotFoundException@6-8@src/main/java/tn/essat/projectflow/exception/ResourceNotFoundException.java
+       6      4     54      2       6     1 DateRangeValidator::isValid@10-15@src/main/java/tn/essat/projectflow/validation/DateRangeValidator.java
+       2      1      5      0       2     0 PasswordPolicy::PasswordPolicy@11-12@src/main/java/tn/essat/projectflow/validation/PasswordPolicy.java
+       4      1     17      0       4     0 AuditableEntity::onCreate@20-23@src/main/java/tn/essat/projectflow/entity/AuditableEntity.java
+       3      1     13      0       3     0 AuditableEntity::onUpdate@26-28@src/main/java/tn/essat/projectflow/entity/AuditableEntity.java
+       3      1      8      0       3     0 AuditableEntity::getCreatedAt@30-32@src/main/java/tn/essat/projectflow/entity/AuditableEntity.java
+       3      1      8      0       3     0 AuditableEntity::getUpdatedAt@34-36@src/main/java/tn/essat/projectflow/entity/AuditableEntity.java
+       3      1     12      0       3     0 User::getFullName@46-48@src/main/java/tn/essat/projectflow/entity/User.java
+       3      1     12      1       3     0 User::hasRole@50-52@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getId@54-54@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setId@55-55@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getFirstName@56-56@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setFirstName@57-57@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getLastName@58-58@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setLastName@59-59@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getEmail@60-60@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setEmail@61-61@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getPasswordHash@62-62@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setPasswordHash@63-63@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getRole@64-64@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setRole@65-65@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::getJobTitle@66-66@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setJobTitle@67-67@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1      8      0       1     0 User::isActive@68-68@src/main/java/tn/essat/projectflow/entity/User.java
+       1      1     13      1       1     0 User::setActive@69-69@src/main/java/tn/essat/projectflow/entity/User.java
+       9      4     53      1      10     1 User::equals@72-81@src/main/java/tn/essat/projectflow/entity/User.java
+       3      1     21      0       3     0 User::hashCode@84-86@src/main/java/tn/essat/projectflow/entity/User.java
+       3      1     13      0       3     0 Notification::onCreate@52-54@src/main/java/tn/essat/projectflow/entity/Notification.java
+       3      1     11      0       3     0 Notification::markAsRead@56-58@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getId@60-60@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getRecipient@61-61@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1     13      1       1     0 Notification::setRecipient@62-62@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getType@63-63@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1     13      1       1     0 Notification::setType@64-64@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getMessage@65-65@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1     13      1       1     0 Notification::setMessage@66-66@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getTaskId@67-67@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1     13      1       1     0 Notification::setTaskId@68-68@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::isRead@69-69@src/main/java/tn/essat/projectflow/entity/Notification.java
+       1      1      8      0       1     0 Notification::getCreatedAt@70-70@src/main/java/tn/essat/projectflow/entity/Notification.java
+       3      1     13      0       3     0 Activity::onCreate@50-52@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getId@54-54@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getType@55-55@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1     13      1       1     0 Activity::setType@56-56@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getDescription@57-57@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1     13      1       1     0 Activity::setDescription@58-58@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getActor@59-59@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1     13      1       1     0 Activity::setActor@60-60@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getProject@61-61@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1     13      1       1     0 Activity::setProject@62-62@src/main/java/tn/essat/projectflow/entity/Activity.java
+       1      1      8      0       1     0 Activity::getCreatedAt@63-63@src/main/java/tn/essat/projectflow/entity/Activity.java
+       3      3     33      1       3     0 Project::isOwnedBy@58-60@src/main/java/tn/essat/projectflow/entity/Project.java
+       4      2     44      1       4     0 Project::hasMember@62-65@src/main/java/tn/essat/projectflow/entity/Project.java
+       3      2     18      1       3     0 Project::acceptsAssignee@68-70@src/main/java/tn/essat/projectflow/entity/Project.java
+       3      1     12      0       3     0 Project::isArchived@72-74@src/main/java/tn/essat/projectflow/entity/Project.java
+       3      3     26      1       3     0 Project::isOverdue@77-79@src/main/java/tn/essat/projectflow/entity/Project.java
+       3      1     31      0       3     0 Project::countCompletedTasks@81-83@src/main/java/tn/essat/projectflow/entity/Project.java
+       4      1     21      1       4     0 Project::addMember@85-88@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getId@90-90@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setId@91-91@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getName@92-92@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setName@93-93@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getDescription@94-94@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setDescription@95-95@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getStartDate@96-96@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setStartDate@97-97@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getDeadline@98-98@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setDeadline@99-99@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getStatus@100-100@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setStatus@101-101@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getOwner@102-102@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1     13      1       1     0 Project::setOwner@103-103@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getMembers@104-104@src/main/java/tn/essat/projectflow/entity/Project.java
+       1      1      8      0       1     0 Project::getTasks@105-105@src/main/java/tn/essat/projectflow/entity/Project.java
+       2      1      5      0       3     0 ProjectMember::ProjectMember@39-41@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       4      1     22      2       4     0 ProjectMember::ProjectMember@43-46@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       3      1     13      0       3     0 ProjectMember::onCreate@49-51@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1      8      0       1     0 ProjectMember::getId@53-53@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1      8      0       1     0 ProjectMember::getProject@54-54@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1     13      1       1     0 ProjectMember::setProject@55-55@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1      8      0       1     0 ProjectMember::getUser@56-56@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1     13      1       1     0 ProjectMember::setUser@57-57@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       1      1      8      0       1     0 ProjectMember::getJoinedAt@58-58@src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+       3      1     13      1       3     0 TaskStatus::TaskStatus@15-17@src/main/java/tn/essat/projectflow/entity/TaskStatus.java
+       3      1      8      0       3     0 TaskStatus::isCompleted@20-22@src/main/java/tn/essat/projectflow/entity/TaskStatus.java
+       3      1      8      0       3     0 TaskStatus::requiresManagerApproval@25-27@src/main/java/tn/essat/projectflow/entity/TaskStatus.java
+       4      2     31      1       4     0 Task::changeStatus@61-64@src/main/java/tn/essat/projectflow/entity/Task.java
+       3      3     31      1       3     0 Task::isAssignedTo@66-68@src/main/java/tn/essat/projectflow/entity/Task.java
+       3      3     26      1       3     0 Task::isOverdue@71-73@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getId@75-75@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setId@76-76@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getTitle@77-77@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setTitle@78-78@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getDescription@79-79@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setDescription@80-80@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getStatus@81-81@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setStatus@82-82@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getPriority@83-83@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setPriority@84-84@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getDueDate@85-85@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setDueDate@86-86@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getProject@87-87@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setProject@88-88@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getAssignee@89-89@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setAssignee@90-90@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getCreatedBy@91-91@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setCreatedBy@92-92@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1      8      0       1     0 Task::getCompletedAt@93-93@src/main/java/tn/essat/projectflow/entity/Task.java
+       1      1     13      1       1     0 Task::setCompletedAt@94-94@src/main/java/tn/essat/projectflow/entity/Task.java
+       3      1     13      1       3     0 TaskPriority::TaskPriority@12-14@src/main/java/tn/essat/projectflow/entity/TaskPriority.java
+       3      1      8      0       3     0 TaskPriority::weight@16-18@src/main/java/tn/essat/projectflow/entity/TaskPriority.java
+       3      1     20      1       3     0 ProjectFlowApplication::main@14-16@src/main/java/tn/essat/projectflow/ProjectFlowApplication.java
+99 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+     80       3.2     1.0       22.1        10     src/main/java/tn/essat/projectflow/controller/ProjectController.java
+     39       3.0     1.0       14.4         5     src/main/java/tn/essat/projectflow/controller/NotificationController.java
+     74       3.4     1.0       23.2         8     src/main/java/tn/essat/projectflow/controller/TaskController.java
+     22       3.0     1.0       12.5         2     src/main/java/tn/essat/projectflow/controller/DashboardController.java
+     76       3.0     1.0       20.0         9     src/main/java/tn/essat/projectflow/controller/UserController.java
+     44       3.2     1.0       18.0         4     src/main/java/tn/essat/projectflow/controller/AuthController.java
+     16       3.7     2.0       29.3         3     src/main/java/tn/essat/projectflow/common/TextUtils.java
+     12       4.0     1.5       20.5         2     src/main/java/tn/essat/projectflow/common/Percentages.java
+      6       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/config/CorsProperties.java
+      9       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/config/DashboardProperties.java
+      9       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/config/JwtProperties.java
+     25      12.0     1.0       84.0         1     src/main/java/tn/essat/projectflow/config/OpenApiConfig.java
+     11       3.0     1.0       12.0         1     src/main/java/tn/essat/projectflow/config/ClockConfig.java
+     24       5.5     1.0       40.5         2     src/main/java/tn/essat/projectflow/service/impl/DatabaseNotificationPublisher.java
+     25       5.5     1.0       40.5         2     src/main/java/tn/essat/projectflow/service/impl/DatabaseActivityRecorder.java
+      6       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/service/NotificationPublisher.java
+     78       6.8     1.8       52.9         8     src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java
+     31       9.0     1.5       79.0         2     src/main/java/tn/essat/projectflow/service/UserAccountFactory.java
+     41       3.8     1.0       39.5         8     src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java
+     45       5.0     1.0       30.8         5     src/main/java/tn/essat/projectflow/service/NotificationService.java
+     61      11.3     1.7      135.0         3     src/main/java/tn/essat/projectflow/service/DashboardService.java
+     95       5.6     1.5       45.2        11     src/main/java/tn/essat/projectflow/service/UserService.java
+      7       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/service/ActivityRecorder.java
+     85       7.4     1.8       62.1         8     src/main/java/tn/essat/projectflow/service/ProjectService.java
+     60       9.8     1.8       77.8         4     src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java
+    102       9.6     2.4       85.8         8     src/main/java/tn/essat/projectflow/service/TaskCommandService.java
+     28       8.5     2.5       49.0         2     src/main/java/tn/essat/projectflow/service/AssigneeResolver.java
+     52       8.3     1.3       65.3         3     src/main/java/tn/essat/projectflow/service/TaskQueryService.java
+     58       5.1     1.4       50.9         9     src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java
+     46       5.5     1.0       46.2         4     src/main/java/tn/essat/projectflow/service/AuthService.java
+     65       9.8     1.5       86.2         4     src/main/java/tn/essat/projectflow/service/ProjectMemberService.java
+     72       9.2     1.2       79.2         4     src/main/java/tn/essat/projectflow/security/SecurityConfig.java
+     50       9.3     2.7       69.0         3     src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java
+     19       4.0     1.0       23.5         2     src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java
+     26       4.7     1.7       33.0         3     src/main/java/tn/essat/projectflow/security/CurrentUserService.java
+     38       4.8     1.0       37.5         4     src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java
+     74       4.5     1.8       30.9        13     src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java
+     48       3.6     1.0       19.2         8     src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java
+     48       6.8     1.2       54.2         4     src/main/java/tn/essat/projectflow/security/JwtService.java
+     37       7.0     1.0       86.3         3     src/main/java/tn/essat/projectflow/mapper/ProjectMapper.java
+     22       5.5     1.0       71.0         2     src/main/java/tn/essat/projectflow/mapper/TaskMapper.java
+     16       7.0     4.0       94.0         1     src/main/java/tn/essat/projectflow/mapper/ActivityMapper.java
+     18       5.0     1.5       59.5         2     src/main/java/tn/essat/projectflow/mapper/UserMapper.java
+     11       4.0     1.0       48.0         1     src/main/java/tn/essat/projectflow/mapper/NotificationMapper.java
+      7       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/auth/LoginRequest.java
+     17       3.0     1.0       24.0         1     src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java
+      7       3.0     1.0       26.0         1     src/main/java/tn/essat/projectflow/dto/auth/AuthResponse.java
+     12       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/project/MemberResponse.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/project/AddMemberRequest.java
+     24       3.0     1.0        8.0         2     src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java
+     21       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/project/ProjectResponse.java
+     22       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/task/TaskResponse.java
+     24       3.0     1.3       19.3         3     src/main/java/tn/essat/projectflow/dto/task/TaskFilter.java
+      5       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/task/UpdateTaskStatusRequest.java
+      3       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/task/AssignTaskRequest.java
+     16       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/task/TaskRequest.java
+     12       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/dashboard/ActivityResponse.java
+     19       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/dashboard/DashboardResponse.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/UserSummary.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/UpdateStatusRequest.java
+      5       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/UpdateRoleRequest.java
+      7       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/ChangePasswordRequest.java
+     14       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/UserResponse.java
+      5       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/NewAccount.java
+      8       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/user/UpdateProfileRequest.java
+     18       3.0     1.0       22.0         1     src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java
+     11       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/dto/notification/NotificationResponse.java
+     67       6.1     1.8       60.4         8     src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java
+     11       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/NotificationRepository.java
+     10       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/UserRepository.java
+     48       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/TaskRepository.java
+     17       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/ActivityRepository.java
+     16       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/ProjectRepository.java
+     10       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/repository/ProjectMemberRepository.java
+     81       4.1     1.2       39.4        11     src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java
+      6       3.0     1.0       12.0         1     src/main/java/tn/essat/projectflow/exception/ConflictException.java
+      6       3.0     1.0       12.0         1     src/main/java/tn/essat/projectflow/exception/BusinessRuleException.java
+      6       3.0     1.0       12.0         1     src/main/java/tn/essat/projectflow/exception/ForbiddenOperationException.java
+     14       3.0     1.0       41.0         1     src/main/java/tn/essat/projectflow/exception/ApiError.java
+      6       3.0     1.0       21.0         1     src/main/java/tn/essat/projectflow/exception/ResourceNotFoundException.java
+     17       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/validation/ValidDateRange.java
+     12       6.0     4.0       54.0         1     src/main/java/tn/essat/projectflow/validation/DateRangeValidator.java
+      9       2.0     1.0        5.0         1     src/main/java/tn/essat/projectflow/validation/PasswordPolicy.java
+      6       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/validation/DateRange.java
+     24       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/validation/StrongPassword.java
+     28       3.2     1.0       11.5         4     src/main/java/tn/essat/projectflow/entity/AuditableEntity.java
+     68       1.7     1.1       13.3        20     src/main/java/tn/essat/projectflow/entity/User.java
+     54       1.3     1.0       10.2        13     src/main/java/tn/essat/projectflow/entity/Notification.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/entity/NotificationType.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/entity/ProjectStatus.java
+     49       1.2     1.0       10.3        11     src/main/java/tn/essat/projectflow/entity/Activity.java
+     82       1.7     1.3       15.1        23     src/main/java/tn/essat/projectflow/entity/Project.java
+     45       1.7     1.0       10.9         9     src/main/java/tn/essat/projectflow/entity/ProjectMember.java
+     17       3.0     1.0        9.7         3     src/main/java/tn/essat/projectflow/entity/TaskStatus.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/entity/ActivityType.java
+      4       0.0     0.0        0.0         0     src/main/java/tn/essat/projectflow/entity/Role.java
+     74       1.3     1.2       13.0        23     src/main/java/tn/essat/projectflow/entity/Task.java
+     14       3.0     1.0       10.5         2     src/main/java/tn/essat/projectflow/entity/TaskPriority.java
+     11       3.0     1.0       20.0         1     src/main/java/tn/essat/projectflow/ProjectFlowApplication.java
+
+========================================================================================================================================
+No thresholds exceeded (cyclomatic_complexity > 10 or max_nested_structures > 3 or length > 40 or nloc > 1000000 or parameter_count > 5)
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+      2904       4.1     1.3       33.4      321            0      0.00    0.00

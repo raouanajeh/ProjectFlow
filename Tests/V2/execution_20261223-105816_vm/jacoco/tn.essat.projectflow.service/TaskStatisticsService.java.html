@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskStatisticsService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskStatisticsService.java</span></div><h1>TaskStatisticsService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.Collection;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.config.DashboardProperties;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.entity.TaskPriority;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.mapper.TaskMapper;
+import tn.essat.projectflow.repository.TaskRepository;
+
+/** Indicateurs sur les tâches, calculés par des requêtes d'agrégation (COUNT / GROUP BY) en base. */
+@Service
+@Transactional(readOnly = true)
+public class TaskStatisticsService {
+
+    private final TaskRepository taskRepository;
+    private final TaskMapper taskMapper;
+    private final DashboardProperties properties;
+    private final Clock clock;
+
+    public TaskStatisticsService(TaskRepository taskRepository, TaskMapper taskMapper,
+<span class="fc" id="L30">                                 DashboardProperties properties, Clock clock) {</span>
+<span class="fc" id="L31">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L32">        this.taskMapper = taskMapper;</span>
+<span class="fc" id="L33">        this.properties = properties;</span>
+<span class="fc" id="L34">        this.clock = clock;</span>
+<span class="fc" id="L35">    }</span>
+
+    public long countOverdue(Collection&lt;Long&gt; projectIds) {
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L39">            return 0;</span>
+        }
+<span class="fc" id="L41">        return taskRepository.countByProjectIdInAndStatusNotAndDueDateBefore(projectIds, TaskStatus.DONE, today());</span>
+    }
+
+    public long countOpenAssignedTo(Collection&lt;Long&gt; projectIds, Long userId) {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L46">            return 0;</span>
+        }
+<span class="fc" id="L48">        return taskRepository.countByProjectIdInAndStatusNotAndAssigneeId(projectIds, TaskStatus.DONE, userId);</span>
+    }
+
+    public Map&lt;TaskStatus, Long&gt; countByStatus(Collection&lt;Long&gt; projectIds) {
+<span class="fc" id="L52">        Map&lt;TaskStatus, Long&gt; result = zeroes(TaskStatus.class, TaskStatus.values());</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L54">            return result;</span>
+        }
+<span class="fc" id="L56">        taskRepository.countByStatus(projectIds).forEach(row -&gt; result.put(row.getKey(), row.getTotal()));</span>
+<span class="fc" id="L57">        return result;</span>
+    }
+
+    public Map&lt;TaskPriority, Long&gt; countByPriority(Collection&lt;Long&gt; projectIds) {
+<span class="fc" id="L61">        Map&lt;TaskPriority, Long&gt; result = zeroes(TaskPriority.class, TaskPriority.values());</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L63">            return result;</span>
+        }
+<span class="fc" id="L65">        taskRepository.countByPriority(projectIds).forEach(row -&gt; result.put(row.getKey(), row.getTotal()));</span>
+<span class="fc" id="L66">        return result;</span>
+    }
+
+    /** Tâches non terminées dont l'échéance tombe dans l'horizon configuré (7 jours par défaut). */
+    public List&lt;TaskResponse&gt; upcomingDeadlines(Collection&lt;Long&gt; projectIds) {
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L72">            return List.of();</span>
+        }
+<span class="fc" id="L74">        LocalDate today = today();</span>
+<span class="fc" id="L75">        return taskRepository.findUpcoming(projectIds, TaskStatus.DONE, today,</span>
+<span class="fc" id="L76">                        today.plusDays(properties.upcomingDays()), PageRequest.of(0, properties.upcomingLimit()))</span>
+<span class="fc" id="L77">                .stream().map(taskMapper::toResponse).toList();</span>
+    }
+
+    private LocalDate today() {
+<span class="fc" id="L81">        return LocalDate.now(clock);</span>
+    }
+
+    private static &lt;E extends Enum&lt;E&gt;&gt; Map&lt;E, Long&gt; zeroes(Class&lt;E&gt; type, E[] values) {
+<span class="fc" id="L85">        Map&lt;E, Long&gt; map = new EnumMap&lt;&gt;(type);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        for (E value : values) {</span>
+<span class="fc" id="L87">            map.put(value, 0L);</span>
+        }
+<span class="fc" id="L89">        return map;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

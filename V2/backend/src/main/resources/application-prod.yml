@@ -1,0 +1,7 @@
+# Profil de production : aucune donnée de démonstration, secret JWT obligatoire.
+spring:
+  flyway:
+    locations: classpath:db/migration
+app:
+  jwt:
+    secret: ${JWT_SECRET}

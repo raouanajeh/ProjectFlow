@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectEventPublisher.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">ProjectEventPublisher.java</span></div><h1>ProjectEventPublisher.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import org.springframework.stereotype.Component;
+import tn.essat.projectflow.entity.ActivityType;
+import tn.essat.projectflow.entity.NotificationType;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.User;
+
+/** Effets de bord des opérations sur les projets : journal d'activité et notifications. */
+@Component
+public class ProjectEventPublisher {
+
+    private final NotificationPublisher notifications;
+    private final ActivityRecorder activities;
+
+<span class="fc" id="L16">    public ProjectEventPublisher(NotificationPublisher notifications, ActivityRecorder activities) {</span>
+<span class="fc" id="L17">        this.notifications = notifications;</span>
+<span class="fc" id="L18">        this.activities = activities;</span>
+<span class="fc" id="L19">    }</span>
+
+    public void created(Project project, User actor) {
+<span class="fc" id="L22">        activities.record(ActivityType.PROJECT_CREATED, describe(actor, &quot;a créé&quot;, project), actor, project);</span>
+<span class="fc" id="L23">    }</span>
+
+    public void updated(Project project, User actor) {
+<span class="fc" id="L26">        activities.record(ActivityType.PROJECT_UPDATED, describe(actor, &quot;a modifié&quot;, project), actor, project);</span>
+<span class="fc" id="L27">    }</span>
+
+    public void archived(Project project, User actor) {
+<span class="fc" id="L30">        activities.record(ActivityType.PROJECT_ARCHIVED, describe(actor, &quot;a archivé&quot;, project), actor, project);</span>
+<span class="fc" id="L31">    }</span>
+
+    /** Le projet n'existe plus : l'activité n'y est pas rattachée. */
+    public void deleted(String projectName, User actor) {
+<span class="fc" id="L35">        activities.record(ActivityType.PROJECT_DELETED,</span>
+<span class="fc" id="L36">                actor.getFullName() + &quot; a supprimé le projet « &quot; + projectName + &quot; »&quot;, actor, null);</span>
+<span class="fc" id="L37">    }</span>
+
+    public void memberAdded(Project project, User member, User actor) {
+<span class="fc" id="L40">        notifications.publish(member, NotificationType.PROJECT_MEMBER_ADDED,</span>
+<span class="fc" id="L41">                actor.getFullName() + &quot; vous a ajouté au projet « &quot; + project.getName() + &quot; »&quot;, null);</span>
+<span class="fc" id="L42">        activities.record(ActivityType.MEMBER_ADDED, actor.getFullName() + &quot; a ajouté &quot; + member.getFullName()</span>
+<span class="fc" id="L43">                + &quot; au projet « &quot; + project.getName() + &quot; »&quot;, actor, project);</span>
+<span class="fc" id="L44">    }</span>
+
+    public void memberRemoved(Project project, User member, User actor) {
+<span class="fc" id="L47">        activities.record(ActivityType.MEMBER_REMOVED, actor.getFullName() + &quot; a retiré &quot; + member.getFullName()</span>
+<span class="fc" id="L48">                + &quot; du projet « &quot; + project.getName() + &quot; »&quot;, actor, project);</span>
+<span class="fc" id="L49">    }</span>
+
+    private static String describe(User actor, String verb, Project project) {
+<span class="fc" id="L52">        return actor.getFullName() + &quot; &quot; + verb + &quot; le projet « &quot; + project.getName() + &quot; »&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

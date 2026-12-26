@@ -1,0 +1,52 @@
+@startuml sequence-assign-task-v2
+' ProjectFlow v2 - Affectation d'une tâche à un membre (après refactoring, tag v2.0)
+autonumber
+skinparam sequenceMessageAlign center
+actor "Responsable de projet" as RP
+participant "Interface Angular" as UI
+participant "TaskController" as C
+participant "TaskWorkflowService" as S
+participant "ProjectAccessPolicy" as P
+participant "AssigneeResolver" as R
+participant "TaskRepository" as TR
+participant "UserRepository" as UR
+participant "TaskEventPublisher" as E
+participant "<<interface>>\nNotificationPublisher" as N
+participant "<<interface>>\nActivityRecorder" as A
+participant "TaskMapper" as M
+database "PostgreSQL" as DB
+
+RP -> UI : choisit le membre et valide
+UI -> C : PATCH /api/tasks/{id}/assignee {assigneeId}\n(Bearer JWT vérifié par le filtre)
+C -> S : assign(id, assigneeId)
+S -> TR : findById(id)
+TR -> DB : SELECT tasks
+TR --> S : Task
+S -> P : currentUser() puis requireManage(user, project)
+alt utilisateur non responsable
+  P --> C : ForbiddenOperationException
+  C --> UI : 403 Forbidden
+else responsable du projet
+  S -> R : resolve(project, assigneeId)
+  R -> UR : findById(assigneeId)
+  UR -> DB : SELECT users
+  R -> R : project.acceptsAssignee(user)\net compte actif (guard clauses)
+  alt membre hors projet ou désactivé
+    R --> C : BusinessRuleException
+    C --> UI : 400 Bad Request
+  else membre valide
+    R --> S : User
+    S -> S : task.setAssignee(user)
+    S -> E : assigned(task, actor)
+    E -> N : publish(assignee, TASK_ASSIGNED, message, taskId)
+    N -> DB : INSERT notifications
+    E -> A : record(TASK_ASSIGNED, description, actor, project)
+    A -> DB : INSERT activities
+    S -> M : toResponse(task)
+    M --> S : TaskResponse
+    S --> C : TaskResponse
+    C --> UI : 200 OK (JSON)
+  end
+end
+note over S, DB : Transaction @Transactional : UPDATE tasks au commit
+@enduml

@@ -1,0 +1,126 @@
+@startuml class-diagram
+' ProjectFlow - Diagramme de classes du domaine (package entity)
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #5B5BD6
+  ArrowColor #444466
+}
+hide empty members
+
+enum Role {
+  ADMIN
+  PROJECT_MANAGER
+  TEAM_MEMBER
+}
+enum ProjectStatus {
+  ACTIVE
+  ON_HOLD
+  COMPLETED
+  ARCHIVED
+}
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  REVIEW
+  DONE
+}
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+enum NotificationType {
+  TASK_ASSIGNED
+  TASK_STATUS_CHANGED
+  PROJECT_MEMBER_ADDED
+}
+enum ActivityType {
+  PROJECT_CREATED
+  TASK_CREATED
+  TASK_ASSIGNED
+  TASK_STATUS_CHANGED
+  ...
+}
+
+class User {
+  - id : Long
+  - firstName : String
+  - lastName : String
+  - email : String {unique}
+  - passwordHash : String
+  - role : Role
+  - jobTitle : String
+  - active : boolean
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  + getFullName() : String
+  + hasRole(expected : Role) : boolean
+}
+
+class Project {
+  - id : Long
+  - name : String
+  - description : String
+  - startDate : LocalDate
+  - deadline : LocalDate
+  - status : ProjectStatus
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  + isOwnedBy(user : User) : boolean
+  + hasMember(user : User) : boolean
+  + addMember(member : ProjectMember) : void
+}
+
+class ProjectMember <<association>> {
+  - id : Long
+  - joinedAt : LocalDateTime
+}
+
+class Task {
+  - id : Long
+  - title : String
+  - description : String
+  - status : TaskStatus
+  - priority : TaskPriority
+  - dueDate : LocalDate
+  - createdAt : LocalDateTime
+  - updatedAt : LocalDateTime
+  - completedAt : LocalDateTime
+}
+
+class Notification {
+  - id : Long
+  - type : NotificationType
+  - message : String
+  - taskId : Long
+  - read : boolean
+  - createdAt : LocalDateTime
+  + markAsRead() : void
+}
+
+class Activity {
+  - id : Long
+  - type : ActivityType
+  - description : String
+  - createdAt : LocalDateTime
+}
+
+User "1" <-- "0..*" Project : owner >
+Project "1" *-- "0..*" ProjectMember : members
+User "1" <-- "0..*" ProjectMember : user >
+Project "1" *-- "0..*" Task : tasks
+User "0..1" <-- "0..*" Task : assignee >
+User "1" <-- "0..*" Task : createdBy >
+User "1" <-- "0..*" Notification : recipient >
+User "0..1" <-- "0..*" Activity : actor >
+Project "0..1" <-- "0..*" Activity : project >
+
+User ..> Role
+Project ..> ProjectStatus
+Task ..> TaskStatus
+Task ..> TaskPriority
+Notification ..> NotificationType
+Activity ..> ActivityType
+@enduml

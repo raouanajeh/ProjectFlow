@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.dto.project</a> &gt; <span class="el_source">ProjectRequest.java</span></div><h1>ProjectRequest.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.dto.project;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.time.LocalDate;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.validation.DateRange;
+import tn.essat.projectflow.validation.ValidDateRange;
+
+@ValidDateRange
+<span class="fc" id="L12">public record ProjectRequest(</span>
+        @NotBlank(message = &quot;Le nom du projet est obligatoire&quot;) @Size(max = 120) String name,
+        @Size(max = 2000) String description,
+        @NotNull(message = &quot;La date de début est obligatoire&quot;) LocalDate startDate,
+        @NotNull(message = &quot;La date limite est obligatoire&quot;) LocalDate deadline,
+        ProjectStatus status) implements DateRange {
+
+    @Override
+    public LocalDate rangeStart() {
+<span class="fc" id="L21">        return startDate;</span>
+    }
+
+    @Override
+    public LocalDate rangeEnd() {
+<span class="fc" id="L26">        return deadline;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

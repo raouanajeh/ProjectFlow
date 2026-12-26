@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskCommandService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskCommandService.java</span></div><h1>TaskCommandService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.LocalDate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.task.TaskRequest;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskPriority;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.mapper.TaskMapper;
+import tn.essat.projectflow.repository.TaskRepository;
+import tn.essat.projectflow.security.ProjectAccessPolicy;
+
+/** Création, modification et suppression des tâches. */
+@Service
+@Transactional
+public class TaskCommandService {
+
+    private final TaskRepository taskRepository;
+    private final ProjectAccessPolicy accessPolicy;
+    private final AssigneeResolver assigneeResolver;
+    private final TaskEventPublisher events;
+    private final TaskMapper taskMapper;
+
+    public TaskCommandService(TaskRepository taskRepository, ProjectAccessPolicy accessPolicy,
+<span class="fc" id="L31">                              AssigneeResolver assigneeResolver, TaskEventPublisher events, TaskMapper taskMapper) {</span>
+<span class="fc" id="L32">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L33">        this.accessPolicy = accessPolicy;</span>
+<span class="fc" id="L34">        this.assigneeResolver = assigneeResolver;</span>
+<span class="fc" id="L35">        this.events = events;</span>
+<span class="fc" id="L36">        this.taskMapper = taskMapper;</span>
+<span class="fc" id="L37">    }</span>
+
+    public TaskResponse create(TaskRequest request) {
+<span class="fc" id="L40">        Project project = accessPolicy.loadManageable(request.projectId(),</span>
+                &quot;Vous ne pouvez pas créer de tâche dans ce projet&quot;);
+<span class="fc" id="L42">        requireNotArchived(project);</span>
+<span class="fc" id="L43">        requireDueDateWithinProject(project, request.dueDate());</span>
+<span class="fc" id="L44">        User actor = accessPolicy.currentUser();</span>
+
+<span class="fc" id="L46">        Task task = new Task();</span>
+<span class="fc" id="L47">        task.setProject(project);</span>
+<span class="fc" id="L48">        task.setCreatedBy(actor);</span>
+<span class="fc" id="L49">        task.setTitle(request.title().trim());</span>
+<span class="fc" id="L50">        task.setDescription(request.description());</span>
+<span class="fc" id="L51">        task.setDueDate(request.dueDate());</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        task.setPriority(request.priority() == null ? TaskPriority.MEDIUM : request.priority());</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">        task.changeStatus(request.status() == null ? TaskStatus.TODO : request.status());</span>
+<span class="fc" id="L54">        task.setAssignee(assigneeResolver.resolve(project, request.assigneeId()));</span>
+
+<span class="fc" id="L56">        Task saved = taskRepository.save(task);</span>
+<span class="fc" id="L57">        project.getTasks().add(saved);</span>
+<span class="fc" id="L58">        events.notifyAssignee(saved, actor);</span>
+<span class="fc" id="L59">        events.created(saved, actor);</span>
+<span class="fc" id="L60">        return taskMapper.toResponse(saved);</span>
+    }
+
+    public TaskResponse update(Long id, TaskRequest request) {
+<span class="fc" id="L64">        Task task = findTask(id);</span>
+<span class="fc" id="L65">        Project project = task.getProject();</span>
+<span class="fc" id="L66">        User actor = accessPolicy.currentUser();</span>
+<span class="fc" id="L67">        accessPolicy.requireManage(actor, project, &quot;Vous ne pouvez pas modifier cette tâche&quot;);</span>
+<span class="fc" id="L68">        requireDueDateWithinProject(project, request.dueDate());</span>
+
+<span class="fc" id="L70">        task.setTitle(request.title().trim());</span>
+<span class="fc" id="L71">        task.setDescription(request.description());</span>
+<span class="fc" id="L72">        task.setDueDate(request.dueDate());</span>
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">        if (request.priority() != null) {</span>
+<span class="fc" id="L74">            task.setPriority(request.priority());</span>
+        }
+<span class="pc bpc" id="L76" title="2 of 4 branches missed.">        if (request.status() != null &amp;&amp; request.status() != task.getStatus()) {</span>
+<span class="fc" id="L77">            task.changeStatus(request.status());</span>
+        }
+<span class="fc" id="L79">        reassign(task, request.assigneeId(), actor);</span>
+<span class="fc" id="L80">        events.updated(task, actor);</span>
+<span class="fc" id="L81">        return taskMapper.toResponse(task);</span>
+    }
+
+    public void delete(Long id) {
+<span class="fc" id="L85">        Task task = findTask(id);</span>
+<span class="fc" id="L86">        User actor = accessPolicy.currentUser();</span>
+<span class="fc" id="L87">        accessPolicy.requireManage(actor, task.getProject(), &quot;Vous ne pouvez pas supprimer cette tâche&quot;);</span>
+<span class="fc" id="L88">        task.getProject().getTasks().remove(task);</span>
+<span class="fc" id="L89">        taskRepository.delete(task);</span>
+<span class="fc" id="L90">        events.deleted(task, actor);</span>
+<span class="fc" id="L91">    }</span>
+
+    /** Change l'affecté seulement s'il est différent ; le nouvel affecté est notifié. */
+    private void reassign(Task task, Long assigneeId, User actor) {
+<span class="pc bpc" id="L95" title="1 of 4 branches missed.">        boolean unchanged = assigneeId != null &amp;&amp; task.getAssignee() != null</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">                &amp;&amp; task.getAssignee().getId().equals(assigneeId);</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        if (!unchanged) {</span>
+<span class="fc" id="L98">            task.setAssignee(assigneeResolver.resolve(task.getProject(), assigneeId));</span>
+<span class="fc" id="L99">            events.notifyAssignee(task, actor);</span>
+        }
+<span class="fc" id="L101">    }</span>
+
+    private Task findTask(Long id) {
+<span class="pc" id="L104">        return taskRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Tâche&quot;, id));</span>
+    }
+
+    private static void requireNotArchived(Project project) {
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        if (project.isArchived()) {</span>
+<span class="fc" id="L109">            throw new BusinessRuleException(&quot;Impossible d'ajouter une tâche à un projet archivé&quot;);</span>
+        }
+<span class="fc" id="L111">    }</span>
+
+    private static void requireDueDateWithinProject(Project project, LocalDate dueDate) {
+<span class="fc bfc" id="L114" title="All 4 branches covered.">        if (dueDate != null &amp;&amp; dueDate.isAfter(project.getDeadline())) {</span>
+<span class="fc" id="L115">            throw new BusinessRuleException(&quot;L'échéance de la tâche dépasse la date limite du projet&quot;);</span>
+        }
+<span class="fc" id="L117">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

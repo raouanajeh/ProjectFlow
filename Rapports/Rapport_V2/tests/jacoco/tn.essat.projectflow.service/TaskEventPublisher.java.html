@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskEventPublisher.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskEventPublisher.java</span></div><h1>TaskEventPublisher.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import org.springframework.stereotype.Component;
+import tn.essat.projectflow.entity.ActivityType;
+import tn.essat.projectflow.entity.NotificationType;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+
+/**
+ * Effets de bord des opérations sur les tâches : journal d'activité et notifications.
+ * Les services de commande restent centrés sur les règles métier.
+ */
+@Component
+public class TaskEventPublisher {
+
+    private final NotificationPublisher notifications;
+    private final ActivityRecorder activities;
+
+<span class="fc" id="L20">    public TaskEventPublisher(NotificationPublisher notifications, ActivityRecorder activities) {</span>
+<span class="fc" id="L21">        this.notifications = notifications;</span>
+<span class="fc" id="L22">        this.activities = activities;</span>
+<span class="fc" id="L23">    }</span>
+
+    public void created(Task task, User actor) {
+<span class="fc" id="L26">        record(ActivityType.TASK_CREATED, actor.getFullName() + &quot; a créé la tâche « &quot; + task.getTitle() + &quot; »&quot;,</span>
+                task, actor);
+<span class="fc" id="L28">    }</span>
+
+    public void updated(Task task, User actor) {
+<span class="fc" id="L31">        record(ActivityType.TASK_UPDATED, actor.getFullName() + &quot; a modifié la tâche « &quot; + task.getTitle() + &quot; »&quot;,</span>
+                task, actor);
+<span class="fc" id="L33">    }</span>
+
+    public void deleted(Task task, User actor) {
+<span class="fc" id="L36">        record(ActivityType.TASK_DELETED, actor.getFullName() + &quot; a supprimé la tâche « &quot; + task.getTitle() + &quot; »&quot;,</span>
+                task, actor);
+<span class="fc" id="L38">    }</span>
+
+    public void assigned(Task task, User actor) {
+<span class="fc" id="L41">        notifyAssignee(task, actor);</span>
+<span class="fc" id="L42">        record(ActivityType.TASK_ASSIGNED, actor.getFullName() + &quot; a affecté « &quot; + task.getTitle() + &quot; » à &quot;</span>
+<span class="fc" id="L43">                + task.getAssignee().getFullName(), task, actor);</span>
+<span class="fc" id="L44">    }</span>
+
+    public void unassigned(Task task, User actor) {
+<span class="fc" id="L47">        record(ActivityType.TASK_ASSIGNED,</span>
+<span class="fc" id="L48">                actor.getFullName() + &quot; a retiré l'affectation de « &quot; + task.getTitle() + &quot; »&quot;, task, actor);</span>
+<span class="fc" id="L49">    }</span>
+
+    /** Notifie le nouvel affecté, sauf s'il s'est affecté lui-même la tâche. */
+    public void notifyAssignee(Task task, User actor) {
+<span class="fc" id="L53">        User assignee = task.getAssignee();</span>
+<span class="pc bpc" id="L54" title="1 of 4 branches missed.">        if (assignee == null || assignee.equals(actor)) {</span>
+<span class="fc" id="L55">            return;</span>
+        }
+<span class="fc" id="L57">        notifications.publish(assignee, NotificationType.TASK_ASSIGNED, actor.getFullName()</span>
+<span class="fc" id="L58">                + &quot; vous a affecté la tâche « &quot; + task.getTitle() + &quot; » (projet &quot; + task.getProject().getName() + &quot;)&quot;,</span>
+<span class="fc" id="L59">                task.getId());</span>
+<span class="fc" id="L60">    }</span>
+
+    /** Prévient le responsable quand un membre fait avancer sa tâche. */
+    public void statusChanged(Task task, TaskStatus previous, User actor, boolean changedByManager) {
+<span class="fc" id="L64">        User owner = task.getProject().getOwner();</span>
+<span class="pc bpc" id="L65" title="1 of 4 branches missed.">        if (!changedByManager &amp;&amp; !owner.equals(actor)) {</span>
+<span class="fc" id="L66">            notifications.publish(owner, NotificationType.TASK_STATUS_CHANGED, actor.getFullName() + &quot; a passé « &quot;</span>
+<span class="fc" id="L67">                    + task.getTitle() + &quot; » de &quot; + previous + &quot; à &quot; + task.getStatus(), task.getId());</span>
+        }
+<span class="fc" id="L69">        record(ActivityType.TASK_STATUS_CHANGED,</span>
+<span class="fc" id="L70">                actor.getFullName() + &quot; a passé « &quot; + task.getTitle() + &quot; » à &quot; + task.getStatus(), task, actor);</span>
+<span class="fc" id="L71">    }</span>
+
+    private void record(ActivityType type, String description, Task task, User actor) {
+<span class="fc" id="L74">        activities.record(type, description, actor, task.getProject());</span>
+<span class="fc" id="L75">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,102 @@
+{
+  "Backend : fichiers Java": {
+    "v1": 74,
+    "v2": 99
+  },
+  "Backend : LOC physiques": {
+    "v1": 3110,
+    "v2": 3632
+  },
+  "Backend : NLOC total (lizard)": {
+    "v1": 2619,
+    "v2": 2904
+  },
+  "Backend : NLOC dans les méthodes (lizard)": {
+    "v1": 1347,
+    "v2": 1316
+  },
+  "Backend : nombre de méthodes": {
+    "v1": 248,
+    "v2": 321
+  },
+  "Backend : complexité cyclomatique moyenne": {
+    "v1": 1.76,
+    "v2": 1.31
+  },
+  "Backend : complexité cyclomatique max": {
+    "v1": 38,
+    "v2": 4
+  },
+  "Backend : méthodes avec CC > 10": {
+    "v1": 5,
+    "v2": 0
+  },
+  "Backend : profondeur d'imbrication max": {
+    "v1": 5,
+    "v2": 2
+  },
+  "Backend : méthode la plus longue (NLOC)": {
+    "v1": 97,
+    "v2": 21
+  },
+  "Backend : méthodes de plus de 5 paramètres": {
+    "v1": 6,
+    "v2": 0
+  },
+  "Backend : duplication CPD (%)": {
+    "v1": 7.65,
+    "v2": 0.33
+  },
+  "Backend : indice de maintenabilité min": {
+    "v1": 7.32,
+    "v2": 29.65
+  },
+  "Backend : indice de maintenabilité pondéré par LOC": {
+    "v1": 34.67,
+    "v2": 42.71
+  },
+  "Backend : alertes PMD": {
+    "v1": 34,
+    "v2": 0
+  },
+  "Backend : alertes Checkstyle": {
+    "v1": 38,
+    "v2": 0
+  },
+  "Backend : total alertes PMD + Checkstyle": {
+    "v1": 72,
+    "v2": 0
+  },
+  "Backend : tests automatisés": {
+    "v1": 70,
+    "v2": 79
+  },
+  "Backend : couverture des lignes (%)": {
+    "v1": 91.9,
+    "v2": 96.3
+  },
+  "Backend : couverture des branches (%)": {
+    "v1": 64.6,
+    "v2": 78.8
+  },
+  "Frontend : LOC physiques": {
+    "v1": 2662,
+    "v2": 2631
+  },
+  "Frontend : complexité cyclomatique max": {
+    "v1": 7,
+    "v2": 7
+  },
+  "Frontend : avertissements ESLint": {
+    "v1": 11,
+    "v2": 0
+  },
+  "Frontend : duplication jscpd (%)": {
+    "v1": 5.68,
+    "v2": 1.98
+  },
+  "Frontend : couverture des lignes (%)": {
+    "v1": 25.62,
+    "v2": 28.52
+  }
+}

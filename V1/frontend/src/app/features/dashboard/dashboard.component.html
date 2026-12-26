@@ -1,0 +1,78 @@
+<app-page-header title="Tableau de bord"
+  [subtitle]="'Bonjour ' + (auth.currentUser()?.firstName ?? '') + ', voici l\'état de vos projets.'">
+  @if (auth.canManageProjects()) {
+    <a mat-flat-button routerLink="/projects"><mat-icon>add</mat-icon> Nouveau projet</a>
+  }
+</app-page-header>
+
+@if (loading()) {
+  <app-loading-state label="Chargement des indicateurs…" />
+} @else if (error()) {
+  <app-empty-state icon="cloud_off" title="Erreur de chargement" [message]="error()!">
+    <button mat-stroked-button (click)="load()">Réessayer</button>
+  </app-empty-state>
+} @else if (dashboard(); as data) {
+  <section class="stats">
+    <div class="stat card"><mat-icon class="ic indigo">folder_open</mat-icon><div><span>Projets</span><strong>{{ data.totalProjects }}</strong></div></div>
+    <div class="stat card"><mat-icon class="ic sky">rocket_launch</mat-icon><div><span>Projets actifs</span><strong>{{ data.activeProjects }}</strong></div></div>
+    <div class="stat card"><mat-icon class="ic violet">checklist</mat-icon><div><span>Tâches</span><strong>{{ data.totalTasks }}</strong></div></div>
+    <div class="stat card"><mat-icon class="ic green">task_alt</mat-icon><div><span>Terminées</span><strong>{{ data.completedTasks }}</strong></div></div>
+    <div class="stat card"><mat-icon class="ic red">schedule</mat-icon><div><span>En retard</span><strong>{{ data.overdueTasks }}</strong></div></div>
+    <div class="stat card"><mat-icon class="ic amber">person_check</mat-icon><div><span>Mes tâches ouvertes</span><strong>{{ data.myOpenTasks }}</strong></div></div>
+  </section>
+
+  <section class="progress card">
+    <div class="progress-head">
+      <h3>Progression globale</h3>
+      <strong>{{ data.globalProgress }}%</strong>
+    </div>
+    <div class="progress-track" role="progressbar" [attr.aria-valuenow]="data.globalProgress" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-fill" [style.width.%]="data.globalProgress"></div>
+    </div>
+    <p class="muted">{{ data.completedTasks }} tâche(s) terminée(s) sur {{ data.totalTasks }}</p>
+  </section>
+
+  <section class="charts">
+    <div class="card">
+      <h3>Répartition par statut</h3>
+      <div class="chart-box"><canvas #statusChart aria-label="Répartition des tâches par statut"></canvas></div>
+    </div>
+    <div class="card">
+      <h3>Répartition par priorité</h3>
+      <div class="chart-box"><canvas #priorityChart aria-label="Répartition des tâches par priorité"></canvas></div>
+    </div>
+  </section>
+
+  <section class="lists">
+    <div class="card">
+      <h3>Échéances des 7 prochains jours</h3>
+      @for (task of data.upcomingDeadlines; track task.id) {
+        <div class="row">
+          <div>
+            <strong>{{ task.title }}</strong>
+            <small class="muted">{{ task.projectName }} · {{ statusLabel(task.status) }}</small>
+          </div>
+          <span class="date">{{ task.dueDate | date: 'dd MMM' }}</span>
+        </div>
+      } @empty {
+        <p class="muted">Aucune échéance proche.</p>
+      }
+    </div>
+    <div class="card">
+      <h3>Activités récentes</h3>
+      @for (activity of data.recentActivities; track activity.id) {
+        <div class="row activity">
+          <mat-icon>history</mat-icon>
+          <div>
+            <span>{{ activity.description }}</span>
+            <small class="muted">{{ activity.createdAt | date: 'dd/MM/yyyy HH:mm' }}</small>
+          </div>
+        </div>
+      } @empty {
+        <p class="muted">Aucune activité pour le moment.</p>
+      }
+    </div>
+  </section>
+}
+
+<!-- Les canvas doivent exister avant le rendu des graphiques -->

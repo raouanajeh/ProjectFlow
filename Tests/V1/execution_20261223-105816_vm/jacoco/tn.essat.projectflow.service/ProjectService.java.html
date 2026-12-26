@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">ProjectService.java</span></div><h1>ProjectService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.project.MemberResponse;
+import tn.essat.projectflow.dto.project.ProjectRequest;
+import tn.essat.projectflow.dto.project.ProjectResponse;
+import tn.essat.projectflow.dto.user.UserSummary;
+import tn.essat.projectflow.entity.ActivityType;
+import tn.essat.projectflow.entity.Notification;
+import tn.essat.projectflow.entity.NotificationType;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.ProjectMember;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.entity.Role;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.exception.ConflictException;
+import tn.essat.projectflow.exception.ForbiddenOperationException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.repository.ActivityRepository;
+import tn.essat.projectflow.repository.NotificationRepository;
+import tn.essat.projectflow.repository.ProjectMemberRepository;
+import tn.essat.projectflow.repository.ProjectRepository;
+import tn.essat.projectflow.repository.UserRepository;
+import tn.essat.projectflow.security.CurrentUserService;
+
+/**
+ * Gestion des projets et de leurs membres.
+ */
+@Service
+public class ProjectService {
+
+    private final ProjectRepository projectRepository;
+    private final ProjectMemberRepository projectMemberRepository;
+    private final UserRepository userRepository;
+    private final NotificationRepository notificationRepository;
+    private final CurrentUserService currentUserService;
+    private final ActivityLogger activityLogger;
+
+    public ProjectService(ProjectRepository projectRepository, ProjectMemberRepository projectMemberRepository,
+                          UserRepository userRepository, NotificationRepository notificationRepository,
+<span class="fc" id="L49">                          ActivityRepository activityRepository, CurrentUserService currentUserService) {</span>
+<span class="fc" id="L50">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L51">        this.projectMemberRepository = projectMemberRepository;</span>
+<span class="fc" id="L52">        this.userRepository = userRepository;</span>
+<span class="fc" id="L53">        this.notificationRepository = notificationRepository;</span>
+<span class="fc" id="L54">        this.currentUserService = currentUserService;</span>
+<span class="fc" id="L55">        this.activityLogger = new ActivityLogger(activityRepository);</span>
+<span class="fc" id="L56">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;ProjectResponse&gt; listProjects(String search, ProjectStatus status) {
+<span class="fc" id="L60">        User user = currentUserService.getCurrentUser();</span>
+        List&lt;Project&gt; projects;
+<span class="pc bpc" id="L62" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L63">            projects = projectRepository.findAllByOrderByCreatedAtDesc();</span>
+        } else {
+<span class="fc" id="L65">            projects = projectRepository.findVisibleForUser(user.getId());</span>
+        }
+<span class="fc" id="L67">        List&lt;ProjectResponse&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        for (Project project : projects) {</span>
+<span class="fc bfc" id="L69" title="All 4 branches covered.">            if (status != null &amp;&amp; project.getStatus() != status) {</span>
+<span class="fc" id="L70">                continue;</span>
+            }
+<span class="pc bpc" id="L72" title="1 of 4 branches missed.">            if (search != null &amp;&amp; !search.isBlank()</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">                    &amp;&amp; !project.getName().toLowerCase(Locale.ROOT).contains(search.trim().toLowerCase(Locale.ROOT))) {</span>
+<span class="fc" id="L74">                continue;</span>
+            }
+<span class="fc" id="L76">            result.add(toResponse(project));</span>
+<span class="fc" id="L77">        }</span>
+<span class="fc" id="L78">        return result;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public ProjectResponse getProject(Long id) {
+<span class="fc" id="L83">        Project project = findProject(id);</span>
+<span class="fc" id="L84">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (!canView(user, project)) {</span>
+<span class="fc" id="L86">            throw new ForbiddenOperationException(&quot;Vous n'avez pas accès à ce projet&quot;);</span>
+        }
+<span class="fc" id="L88">        return toResponse(project);</span>
+    }
+
+    @Transactional
+    public ProjectResponse createProject(ProjectRequest request) {
+<span class="fc" id="L93">        User user = currentUserService.getCurrentUser();</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        if (user.getRole() == Role.TEAM_MEMBER) {</span>
+<span class="nc" id="L95">            throw new ForbiddenOperationException(&quot;Seuls les responsables de projet peuvent créer un projet&quot;);</span>
+        }
+<span class="fc" id="L97">        Project project = new Project();</span>
+<span class="fc" id="L98">        project.setName(request.name().trim());</span>
+<span class="fc" id="L99">        project.setDescription(request.description());</span>
+<span class="fc" id="L100">        project.setStartDate(request.startDate());</span>
+<span class="fc" id="L101">        project.setDeadline(request.deadline());</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        project.setStatus(request.status() == null ? ProjectStatus.ACTIVE : request.status());</span>
+<span class="fc" id="L103">        project.setOwner(user);</span>
+<span class="fc" id="L104">        Project saved = projectRepository.save(project);</span>
+<span class="fc" id="L105">        activityLogger.log(ActivityType.PROJECT_CREATED,</span>
+<span class="fc" id="L106">                user.getFullName() + &quot; a créé le projet « &quot; + saved.getName() + &quot; »&quot;, user, saved);</span>
+<span class="fc" id="L107">        return toResponse(saved);</span>
+    }
+
+    @Transactional
+    public ProjectResponse updateProject(Long id, ProjectRequest request) {
+<span class="fc" id="L112">        Project project = findProject(id);</span>
+<span class="fc" id="L113">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (!canManage(user, project)) {</span>
+<span class="fc" id="L115">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas modifier ce projet&quot;);</span>
+        }
+<span class="fc" id="L117">        project.setName(request.name().trim());</span>
+<span class="fc" id="L118">        project.setDescription(request.description());</span>
+<span class="fc" id="L119">        project.setStartDate(request.startDate());</span>
+<span class="fc" id="L120">        project.setDeadline(request.deadline());</span>
+<span class="pc bpc" id="L121" title="1 of 2 branches missed.">        if (request.status() != null) {</span>
+<span class="fc" id="L122">            project.setStatus(request.status());</span>
+        }
+<span class="fc" id="L124">        activityLogger.log(ActivityType.PROJECT_UPDATED,</span>
+<span class="fc" id="L125">                user.getFullName() + &quot; a modifié le projet « &quot; + project.getName() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L126">        return toResponse(project);</span>
+    }
+
+    @Transactional
+    public ProjectResponse archiveProject(Long id) {
+<span class="fc" id="L131">        Project project = findProject(id);</span>
+<span class="fc" id="L132">        User user = currentUserService.getCurrentUser();</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">        if (!canManage(user, project)) {</span>
+<span class="nc" id="L134">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas archiver ce projet&quot;);</span>
+        }
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        if (project.getStatus() == ProjectStatus.ARCHIVED) {</span>
+<span class="fc" id="L137">            throw new BusinessRuleException(&quot;Le projet est déjà archivé&quot;);</span>
+        }
+<span class="fc" id="L139">        project.setStatus(ProjectStatus.ARCHIVED);</span>
+<span class="fc" id="L140">        activityLogger.log(ActivityType.PROJECT_ARCHIVED,</span>
+<span class="fc" id="L141">                user.getFullName() + &quot; a archivé le projet « &quot; + project.getName() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L142">        return toResponse(project);</span>
+    }
+
+    @Transactional
+    public void deleteProject(Long id) {
+<span class="fc" id="L147">        Project project = findProject(id);</span>
+<span class="fc" id="L148">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc bfc" id="L149" title="All 2 branches covered.">        if (!canManage(user, project)) {</span>
+<span class="fc" id="L150">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas supprimer ce projet&quot;);</span>
+        }
+<span class="fc" id="L152">        String name = project.getName();</span>
+<span class="fc" id="L153">        projectRepository.delete(project);</span>
+<span class="fc" id="L154">        activityLogger.log(ActivityType.PROJECT_DELETED,</span>
+<span class="fc" id="L155">                user.getFullName() + &quot; a supprimé le projet « &quot; + name + &quot; »&quot;, user, null);</span>
+<span class="fc" id="L156">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;MemberResponse&gt; listMembers(Long projectId) {
+<span class="nc" id="L160">        Project project = findProject(projectId);</span>
+<span class="nc" id="L161">        User user = currentUserService.getCurrentUser();</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">        if (!canView(user, project)) {</span>
+<span class="nc" id="L163">            throw new ForbiddenOperationException(&quot;Vous n'avez pas accès à ce projet&quot;);</span>
+        }
+<span class="nc" id="L165">        return project.getMembers().stream().map(member -&gt; toMemberResponse(member, project)).toList();</span>
+    }
+
+    @Transactional
+    public MemberResponse addMember(Long projectId, Long userId) {
+<span class="fc" id="L170">        Project project = findProject(projectId);</span>
+<span class="fc" id="L171">        User user = currentUserService.getCurrentUser();</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">        if (!canManage(user, project)) {</span>
+<span class="nc" id="L173">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas gérer les membres de ce projet&quot;);</span>
+        }
+<span class="fc" id="L175">        User newMember = userRepository.findById(userId)</span>
+<span class="pc" id="L176">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, userId));</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">        if (!newMember.isActive()) {</span>
+<span class="nc" id="L178">            throw new BusinessRuleException(&quot;Impossible d'ajouter un compte désactivé&quot;);</span>
+        }
+<span class="fc bfc" id="L180" title="All 2 branches covered.">        if (projectMemberRepository.existsByProjectIdAndUserId(projectId, userId)) {</span>
+<span class="fc" id="L181">            throw new ConflictException(&quot;Cet utilisateur est déjà membre du projet&quot;);</span>
+        }
+<span class="fc" id="L183">        ProjectMember member = new ProjectMember(project, newMember);</span>
+<span class="fc" id="L184">        project.addMember(member);</span>
+<span class="fc" id="L185">        projectMemberRepository.save(member);</span>
+
+<span class="fc" id="L187">        Notification notification = new Notification();</span>
+<span class="fc" id="L188">        notification.setRecipient(newMember);</span>
+<span class="fc" id="L189">        notification.setType(NotificationType.PROJECT_MEMBER_ADDED);</span>
+<span class="fc" id="L190">        String message = user.getFullName() + &quot; vous a ajouté au projet « &quot; + project.getName() + &quot; »&quot;;</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">        notification.setMessage(message.length() &gt; 500 ? message.substring(0, 497) + &quot;...&quot; : message);</span>
+<span class="fc" id="L192">        notificationRepository.save(notification);</span>
+
+<span class="fc" id="L194">        activityLogger.log(ActivityType.MEMBER_ADDED,</span>
+<span class="fc" id="L195">                user.getFullName() + &quot; a ajouté &quot; + newMember.getFullName() + &quot; au projet « &quot;</span>
+<span class="fc" id="L196">                        + project.getName() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L197">        return toMemberResponse(member, project);</span>
+    }
+
+    @Transactional
+    public void removeMember(Long projectId, Long userId) {
+<span class="fc" id="L202">        Project project = findProject(projectId);</span>
+<span class="fc" id="L203">        User user = currentUserService.getCurrentUser();</span>
+<span class="pc bpc" id="L204" title="1 of 2 branches missed.">        if (!canManage(user, project)) {</span>
+<span class="nc" id="L205">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas gérer les membres de ce projet&quot;);</span>
+        }
+<span class="fc" id="L207">        ProjectMember member = projectMemberRepository.findByProjectIdAndUserId(projectId, userId)</span>
+<span class="pc" id="L208">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Membre&quot;, userId));</span>
+<span class="fc bfc" id="L209" title="All 2 branches covered.">        for (Task task : project.getTasks()) {</span>
+<span class="pc bpc" id="L210" title="2 of 4 branches missed.">            if (task.getAssignee() != null &amp;&amp; task.getAssignee().getId().equals(userId)) {</span>
+<span class="fc" id="L211">                task.setAssignee(null);</span>
+            }
+<span class="fc" id="L213">        }</span>
+<span class="fc" id="L214">        project.getMembers().remove(member);</span>
+<span class="fc" id="L215">        activityLogger.log(ActivityType.MEMBER_REMOVED,</span>
+<span class="fc" id="L216">                user.getFullName() + &quot; a retiré &quot; + member.getUser().getFullName() + &quot; du projet « &quot;</span>
+<span class="fc" id="L217">                        + project.getName() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L218">    }</span>
+
+    private Project findProject(Long id) {
+<span class="fc" id="L221">        return projectRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Projet&quot;, id));</span>
+    }
+
+    private boolean canView(User user, Project project) {
+<span class="fc bfc" id="L225" title="All 2 branches covered.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="fc" id="L226">            return true;</span>
+        }
+<span class="fc bfc" id="L228" title="All 2 branches covered.">        if (project.getOwner().getId().equals(user.getId())) {</span>
+<span class="fc" id="L229">            return true;</span>
+        }
+<span class="fc" id="L231">        return project.hasMember(user);</span>
+    }
+
+    private boolean canManage(User user, Project project) {
+<span class="pc bpc" id="L235" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L236">            return true;</span>
+        }
+<span class="fc bfc" id="L238" title="All 4 branches covered.">        return user.getRole() == Role.PROJECT_MANAGER &amp;&amp; project.getOwner().getId().equals(user.getId());</span>
+    }
+
+    private ProjectResponse toResponse(Project project) {
+<span class="fc" id="L242">        long total = project.getTasks().size();</span>
+<span class="fc" id="L243">        long done = 0;</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">        for (Task task : project.getTasks()) {</span>
+<span class="fc bfc" id="L245" title="All 2 branches covered.">            if (task.getStatus() == TaskStatus.DONE) {</span>
+<span class="fc" id="L246">                done++;</span>
+            }
+<span class="fc" id="L248">        }</span>
+<span class="fc bfc" id="L249" title="All 2 branches covered.">        int progress = total == 0 ? 0 : (int) Math.round(done * 100.0 / total);</span>
+<span class="pc bpc" id="L250" title="1 of 2 branches missed.">        boolean overdue = project.getDeadline().isBefore(LocalDate.now())</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">                &amp;&amp; project.getStatus() != ProjectStatus.COMPLETED</span>
+<span class="pc bnc" id="L252" title="All 2 branches missed.">                &amp;&amp; project.getStatus() != ProjectStatus.ARCHIVED;</span>
+<span class="fc" id="L253">        User owner = project.getOwner();</span>
+<span class="fc" id="L254">        UserSummary ownerSummary = new UserSummary(owner.getId(), owner.getFirstName() + &quot; &quot; + owner.getLastName(),</span>
+<span class="fc" id="L255">                owner.getEmail(), owner.getRole(), owner.getJobTitle());</span>
+<span class="fc" id="L256">        List&lt;MemberResponse&gt; members = project.getMembers().stream()</span>
+<span class="fc" id="L257">                .map(member -&gt; toMemberResponse(member, project)).toList();</span>
+<span class="fc" id="L258">        return new ProjectResponse(project.getId(), project.getName(), project.getDescription(),</span>
+<span class="fc" id="L259">                project.getStartDate(), project.getDeadline(), project.getStatus(), ownerSummary, members,</span>
+<span class="fc" id="L260">                total, done, progress, overdue, project.getCreatedAt());</span>
+    }
+
+    private MemberResponse toMemberResponse(ProjectMember member, Project project) {
+<span class="fc" id="L264">        User user = member.getUser();</span>
+<span class="fc" id="L265">        long assigned = project.getTasks().stream()</span>
+<span class="pc bnc" id="L266" title="All 4 branches missed.">                .filter(task -&gt; task.getAssignee() != null &amp;&amp; task.getAssignee().getId().equals(user.getId()))</span>
+<span class="fc" id="L267">                .count();</span>
+<span class="fc" id="L268">        return new MemberResponse(user.getId(), user.getFirstName() + &quot; &quot; + user.getLastName(), user.getEmail(),</span>
+<span class="fc" id="L269">                user.getRole(), user.getJobTitle(), member.getJoinedAt(), assigned);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

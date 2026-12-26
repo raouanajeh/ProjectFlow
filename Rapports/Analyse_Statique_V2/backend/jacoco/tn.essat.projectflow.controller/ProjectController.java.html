@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.controller</a> &gt; <span class="el_source">ProjectController.java</span></div><h1>ProjectController.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import tn.essat.projectflow.dto.project.AddMemberRequest;
+import tn.essat.projectflow.dto.project.MemberResponse;
+import tn.essat.projectflow.dto.project.ProjectRequest;
+import tn.essat.projectflow.dto.project.ProjectResponse;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.service.ProjectMemberService;
+import tn.essat.projectflow.service.ProjectService;
+
+@RestController
+@RequestMapping(&quot;/api/projects&quot;)
+@Tag(name = &quot;Projets&quot;)
+public class ProjectController {
+
+    private final ProjectService projectService;
+    private final ProjectMemberService memberService;
+
+<span class="fc" id="L35">    public ProjectController(ProjectService projectService, ProjectMemberService memberService) {</span>
+<span class="fc" id="L36">        this.projectService = projectService;</span>
+<span class="fc" id="L37">        this.memberService = memberService;</span>
+<span class="fc" id="L38">    }</span>
+
+    @GetMapping
+    @Operation(summary = &quot;Lister les projets visibles&quot;)
+    public List&lt;ProjectResponse&gt; list(@RequestParam(required = false) String search,
+                                      @RequestParam(required = false) ProjectStatus status) {
+<span class="fc" id="L44">        return projectService.listProjects(search, status);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ProjectResponse get(@PathVariable Long id) {
+<span class="fc" id="L49">        return projectService.getProject(id);</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = &quot;Créer un projet (ADMIN ou PROJECT_MANAGER)&quot;)
+    public ProjectResponse create(@Valid @RequestBody ProjectRequest request) {
+<span class="fc" id="L56">        return projectService.createProject(request);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public ProjectResponse update(@PathVariable Long id, @Valid @RequestBody ProjectRequest request) {
+<span class="fc" id="L61">        return projectService.updateProject(id, request);</span>
+    }
+
+    @PatchMapping(&quot;/{id}/archive&quot;)
+    @Operation(summary = &quot;Archiver un projet&quot;)
+    public ProjectResponse archive(@PathVariable Long id) {
+<span class="fc" id="L67">        return projectService.archiveProject(id);</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+<span class="fc" id="L73">        projectService.deleteProject(id);</span>
+<span class="fc" id="L74">    }</span>
+
+    @GetMapping(&quot;/{id}/members&quot;)
+    public List&lt;MemberResponse&gt; members(@PathVariable Long id) {
+<span class="nc" id="L78">        return memberService.listMembers(id);</span>
+    }
+
+    @PostMapping(&quot;/{id}/members&quot;)
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = &quot;Ajouter un membre au projet&quot;)
+    public MemberResponse addMember(@PathVariable Long id, @Valid @RequestBody AddMemberRequest request) {
+<span class="fc" id="L85">        return memberService.addMember(id, request.userId());</span>
+    }
+
+    @DeleteMapping(&quot;/{id}/members/{userId}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void removeMember(@PathVariable Long id, @PathVariable Long userId) {
+<span class="fc" id="L91">        memberService.removeMember(id, userId);</span>
+<span class="fc" id="L92">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

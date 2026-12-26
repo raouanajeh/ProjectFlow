@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CurrentUserService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.security</a> &gt; <span class="el_source">CurrentUserService.java</span></div><h1>CurrentUserService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.security;
+
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.repository.UserRepository;
+
+/** Donne accès à l'utilisateur connecté (entité JPA). */
+@Service
+public class CurrentUserService {
+
+    private final UserRepository userRepository;
+
+<span class="fc" id="L17">    public CurrentUserService(UserRepository userRepository) {</span>
+<span class="fc" id="L18">        this.userRepository = userRepository;</span>
+<span class="fc" id="L19">    }</span>
+
+    public Long getCurrentUserId() {
+<span class="fc" id="L22">        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="pc bpc" id="L23" title="2 of 4 branches missed.">        if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUser principal)) {</span>
+<span class="nc" id="L24">            throw new AuthenticationCredentialsNotFoundException(&quot;Aucun utilisateur connecté&quot;);</span>
+        }
+<span class="fc" id="L26">        return principal.getId();</span>
+    }
+
+    public User getCurrentUser() {
+<span class="fc" id="L30">        Long id = getCurrentUserId();</span>
+<span class="pc" id="L31">        return userRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, id));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

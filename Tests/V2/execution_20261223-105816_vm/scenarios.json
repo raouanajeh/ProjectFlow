@@ -1,0 +1,271 @@
+{
+  "api": "http://localhost:8092/api",
+  "passed": 44,
+  "total": 44,
+  "results": [
+    {
+      "id": "S01",
+      "scenario": "L'API répond et son état de santé est UP",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S02",
+      "scenario": "Une route protégée sans jeton est refusée",
+      "ok": true,
+      "detail": "HTTP 401, attendu 401"
+    },
+    {
+      "id": "S03",
+      "scenario": "Une connexion avec un mauvais mot de passe est refusée",
+      "ok": true,
+      "detail": "HTTP 401, attendu 401"
+    },
+    {
+      "id": "S04",
+      "scenario": "L'administrateur de démonstration se connecte (JWT)",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S05",
+      "scenario": "L'inscription publique crée un compte TEAM_MEMBER",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S06",
+      "scenario": "Un mot de passe faible est refusé avec le champ en erreur",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S07",
+      "scenario": "L'administrateur crée un responsable de projet",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S08",
+      "scenario": "L'administrateur crée un second membre",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S09",
+      "scenario": "Un membre d'équipe ne peut pas créer de projet",
+      "ok": true,
+      "detail": "HTTP 403, attendu 403"
+    },
+    {
+      "id": "S10",
+      "scenario": "Une date limite antérieure à la date de début est refusée",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S11",
+      "scenario": "Le responsable crée un projet",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S12",
+      "scenario": "Le responsable ajoute un membre au projet",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S13",
+      "scenario": "Ajouter deux fois le même membre est un conflit",
+      "ok": true,
+      "detail": "HTTP 409, attendu 409"
+    },
+    {
+      "id": "S14",
+      "scenario": "Le membre ajouté voit le projet",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S15",
+      "scenario": "Un utilisateur non membre ne voit pas le projet",
+      "ok": true,
+      "detail": "HTTP 403, attendu 403"
+    },
+    {
+      "id": "S16",
+      "scenario": "Une échéance après la date limite du projet est refusée",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S17",
+      "scenario": "Une tâche sans titre est refusée",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S18",
+      "scenario": "Le responsable crée une tâche (statut TODO par défaut)",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S19",
+      "scenario": "Le responsable crée une tâche dont l'échéance est passée",
+      "ok": true,
+      "detail": "HTTP 201, attendu 201"
+    },
+    {
+      "id": "S20",
+      "scenario": "Affecter une tâche à un non-membre est refusé",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S21",
+      "scenario": "Affecter une tâche à un membre du projet",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S22",
+      "scenario": "Le membre affecté reçoit une notification TASK_ASSIGNED",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S23",
+      "scenario": "Kanban : le membre passe sa tâche en IN_PROGRESS",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S24",
+      "scenario": "Kanban : le membre passe sa tâche en REVIEW",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S25",
+      "scenario": "Kanban : le membre ne peut pas valider (DONE)",
+      "ok": true,
+      "detail": "HTTP 403, attendu 403"
+    },
+    {
+      "id": "S26",
+      "scenario": "Kanban : le responsable valide la tâche (DONE)",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S27",
+      "scenario": "Le responsable est notifié des changements de statut",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S28",
+      "scenario": "Recherche par mot-clé du titre, insensible à la casse",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S29",
+      "scenario": "Filtres combinés statut + priorité + projet",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S30",
+      "scenario": "Filtre par membre affecté",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S31",
+      "scenario": "Filtre des tâches en retard",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S32",
+      "scenario": "Filtre par intervalle d'échéance",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S33",
+      "scenario": "Une valeur de filtre invalide renvoie 400",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S34",
+      "scenario": "Tableau de bord : compteurs du projet du responsable",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S35",
+      "scenario": "Modifier une tâche",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S36",
+      "scenario": "Archiver le projet",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S37",
+      "scenario": "Un projet archivé refuse les nouvelles tâches",
+      "ok": true,
+      "detail": "HTTP 400, attendu 400"
+    },
+    {
+      "id": "S38",
+      "scenario": "Un responsable ne peut pas changer les rôles",
+      "ok": true,
+      "detail": "HTTP 403, attendu 403"
+    },
+    {
+      "id": "S39",
+      "scenario": "L'administrateur change un rôle",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S40",
+      "scenario": "L'administrateur désactive un compte",
+      "ok": true,
+      "detail": "HTTP 200, attendu 200"
+    },
+    {
+      "id": "S41",
+      "scenario": "Un compte désactivé ne peut plus se connecter",
+      "ok": true,
+      "detail": "HTTP 401, attendu 401"
+    },
+    {
+      "id": "S42",
+      "scenario": "Supprimer une tâche",
+      "ok": true,
+      "detail": "HTTP 204, attendu 204"
+    },
+    {
+      "id": "S43",
+      "scenario": "Supprimer le projet",
+      "ok": true,
+      "detail": "HTTP 204, attendu 204"
+    },
+    {
+      "id": "S44",
+      "scenario": "Le projet supprimé n'existe plus",
+      "ok": true,
+      "detail": "HTTP 404, attendu 404"
+    }
+  ]
+}

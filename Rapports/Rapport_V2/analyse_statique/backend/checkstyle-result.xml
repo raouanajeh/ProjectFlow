@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="9.3">
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/UserSummary.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateRoleRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/UserResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/NewAccount.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateProfileRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/ChangePasswordRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateStatusRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/auth/LoginRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/auth/AuthResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/task/TaskResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/task/UpdateTaskStatusRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/task/TaskFilter.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/task/TaskRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/task/AssignTaskRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/notification/NotificationResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/project/MemberResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/project/AddMemberRequest.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/dashboard/DashboardResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/dto/dashboard/ActivityResponse.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/config/DashboardProperties.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/config/OpenApiConfig.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/config/CorsProperties.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/config/ClockConfig.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/config/JwtProperties.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/UserRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/ProjectRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/spec/TaskSpecifications.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/TaskRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/NotificationRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/ProjectMemberRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/repository/ActivityRepository.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/ProjectFlowApplication.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/ForbiddenOperationException.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/BusinessRuleException.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/ApiError.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/ConflictException.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/exception/ResourceNotFoundException.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/common/Percentages.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/common/TextUtils.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/validation/StrongPassword.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/validation/DateRange.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/validation/PasswordPolicy.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/validation/ValidDateRange.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/validation/DateRangeValidator.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/AuthService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/ActivityRecorder.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/AssigneeResolver.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/ProjectMemberService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/TaskWorkflowService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/TaskStatisticsService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/TaskEventPublisher.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/impl/DatabaseActivityRecorder.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/impl/DatabaseNotificationPublisher.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/ProjectService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/ProjectEventPublisher.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/TaskQueryService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/TaskCommandService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/NotificationPublisher.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/UserService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/UserAccountFactory.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/service/NotificationService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/mapper/TaskMapper.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/mapper/ActivityMapper.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/mapper/NotificationMapper.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/mapper/ProjectMapper.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/mapper/UserMapper.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/Project.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/Role.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/AuditableEntity.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/User.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/Notification.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/ProjectStatus.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/Activity.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/Task.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/ProjectMember.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/TaskStatus.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/NotificationType.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/TaskPriority.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/entity/ActivityType.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/NotificationController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/UserController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/DashboardController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/TaskController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/AuthController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/controller/ProjectController.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/JwtService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/SecurityConfig.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/CurrentUserService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java">
+</file>
+<file name="/home/user/ProjectFlow_Final/ProjectFlow_V2/backend/src/main/java/tn/essat/projectflow/security/ProjectAccessPolicy.java">
+</file>
+</checkstyle>

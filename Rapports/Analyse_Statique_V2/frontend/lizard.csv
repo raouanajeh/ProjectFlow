@@ -1,0 +1,284 @@
+1,1,6,1,1,"(anonymous)@26-26@src/app/shared/components/user-avatar.component.ts","src/app/shared/components/user-avatar.component.ts","(anonymous)","(anonymous)",26,26,0
+1,1,9,1,1,"(anonymous)@28-28@src/app/shared/components/user-avatar.component.ts","src/app/shared/components/user-avatar.component.ts","(anonymous)","(anonymous)",28,28,0
+6,1,39,0,7,"(anonymous)@23-29@src/app/shared/components/user-avatar.component.ts","src/app/shared/components/user-avatar.component.ts","(anonymous)","(anonymous)",23,29,0
+1,1,9,2,1,"(anonymous)@33-33@src/app/shared/components/user-avatar.component.ts","src/app/shared/components/user-avatar.component.ts","(anonymous)","(anonymous)",33,33,0
+4,1,36,0,4,"(anonymous)@32-35@src/app/shared/components/user-avatar.component.ts","src/app/shared/components/user-avatar.component.ts","(anonymous)","(anonymous)",32,35,0
+1,1,13,1,1,"(anonymous)@41-41@src/app/shared/utils/labels.ts","src/app/shared/utils/labels.ts","(anonymous)","(anonymous)",41,41,0
+4,2,54,2,4,"toOptions@39-42@src/app/shared/utils/labels.ts","src/app/shared/utils/labels.ts","toOptions","toOptions ( labels , keys )",39,42,0
+15,7,110,1,15,"(anonymous)@8-22@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","(anonymous)","(anonymous)",8,22,1
+3,1,26,2,17,"matchFieldsValidator@7-23@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","matchFieldsValidator","matchFieldsValidator ( field , confirmField )",7,23,0
+8,4,60,1,8,"(anonymous)@27-34@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","(anonymous)","(anonymous)",27,34,1
+3,1,26,2,10,"dateRangeValidator@26-35@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","dateRangeValidator","dateRangeValidator ( startField , endField )",26,35,0
+8,2,80,1,8,"toIsoDate@38-45@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","toIsoDate","toIsoDate ( date )",38,45,1
+7,2,59,1,7,"fromIsoDate@48-54@src/app/shared/utils/validators.ts","src/app/shared/utils/validators.ts","fromIsoDate","fromIsoDate ( value )",48,54,1
+3,2,17,1,3,"transform@9-11@src/app/shared/pipes/label.pipes.ts","src/app/shared/pipes/label.pipes.ts","transform","transform ( status )",9,11,0
+3,2,17,1,3,"transform@16-18@src/app/shared/pipes/label.pipes.ts","src/app/shared/pipes/label.pipes.ts","transform","transform ( priority )",16,18,0
+3,2,17,1,3,"transform@23-25@src/app/shared/pipes/label.pipes.ts","src/app/shared/pipes/label.pipes.ts","transform","transform ( status )",23,25,0
+3,2,17,1,3,"transform@30-32@src/app/shared/pipes/label.pipes.ts","src/app/shared/pipes/label.pipes.ts","transform","transform ( role )",30,32,0
+4,1,24,1,4,"next@49-52@src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","next","next ( tasks )",49,52,0
+1,1,12,0,1,"error@53-53@src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","error","error ( )",53,53,0
+6,1,36,0,9,"ngOnInit@47-55@src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts","ngOnInit","ngOnInit ( )",47,55,0
+1,1,13,1,1,"next@95-95@src/app/features/team/user-form-dialog/user-form-dialog.component.ts","src/app/features/team/user-form-dialog/user-form-dialog.component.ts","next","next ( user )",95,95,0
+4,1,29,1,4,"error@96-99@src/app/features/team/user-form-dialog/user-form-dialog.component.ts","src/app/features/team/user-form-dialog/user-form-dialog.component.ts","error","error ( error )",96,99,0
+11,2,63,0,14,"save@88-101@src/app/features/team/user-form-dialog/user-form-dialog.component.ts","src/app/features/team/user-form-dialog/user-form-dialog.component.ts","save","save ( )",88,101,1
+1,1,6,0,1,"(anonymous)@53-53@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","(anonymous)","(anonymous)",53,53,0
+5,1,29,0,5,"constructor@50-54@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","constructor","constructor ( )",50,54,0
+3,1,12,0,3,"ngOnInit@56-58@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","ngOnInit","ngOnInit ( )",56,58,0
+5,1,33,1,5,"next@63-67@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","next","next ( users )",63,67,0
+4,1,29,1,4,"error@68-71@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","error","error ( error )",68,71,0
+7,1,42,0,14,"load@60-73@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","load","load ( )",60,73,0
+3,1,15,1,3,"roleLabel@75-77@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","roleLabel","roleLabel ( role )",75,77,0
+3,1,24,1,3,"isSelf@79-81@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","isSelf","isSelf ( user )",79,81,0
+6,2,28,1,6,"(anonymous)@84-89@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","(anonymous)","(anonymous)",84,89,1
+3,1,36,0,8,"create@83-90@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","create","create ( )",83,90,0
+3,1,28,1,3,"showTasks@92-94@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","showTasks","showTasks ( user )",92,94,0
+4,1,30,1,4,"next@98-101@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","next","next ( updated )",98,101,0
+1,1,13,1,1,"error@102-102@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","error","error ( error )",102,102,0
+6,1,39,2,9,"changeRole@96-104@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","changeRole","changeRole ( user , role )",96,104,0
+4,2,28,1,4,"next@108-111@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","next","next ( updated )",108,111,0
+1,1,13,1,1,"error@112-112@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","error","error ( error )",112,112,0
+6,1,38,1,9,"toggleActive@106-114@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","toggleActive","toggleActive ( user )",106,114,0
+1,2,14,1,1,"(anonymous)@117-117@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","(anonymous)","(anonymous)",117,117,0
+1,1,10,1,1,"(anonymous)@117-117@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","(anonymous)","(anonymous)",117,117,0
+3,1,21,1,3,"replace@116-118@src/app/features/team/team-list/team-list.component.ts","src/app/features/team/team-list/team-list.component.ts","replace","replace ( updated )",116,118,0
+1,1,6,0,1,"(anonymous)@61-61@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","(anonymous)","(anonymous)",61,61,0
+5,1,29,0,5,"constructor@58-62@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","constructor","constructor ( )",58,62,0
+1,1,9,1,1,"(anonymous)@68-68@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","(anonymous)","(anonymous)",68,68,0
+1,1,9,1,1,"(anonymous)@69-69@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","(anonymous)","(anonymous)",69,69,0
+7,2,71,0,7,"ngOnInit@64-70@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","ngOnInit","ngOnInit ( )",64,70,1
+3,1,23,0,3,"reset@72-74@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","reset","reset ( )",72,74,0
+13,1,81,0,13,"emit@76-88@src/app/features/tasks/task-filters/task-filters.component.ts","src/app/features/tasks/task-filters/task-filters.component.ts","emit","emit ( )",76,88,0
+11,3,64,1,11,"valuesFromTask@33-43@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","valuesFromTask","valuesFromTask ( task )",33,43,0
+6,1,41,1,6,"emptyValues@45-50@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","emptyValues","emptyValues ( projectId )",45,50,0
+1,1,10,1,1,"(anonymous)@85-85@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",85,85,0
+1,2,16,0,2,"(anonymous)@84-85@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",84,85,0
+1,1,16,1,1,"(anonymous)@94-94@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",94,94,0
+9,2,66,0,9,"(anonymous)@88-96@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",88,96,1
+1,1,7,1,1,"(anonymous)@103-103@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",103,103,0
+1,1,21,1,1,"next@103-103@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","next","next ( projects )",103,103,0
+1,1,16,1,1,"error@104-104@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","error","error ( error )",104,104,0
+1,1,13,0,1,"(anonymous)@106-106@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","(anonymous)","(anonymous)",106,106,0
+10,2,63,0,10,"ngOnInit@98-107@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","ngOnInit","ngOnInit ( )",98,107,1
+1,1,13,1,1,"next@127-127@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","next","next ( task )",127,127,0
+4,1,29,1,4,"error@128-131@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","error","error ( error )",128,131,0
+22,4,148,0,25,"save@109-133@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","save","save ( )",109,133,1
+12,2,133,2,12,"buildForm@136-147@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","buildForm","buildForm ( task , projectId )",136,147,0
+7,5,61,1,7,"canManage@149-155@src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts","canManage","canManage ( project )",149,155,1
+4,2,27,0,4,"initialProjectId@49-52@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","initialProjectId","initialProjectId ( )",49,52,0
+4,1,26,0,4,"ngOnInit@54-57@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","ngOnInit","ngOnInit ( )",54,57,0
+4,1,21,1,4,"onFilterChange@59-62@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","onFilterChange","onFilterChange ( filter )",59,62,0
+4,1,24,1,4,"next@68-71@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","next","next ( tasks )",68,71,0
+4,1,29,1,4,"error@72-75@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","error","error ( error )",72,75,0
+8,1,49,0,14,"load@64-77@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","load","load ( )",64,77,0
+6,2,23,1,6,"(anonymous)@81-86@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",81,86,1
+4,1,48,0,9,"create@79-87@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","create","create ( )",79,87,0
+6,2,23,1,6,"(anonymous)@91-96@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",91,96,1
+4,1,45,1,9,"edit@89-97@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","edit","edit ( task )",89,97,0
+1,2,14,1,1,"(anonymous)@102-102@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",102,102,0
+1,1,10,1,1,"(anonymous)@102-102@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",102,102,0
+4,1,32,1,4,"next@101-104@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","next","next ( updated )",101,104,0
+1,1,13,1,1,"error@105-105@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","error","error ( error )",105,105,0
+6,1,39,2,9,"changeStatus@99-107@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","changeStatus","changeStatus ( task , status )",99,107,0
+1,1,8,1,1,"(anonymous)@119-119@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",119,119,0
+1,1,10,1,1,"(anonymous)@119-119@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",119,119,0
+4,1,26,0,4,"next@118-121@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","next","next ( )",118,121,0
+1,1,13,1,1,"error@122-122@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","error","error ( error )",122,122,0
+9,2,35,1,12,"(anonymous)@113-124@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","(anonymous)","(anonymous)",113,124,1
+6,1,64,1,17,"remove@109-125@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","remove","remove ( task )",109,125,0
+4,3,45,1,4,"canEditStatus@127-130@src/app/features/tasks/task-list/task-list.component.ts","src/app/features/tasks/task-list/task-list.component.ts","canEditStatus","canEditStatus ( task )",127,130,0
+1,1,12,0,1,"next@49-49@src/app/features/auth/register/register.component.ts","src/app/features/auth/register/register.component.ts","next","next ( )",49,49,0
+4,1,29,1,4,"error@50-53@src/app/features/auth/register/register.component.ts","src/app/features/auth/register/register.component.ts","error","error ( error )",50,53,0
+13,2,97,0,16,"submit@40-55@src/app/features/auth/register/register.component.ts","src/app/features/auth/register/register.component.ts","submit","submit ( )",40,55,1
+4,2,32,0,4,"next@41-44@src/app/features/auth/login/login.component.ts","src/app/features/auth/login/login.component.ts","next","next ( )",41,44,0
+4,1,29,1,4,"error@45-48@src/app/features/auth/login/login.component.ts","src/app/features/auth/login/login.component.ts","error","error ( error )",45,48,0
+12,2,73,0,18,"submit@33-50@src/app/features/auth/login/login.component.ts","src/app/features/auth/login/login.component.ts","submit","submit ( )",33,50,1
+5,1,33,1,5,"next@54-58@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","next","next ( user )",54,58,0
+4,1,24,1,4,"error@59-62@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","error","error ( error )",59,62,0
+11,2,64,0,18,"saveProfile@47-64@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","saveProfile","saveProfile ( )",47,64,1
+5,1,31,0,5,"next@74-78@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","next","next ( )",74,78,0
+4,1,24,1,4,"error@79-82@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","error","error ( error )",79,82,0
+12,2,77,0,19,"changePassword@66-84@src/app/features/profile/profile.component.ts","src/app/features/profile/profile.component.ts","changePassword","changePassword ( )",66,84,1
+8,5,60,0,8,"(anonymous)@49-56@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",49,56,1
+3,1,12,0,3,"ngOnInit@58-60@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","ngOnInit","ngOnInit ( )",58,60,0
+5,1,37,1,5,"next@69-73@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","next","next ( {} project tasks )",69,73,0
+4,1,29,1,4,"error@74-77@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","error","error ( error )",74,77,0
+11,1,71,0,18,"load@62-79@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","load","load ( )",62,79,0
+6,2,26,1,6,"(anonymous)@83-88@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",83,88,1
+4,1,43,1,9,"edit@81-89@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","edit","edit ( project )",81,89,0
+4,1,24,1,4,"next@98-101@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","next","next ( updated )",98,101,0
+1,1,13,1,1,"error@102-102@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","error","error ( error )",102,102,0
+9,2,35,1,12,"(anonymous)@93-104@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",93,104,1
+4,1,35,1,15,"archive@91-105@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","archive","archive ( project )",91,105,0
+4,1,25,0,4,"next@114-117@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","next","next ( )",114,117,0
+1,1,13,1,1,"error@118-118@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","error","error ( error )",118,118,0
+9,2,35,1,12,"(anonymous)@109-120@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",109,120,1
+4,1,37,1,15,"remove@107-121@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","remove","remove ( project )",107,121,0
+6,2,28,1,6,"(anonymous)@125-130@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",125,130,1
+4,1,41,1,9,"addMember@123-131@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","addMember","addMember ( project )",123,131,0
+4,1,20,0,4,"next@140-143@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","next","next ( )",140,143,0
+1,1,13,1,1,"error@144-144@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","error","error ( error )",144,144,0
+9,2,37,1,12,"(anonymous)@135-146@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",135,146,1
+4,1,44,3,15,"removeMember@133-147@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","removeMember","removeMember ( project , userId , name )",133,147,0
+6,2,23,1,6,"(anonymous)@151-156@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","(anonymous)","(anonymous)",151,156,1
+4,1,49,1,9,"createTask@149-157@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","createTask","createTask ( project )",149,157,0
+5,2,51,4,5,"confirm@162-166@src/app/features/projects/project-detail/project-detail.component.ts","src/app/features/projects/project-detail/project-detail.component.ts","confirm","confirm ( title , message , confirmLabel , danger false )",162,166,0
+1,1,4,1,1,"(anonymous)@54-54@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","(anonymous)","(anonymous)",54,54,0
+1,3,26,1,1,"(anonymous)@56-56@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","(anonymous)","(anonymous)",56,56,0
+6,1,39,0,6,"(anonymous)@53-58@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","(anonymous)","(anonymous)",53,58,0
+4,1,24,1,4,"next@62-65@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","next","next ( users )",62,65,0
+4,1,27,1,4,"error@66-69@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","error","error ( error )",66,69,0
+6,1,28,0,12,"ngOnInit@60-71@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","ngOnInit","ngOnInit ( )",60,71,0
+1,1,13,1,1,"next@81-81@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","next","next ( member )",81,81,0
+4,1,29,1,4,"error@82-85@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","error","error ( error )",82,85,0
+12,2,70,0,15,"add@73-87@src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","src/app/features/projects/add-member-dialog/add-member-dialog.component.ts","add","add ( )",73,87,1
+1,1,6,0,1,"(anonymous)@51-51@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","(anonymous)","(anonymous)",51,51,0
+5,1,33,0,5,"constructor@48-52@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","constructor","constructor ( )",48,52,0
+3,1,12,0,3,"ngOnInit@54-56@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","ngOnInit","ngOnInit ( )",54,56,0
+4,1,24,1,4,"next@62-65@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","next","next ( projects )",62,65,0
+4,1,29,1,4,"error@66-69@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","error","error ( error )",66,69,0
+8,2,59,0,14,"load@58-71@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","load","load ( )",58,71,0
+4,1,26,1,4,"setStatus@73-76@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","setStatus","setStatus ( status )",73,76,0
+6,2,32,1,6,"(anonymous)@82-87@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","(anonymous)","(anonymous)",82,87,1
+6,1,40,0,11,"openCreate@78-88@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","openCreate","openCreate ( )",78,88,0
+3,1,24,1,3,"open@90-92@src/app/features/projects/project-list/project-list.component.ts","src/app/features/projects/project-list/project-list.component.ts","open","open ( project )",90,92,0
+1,1,13,1,1,"next@60-60@src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","next","next ( project )",60,60,0
+4,1,29,1,4,"error@61-64@src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","error","error ( error )",61,64,0
+22,6,140,0,25,"save@42-66@src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","src/app/features/projects/project-form-dialog/project-form-dialog.component.ts","save","save ( )",42,66,1
+3,1,12,0,3,"ngOnInit@40-42@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","ngOnInit","ngOnInit ( )",40,42,0
+3,1,12,0,3,"ngAfterViewInit@44-46@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","ngAfterViewInit","ngAfterViewInit ( )",44,46,0
+1,1,6,1,1,"(anonymous)@49-49@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","(anonymous)","(anonymous)",49,49,0
+3,1,18,0,3,"ngOnDestroy@48-50@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","ngOnDestroy","ngOnDestroy ( )",48,50,0
+1,1,6,0,1,"(anonymous)@59-59@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","(anonymous)","(anonymous)",59,59,0
+5,1,31,1,5,"next@56-60@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","next","next ( data )",56,60,0
+4,1,29,1,4,"error@61-64@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","error","error ( error )",61,64,0
+8,1,46,0,15,"load@52-66@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","load","load ( )",52,66,0
+1,1,6,1,1,"(anonymous)@77-77@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","(anonymous)","(anonymous)",77,77,0
+13,4,97,0,13,"renderCharts@70-82@src/app/features/dashboard/dashboard.component.ts","src/app/features/dashboard/dashboard.component.ts","renderCharts","renderCharts ( )",70,82,1
+1,1,5,1,1,"(anonymous)@27-27@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",27,27,0
+1,2,7,1,1,"(anonymous)@29-29@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",29,29,0
+1,1,5,1,1,"(anonymous)@30-30@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",30,30,0
+14,1,101,1,14,"statusChartConfig@23-36@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","statusChartConfig","statusChartConfig ( counts )",23,36,0
+1,1,5,1,1,"(anonymous)@43-43@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",43,43,0
+1,2,7,1,1,"(anonymous)@46-46@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",46,46,0
+1,1,5,1,1,"(anonymous)@47-47@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","(anonymous)","(anonymous)",47,47,0
+19,1,122,1,19,"priorityChartConfig@39-57@src/app/features/dashboard/dashboard-charts.ts","src/app/features/dashboard/dashboard-charts.ts","priorityChartConfig","priorityChartConfig ( counts )",39,57,0
+1,1,6,2,1,"(anonymous)@45-45@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",45,45,0
+1,1,23,0,1,"(anonymous)@45-45@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",45,45,0
+4,2,27,0,4,"initialProjectId@55-58@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","initialProjectId","initialProjectId ( )",55,58,0
+4,1,26,0,4,"ngOnInit@60-63@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","ngOnInit","ngOnInit ( )",60,63,0
+4,1,40,1,4,"onFilterChange@65-68@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","onFilterChange","onFilterChange ( filter )",65,68,0
+1,1,12,1,1,"(anonymous)@75-75@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",75,75,0
+7,1,77,1,7,"next@73-79@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","next","next ( tasks )",73,79,0
+4,1,29,1,4,"error@80-83@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","error","error ( error )",80,83,0
+7,1,40,0,16,"load@70-85@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","load","load ( )",70,85,0
+1,1,7,1,1,"(anonymous)@96-96@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",96,96,0
+4,1,31,1,4,"next@94-97@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","next","next ( updated )",94,97,0
+1,1,7,1,1,"(anonymous)@100-100@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",100,100,0
+5,1,52,1,5,"error@98-102@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","error","error ( error )",98,102,0
+11,2,96,2,18,"drop@87-104@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","drop","drop ( event , target )",87,104,1
+4,3,45,1,4,"canDrag@106-109@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","canDrag","canDrag ( task )",106,109,0
+6,2,23,1,6,"(anonymous)@113-118@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","(anonymous)","(anonymous)",113,118,1
+4,1,48,0,9,"create@111-119@src/app/features/kanban/kanban-board.component.ts","src/app/features/kanban/kanban-board.component.ts","create","create ( )",111,119,0
+7,2,54,2,7,"authGuard@6-12@src/app/core/guards/auth.guard.ts","src/app/core/guards/auth.guard.ts","authGuard","authGuard ( _route , state )",6,12,1
+4,2,34,0,4,"guestGuard@15-18@src/app/core/guards/auth.guard.ts","src/app/core/guards/auth.guard.ts","guestGuard","guestGuard ( )",15,18,0
+8,4,67,1,8,"roleGuard@7-14@src/app/core/guards/role.guard.ts","src/app/core/guards/role.guard.ts","roleGuard","roleGuard ( route )",7,14,1
+10,3,85,2,10,"list@12-21@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","list","list ( search , status )",12,21,1
+3,1,33,1,3,"get@23-25@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","get","get ( id )",23,25,0
+3,1,29,1,3,"create@27-29@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","create","create ( request )",27,29,0
+3,1,39,2,3,"update@31-33@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","update","update ( id , request )",31,33,0
+3,1,37,1,3,"archive@35-37@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","archive","archive ( id )",35,37,0
+3,1,33,1,3,"delete@39-41@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","delete","delete ( id )",39,41,0
+3,1,42,2,3,"addMember@43-45@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","addMember","addMember ( projectId , userId )",43,45,0
+3,1,41,2,3,"removeMember@47-49@src/app/core/services/project.service.ts","src/app/core/services/project.service.ts","removeMember","removeMember ( projectId , userId )",47,49,0
+3,1,27,0,3,"get@11-13@src/app/core/services/dashboard.service.ts","src/app/core/services/dashboard.service.ts","get","get ( )",11,13,0
+4,2,56,1,4,"list@18-21@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","list","list ( search )",18,21,0
+3,1,33,1,3,"get@23-25@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","get","get ( id )",23,25,0
+3,1,29,1,3,"create@27-29@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","create","create ( request )",27,29,0
+3,1,42,2,3,"updateRole@31-33@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","updateRole","updateRole ( id , role )",31,33,0
+3,1,42,2,3,"updateStatus@35-37@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","updateStatus","updateStatus ( id , active )",35,37,0
+3,1,32,1,3,"updateProfile@39-41@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","updateProfile","updateProfile ( request )",39,41,0
+3,1,32,1,3,"changePassword@43-45@src/app/core/services/user.service.ts","src/app/core/services/user.service.ts","changePassword","changePassword ( request )",43,45,0
+1,1,8,0,1,"(anonymous)@20-20@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",20,20,0
+1,1,10,0,1,"(anonymous)@21-21@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",21,21,0
+4,2,22,0,4,"(anonymous)@22-25@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",22,25,0
+1,1,7,1,1,"(anonymous)@30-30@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",30,30,0
+5,1,43,1,5,"login@27-31@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","login","login ( request )",27,31,0
+1,1,7,1,1,"(anonymous)@36-36@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",36,36,0
+5,1,43,1,5,"register@33-37@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","register","register ( request )",33,37,0
+1,1,7,1,1,"(anonymous)@40-40@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","(anonymous)","(anonymous)",40,40,0
+3,1,38,0,3,"refreshCurrentUser@39-41@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","refreshCurrentUser","refreshCurrentUser ( )",39,41,0
+4,1,27,1,4,"updateUser@43-46@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","updateUser","updateUser ( user )",43,46,0
+5,1,34,0,5,"logout@48-52@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","logout","logout ( )",48,52,0
+3,1,17,0,3,"getToken@54-56@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","getToken","getToken ( )",54,56,0
+4,2,34,1,4,"hasAnyRole@58-61@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","hasAnyRole","hasAnyRole ( roles )",58,61,0
+4,1,39,1,4,"storeSession@63-66@src/app/core/services/auth.service.ts","src/app/core/services/auth.service.ts","storeSession","storeSession ( response )",63,66,0
+5,1,60,3,5,"save@12-16@src/app/core/services/token-storage.service.ts","src/app/core/services/token-storage.service.ts","save","save ( token , expiresInSeconds , user )",12,16,0
+3,1,23,1,3,"saveUser@18-20@src/app/core/services/token-storage.service.ts","src/app/core/services/token-storage.service.ts","saveUser","saveUser ( user )",18,20,0
+8,4,54,0,8,"getToken@22-29@src/app/core/services/token-storage.service.ts","src/app/core/services/token-storage.service.ts","getToken","getToken ( )",22,29,1
+11,4,54,0,11,"getUser@31-41@src/app/core/services/token-storage.service.ts","src/app/core/services/token-storage.service.ts","getUser","getUser ( )",31,41,1
+5,1,27,0,5,"clear@43-47@src/app/core/services/token-storage.service.ts","src/app/core/services/token-storage.service.ts","clear","clear ( )",43,47,0
+3,1,30,1,3,"success@14-16@src/app/core/services/notify.service.ts","src/app/core/services/notify.service.ts","success","success ( message )",14,16,0
+3,1,30,1,3,"error@18-20@src/app/core/services/notify.service.ts","src/app/core/services/notify.service.ts","error","error ( message )",18,20,0
+3,2,25,2,3,"httpError@22-24@src/app/core/services/notify.service.ts","src/app/core/services/notify.service.ts","httpError","httpError ( error , fallback 'Une erreur est survenue' )",22,24,0
+16,7,101,2,16,"extractErrorMessage@28-43@src/app/core/services/notify.service.ts","src/app/core/services/notify.service.ts","extractErrorMessage","extractErrorMessage ( error , fallback 'Une erreur est survenue' )",28,43,2
+5,5,36,1,5,"(anonymous)@14-18@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","(anonymous)","(anonymous)",14,18,1
+5,2,66,1,9,"search@12-20@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","search","search ( filter { } )",12,20,0
+3,1,33,1,3,"get@22-24@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","get","get ( id )",22,24,0
+3,1,29,1,3,"create@26-28@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","create","create ( request )",26,28,0
+3,1,39,2,3,"update@30-32@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","update","update ( id , request )",30,32,0
+3,1,42,2,3,"changeStatus@34-36@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","changeStatus","changeStatus ( id , status )",34,36,0
+3,1,44,2,3,"assign@38-40@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","assign","assign ( id , assigneeId )",38,40,0
+3,1,33,1,3,"delete@42-44@src/app/core/services/task.service.ts","src/app/core/services/task.service.ts","delete","delete ( id )",42,44,0
+3,1,28,0,3,"list@14-16@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","list","list ( )",14,16,0
+1,1,15,1,1,"next@21-21@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","next","next ( result )",21,21,0
+1,1,5,0,1,"error@21-21@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","error","error ( )",21,21,0
+5,1,38,0,5,"refreshUnreadCount@18-22@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","refreshUnreadCount","refreshUnreadCount ( )",18,22,0
+1,1,11,1,1,"(anonymous)@27-27@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","(anonymous)","(anonymous)",27,27,0
+1,1,12,0,1,"(anonymous)@27-27@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","(anonymous)","(anonymous)",27,27,0
+5,1,47,1,5,"markAsRead@24-28@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","markAsRead","markAsRead ( id )",24,28,0
+1,1,9,0,1,"(anonymous)@33-33@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","(anonymous)","(anonymous)",33,33,0
+5,1,40,0,5,"markAllAsRead@30-34@src/app/core/services/notification.service.ts","src/app/core/services/notification.service.ts","markAllAsRead","markAllAsRead ( )",30,34,0
+7,3,67,2,7,"authInterceptor@6-12@src/app/core/interceptors/auth.interceptor.ts","src/app/core/interceptors/auth.interceptor.ts","authInterceptor","authInterceptor ( request , next )",6,12,1
+1,1,2,0,1,"(anonymous)@17-17@src/app/core/interceptors/error.interceptor.ts","src/app/core/interceptors/error.interceptor.ts","(anonymous)","(anonymous)",17,17,0
+7,5,54,1,7,"(anonymous)@12-18@src/app/core/interceptors/error.interceptor.ts","src/app/core/interceptors/error.interceptor.ts","(anonymous)","(anonymous)",12,18,1
+6,1,37,2,12,"errorInterceptor@9-20@src/app/core/interceptors/error.interceptor.ts","src/app/core/interceptors/error.interceptor.ts","errorInterceptor","errorInterceptor ( request , next )",9,20,0
+10,5,119,2,10,"parse@13-22@src/app/core/french-date-adapter.ts","src/app/core/french-date-adapter.ts","parse","parse ( value , parseFormat )",13,22,1
+1,1,4,1,1,"(anonymous)@56-56@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",56,56,0
+1,2,16,1,1,"(anonymous)@60-60@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",60,60,0
+1,1,10,0,2,"(anonymous)@59-60@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",59,60,0
+4,2,23,0,4,"(anonymous)@62-65@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",62,65,0
+1,1,4,1,1,"(anonymous)@72-72@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",72,72,0
+6,2,29,0,6,"(anonymous)@73-78@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",73,78,1
+6,1,39,0,11,"ngOnInit@69-79@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","ngOnInit","ngOnInit ( )",69,79,0
+1,1,3,1,1,"(anonymous)@82-82@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",82,82,0
+3,1,18,0,3,"toggleSidenav@81-83@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","toggleSidenav","toggleSidenav ( )",81,83,0
+1,1,9,1,1,"(anonymous)@86-86@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",86,86,0
+3,1,22,0,3,"loadNotifications@85-87@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","loadNotifications","loadNotifications ( )",85,87,0
+1,2,14,1,1,"(anonymous)@94-94@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",94,94,0
+1,1,10,1,1,"(anonymous)@94-94@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",94,94,0
+1,1,12,1,2,"(anonymous)@93-94@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",93,94,0
+8,2,39,1,8,"markAsRead@89-96@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","markAsRead","markAsRead ( notification )",89,96,1
+1,1,11,1,1,"(anonymous)@100-100@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",100,100,0
+1,1,10,1,1,"(anonymous)@100-100@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",100,100,0
+1,1,12,0,2,"(anonymous)@99-100@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","(anonymous)","(anonymous)",99,100,0
+5,1,22,0,5,"markAllAsRead@98-102@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","markAllAsRead","markAllAsRead ( )",98,102,0
+3,1,14,0,3,"logout@104-106@src/app/layouts/main-layout/main-layout.component.ts","src/app/layouts/main-layout/main-layout.component.ts","logout","logout ( )",104,106,0
+1,1,4,1,1,"(anonymous)@13-13@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",13,13,0
+1,1,16,0,1,"loadComponent@13-13@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",13,13,0
+1,1,4,1,1,"(anonymous)@14-14@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",14,14,0
+1,1,16,0,1,"loadComponent@14-14@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",14,14,0
+1,1,4,1,1,"(anonymous)@23-23@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",23,23,0
+1,1,16,0,1,"loadComponent@23-23@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",23,23,0
+1,1,4,1,1,"(anonymous)@24-24@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",24,24,0
+1,1,16,0,1,"loadComponent@24-24@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",24,24,0
+1,1,4,1,1,"(anonymous)@25-25@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",25,25,0
+1,1,16,0,1,"loadComponent@25-25@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",25,25,0
+1,1,4,1,1,"(anonymous)@26-26@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",26,26,0
+1,1,16,0,1,"loadComponent@26-26@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",26,26,0
+1,1,4,1,1,"(anonymous)@27-27@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",27,27,0
+1,1,16,0,1,"loadComponent@27-27@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",27,27,0
+1,1,4,1,1,"(anonymous)@32-32@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",32,32,0
+1,1,16,0,1,"loadComponent@32-32@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",32,32,0
+1,1,4,1,1,"(anonymous)@35-35@src/app/app.routes.ts","src/app/app.routes.ts","(anonymous)","(anonymous)",35,35,0
+1,1,16,0,1,"loadComponent@35-35@src/app/app.routes.ts","src/app/app.routes.ts","loadComponent","loadComponent ( )",35,35,0
+3,1,14,0,3,"constructor@11-13@src/app/app.ts","src/app/app.ts","constructor","constructor ( )",11,13,0

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DashboardService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">DashboardService.java</span></div><h1>DashboardService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.dashboard.ActivityResponse;
+import tn.essat.projectflow.dto.dashboard.DashboardResponse;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.dto.user.UserSummary;
+import tn.essat.projectflow.entity.Activity;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.entity.Role;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskPriority;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.repository.ActivityRepository;
+import tn.essat.projectflow.repository.ProjectRepository;
+import tn.essat.projectflow.security.CurrentUserService;
+
+/**
+ * Calcule les indicateurs du tableau de bord.
+ */
+@Service
+public class DashboardService {
+
+    private final ProjectRepository projectRepository;
+    private final ActivityRepository activityRepository;
+    private final CurrentUserService currentUserService;
+
+    public DashboardService(ProjectRepository projectRepository, ActivityRepository activityRepository,
+<span class="fc" id="L38">                            CurrentUserService currentUserService) {</span>
+<span class="fc" id="L39">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L40">        this.activityRepository = activityRepository;</span>
+<span class="fc" id="L41">        this.currentUserService = currentUserService;</span>
+<span class="fc" id="L42">    }</span>
+
+    @Transactional(readOnly = true)
+    public DashboardResponse getDashboard() {
+<span class="fc" id="L46">        User user = currentUserService.getCurrentUser();</span>
+        List&lt;Project&gt; projects;
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L49">            projects = projectRepository.findAll();</span>
+        } else {
+<span class="fc" id="L51">            projects = projectRepository.findVisibleForUser(user.getId());</span>
+        }
+<span class="fc" id="L53">        long totalProjects = 0;</span>
+<span class="fc" id="L54">        long activeProjects = 0;</span>
+<span class="fc" id="L55">        long totalTasks = 0;</span>
+<span class="fc" id="L56">        long completedTasks = 0;</span>
+<span class="fc" id="L57">        long overdueTasks = 0;</span>
+<span class="fc" id="L58">        long myOpenTasks = 0;</span>
+<span class="fc" id="L59">        Map&lt;TaskStatus, Long&gt; byStatus = new EnumMap&lt;&gt;(TaskStatus.class);</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        for (TaskStatus s : TaskStatus.values()) {</span>
+<span class="fc" id="L61">            byStatus.put(s, 0L);</span>
+        }
+<span class="fc" id="L63">        Map&lt;TaskPriority, Long&gt; byPriority = new EnumMap&lt;&gt;(TaskPriority.class);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        for (TaskPriority p : TaskPriority.values()) {</span>
+<span class="fc" id="L65">            byPriority.put(p, 0L);</span>
+        }
+<span class="fc" id="L67">        List&lt;Task&gt; upcoming = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L68">        LocalDate today = LocalDate.now();</span>
+<span class="fc" id="L69">        List&lt;Long&gt; projectIds = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        for (Project project : projects) {</span>
+<span class="fc" id="L71">            projectIds.add(project.getId());</span>
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">            if (project.getStatus() == ProjectStatus.ARCHIVED) {</span>
+<span class="nc" id="L73">                continue;</span>
+            }
+<span class="fc" id="L75">            totalProjects++;</span>
+<span class="pc bpc" id="L76" title="1 of 2 branches missed.">            if (project.getStatus() == ProjectStatus.ACTIVE) {</span>
+<span class="fc" id="L77">                activeProjects++;</span>
+            }
+<span class="fc bfc" id="L79" title="All 2 branches covered.">            for (Task task : project.getTasks()) {</span>
+<span class="fc" id="L80">                totalTasks++;</span>
+<span class="fc" id="L81">                byStatus.put(task.getStatus(), byStatus.get(task.getStatus()) + 1);</span>
+<span class="fc" id="L82">                byPriority.put(task.getPriority(), byPriority.get(task.getPriority()) + 1);</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">                if (task.getStatus() == TaskStatus.DONE) {</span>
+<span class="fc" id="L84">                    completedTasks++;</span>
+                } else {
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">                    if (task.getDueDate() != null) {</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">                        if (task.getDueDate().isBefore(today)) {</span>
+<span class="nc" id="L88">                            overdueTasks++;</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">                        } else if (!task.getDueDate().isAfter(today.plusDays(7))) {</span>
+<span class="fc" id="L90">                            upcoming.add(task);</span>
+                        }
+                    }
+<span class="fc bfc" id="L93" title="All 4 branches covered.">                    if (task.getAssignee() != null &amp;&amp; task.getAssignee().getId().equals(user.getId())) {</span>
+<span class="fc" id="L94">                        myOpenTasks++;</span>
+                    }
+                }
+<span class="fc" id="L97">            }</span>
+<span class="fc" id="L98">        }</span>
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        int progress = totalTasks == 0 ? 0 : (int) Math.round(completedTasks * 100.0 / totalTasks);</span>
+<span class="fc" id="L100">        upcoming.sort(Comparator.comparing(Task::getDueDate));</span>
+<span class="fc" id="L101">        List&lt;TaskResponse&gt; upcomingResponses = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        for (Task task : upcoming) {</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">            if (upcomingResponses.size() &gt;= 5) {</span>
+<span class="nc" id="L104">                break;</span>
+            }
+<span class="fc" id="L106">            UserSummary assignee = null;</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">            if (task.getAssignee() != null) {</span>
+<span class="fc" id="L108">                User a = task.getAssignee();</span>
+<span class="fc" id="L109">                assignee = new UserSummary(a.getId(), a.getFirstName() + &quot; &quot; + a.getLastName(), a.getEmail(),</span>
+<span class="fc" id="L110">                        a.getRole(), a.getJobTitle());</span>
+            }
+<span class="fc" id="L112">            User c = task.getCreatedBy();</span>
+<span class="fc" id="L113">            UserSummary createdBy = new UserSummary(c.getId(), c.getFirstName() + &quot; &quot; + c.getLastName(),</span>
+<span class="fc" id="L114">                    c.getEmail(), c.getRole(), c.getJobTitle());</span>
+<span class="pc bpc" id="L115" title="2 of 4 branches missed.">            boolean overdue = task.getDueDate() != null &amp;&amp; task.getDueDate().isBefore(LocalDate.now())</span>
+<span class="pc bnc" id="L116" title="All 2 branches missed.">                    &amp;&amp; task.getStatus() != TaskStatus.DONE;</span>
+<span class="fc" id="L117">            upcomingResponses.add(new TaskResponse(task.getId(), task.getTitle(), task.getDescription(),</span>
+<span class="fc" id="L118">                    task.getStatus(), task.getPriority(), task.getDueDate(), task.getProject().getId(),</span>
+<span class="fc" id="L119">                    task.getProject().getName(), assignee, createdBy, overdue, task.getCreatedAt(),</span>
+<span class="fc" id="L120">                    task.getUpdatedAt(), task.getCompletedAt()));</span>
+<span class="fc" id="L121">        }</span>
+        List&lt;Activity&gt; activities;
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L124">            activities = activityRepository.findTop10ByOrderByCreatedAtDescIdDesc();</span>
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        } else if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L126">            activities = List.of();</span>
+        } else {
+<span class="fc" id="L128">            activities = activityRepository.findTop10ByProjectIdInOrderByCreatedAtDescIdDesc(projectIds);</span>
+        }
+<span class="fc" id="L130">        List&lt;ActivityResponse&gt; activityResponses = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">        for (Activity activity : activities) {</span>
+<span class="pc bpc" id="L132" title="1 of 2 branches missed.">            String actorName = activity.getActor() == null ? &quot;Système&quot;</span>
+<span class="fc" id="L133">                    : activity.getActor().getFirstName() + &quot; &quot; + activity.getActor().getLastName();</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">            Long activityProjectId = activity.getProject() == null ? null : activity.getProject().getId();</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">            String projectName = activity.getProject() == null ? null : activity.getProject().getName();</span>
+<span class="fc" id="L136">            activityResponses.add(new ActivityResponse(activity.getId(), activity.getType(),</span>
+<span class="fc" id="L137">                    activity.getDescription(), actorName, activityProjectId, projectName, activity.getCreatedAt()));</span>
+<span class="fc" id="L138">        }</span>
+<span class="fc" id="L139">        return new DashboardResponse(totalProjects, activeProjects, totalTasks, completedTasks, overdueTasks,</span>
+                progress, myOpenTasks, byStatus, byPriority, activityResponses, upcomingResponses);
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

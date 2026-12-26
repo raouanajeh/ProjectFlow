@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.7.0" timestamp="2026-12-23T13:24:59.063">
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/TaskController.java">
+<violation beginline="40" endline="49" begincolumn="37" endcolumn="86" rule="ExcessiveParameterList" ruleset="Design" package="tn.essat.projectflow.controller" class="TaskController" method="search" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#excessiveparameterlist" priority="3">
+Avoid long parameter lists.
+</violation>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java">
+<violation beginline="45" endline="45" begincolumn="30" endcolumn="42" rule="NcssCount" ruleset="Design" package="tn.essat.projectflow.service" class="DashboardService" method="getDashboard" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#ncsscount" priority="3">
+The method 'getDashboard()' has a NCSS line count of 73.
+</violation>
+<violation beginline="45" endline="45" begincolumn="30" endcolumn="42" rule="CognitiveComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="DashboardService" method="getDashboard" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'getDashboard()' has a cognitive complexity of 47, current threshold is 15
+</violation>
+<violation beginline="45" endline="45" begincolumn="30" endcolumn="42" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="DashboardService" method="getDashboard" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'getDashboard()' has a cyclomatic complexity of 24.
+</violation>
+<violation beginline="45" endline="45" begincolumn="30" endcolumn="42" rule="NPathComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="DashboardService" method="getDashboard" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'getDashboard()' has an NPath complexity of 123120, current threshold is 200
+</violation>
+<violation beginline="103" endline="103" begincolumn="45" endcolumn="46" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="tn.essat.projectflow.service" class="DashboardService" method="getDashboard" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ProjectService.java">
+<violation beginline="1" endline="271" begincolumn="1" endcolumn="3" rule="ExcessiveImports" ruleset="Design" package="tn.essat.projectflow.service" class="ProjectService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#excessiveimports" priority="3">
+A high number of imports can indicate a high degree of coupling within an object.
+</violation>
+<violation beginline="228" endline="230" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="tn.essat.projectflow.service" class="ProjectService" method="canView" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return {condition} || {elseBranch};`
+</violation>
+<violation beginline="235" endline="237" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="tn.essat.projectflow.service" class="ProjectService" method="canManage" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return {condition} || {elseBranch};`
+</violation>
+</file>
+<file name="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java">
+<violation beginline="38" endline="38" begincolumn="8" endcolumn="13" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The class 'TaskService' has a total cyclomatic complexity of 129 (highest 40).
+</violation>
+<violation beginline="62" endline="62" begincolumn="31" endcolumn="42" rule="NcssCount" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#ncsscount" priority="3">
+The method 'searchTasks(String, String, String, Long, Long, LocalDate, LocalDate, Boolean)' has a NCSS line count of 57.
+</violation>
+<violation beginline="62" endline="62" begincolumn="31" endcolumn="42" rule="CognitiveComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'searchTasks(String, String, String, Long, Long, LocalDate, LocalDate, Boolean)' has a cognitive complexity of 64, current threshold is 15
+</violation>
+<violation beginline="62" endline="62" begincolumn="31" endcolumn="42" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'searchTasks(String, String, String, Long, Long, LocalDate, LocalDate, Boolean)' has a cyclomatic complexity of 40.
+</violation>
+<violation beginline="62" endline="62" begincolumn="31" endcolumn="42" rule="NPathComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'searchTasks(String, String, String, Long, Long, LocalDate, LocalDate, Boolean)' has an NPath complexity of 11944192, current threshold is 200
+</violation>
+<violation beginline="62" endline="63" begincolumn="42" endcolumn="112" rule="ExcessiveParameterList" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#excessiveparameterlist" priority="3">
+Avoid long parameter lists.
+</violation>
+<violation beginline="101" endline="104" begincolumn="21" endcolumn="22" rule="CollapsibleIfStatements" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#collapsibleifstatements" priority="3">
+This if statement could be combined with its parent
+</violation>
+<violation beginline="117" endline="119" begincolumn="17" endcolumn="18" rule="CollapsibleIfStatements" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#collapsibleifstatements" priority="3">
+This if statement could be combined with its parent
+</violation>
+<violation beginline="134" endline="137" begincolumn="17" endcolumn="18" rule="CollapsibleIfStatements" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="searchTasks" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#collapsibleifstatements" priority="3">
+This if statement could be combined with its parent
+</violation>
+<violation beginline="161" endline="161" begincolumn="25" endcolumn="35" rule="CognitiveComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="createTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'createTask(String, String, TaskPriority, TaskStatus, LocalDate, Long, Long)' has a cognitive complexity of 17, current threshold is 15
+</violation>
+<violation beginline="161" endline="161" begincolumn="25" endcolumn="35" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="createTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'createTask(String, String, TaskPriority, TaskStatus, LocalDate, Long, Long)' has a cyclomatic complexity of 20.
+</violation>
+<violation beginline="161" endline="161" begincolumn="25" endcolumn="35" rule="NPathComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="createTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'createTask(String, String, TaskPriority, TaskStatus, LocalDate, Long, Long)' has an NPath complexity of 2688, current threshold is 200
+</violation>
+<violation beginline="161" endline="162" begincolumn="35" endcolumn="87" rule="ExcessiveParameterList" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="createTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#excessiveparameterlist" priority="3">
+Avoid long parameter lists.
+</violation>
+<violation beginline="205" endline="205" begincolumn="90" endcolumn="95" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="tn.essat.projectflow.service" class="TaskService" method="createTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "..." appears 4 times in this file; the first occurrence is on line 205
+</violation>
+<violation beginline="215" endline="215" begincolumn="25" endcolumn="35" rule="NcssCount" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="updateTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#ncsscount" priority="3">
+The method 'updateTask(Long, String, String, TaskPriority, TaskStatus, LocalDate, Long)' has a NCSS line count of 40.
+</violation>
+<violation beginline="215" endline="215" begincolumn="25" endcolumn="35" rule="CognitiveComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="updateTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cognitivecomplexity" priority="3">
+The method 'updateTask(Long, String, String, TaskPriority, TaskStatus, LocalDate, Long)' has a cognitive complexity of 22, current threshold is 15
+</violation>
+<violation beginline="215" endline="215" begincolumn="25" endcolumn="35" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="updateTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'updateTask(Long, String, String, TaskPriority, TaskStatus, LocalDate, Long)' has a cyclomatic complexity of 20.
+</violation>
+<violation beginline="215" endline="215" begincolumn="25" endcolumn="35" rule="NPathComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="updateTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'updateTask(Long, String, String, TaskPriority, TaskStatus, LocalDate, Long)' has an NPath complexity of 1008, current threshold is 200
+</violation>
+<violation beginline="215" endline="216" begincolumn="35" endcolumn="90" rule="ExcessiveParameterList" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="updateTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#excessiveparameterlist" priority="3">
+Avoid long parameter lists.
+</violation>
+<violation beginline="270" endline="270" begincolumn="25" endcolumn="35" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="assignTask" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'assignTask(Long, Long)' has a cyclomatic complexity of 11.
+</violation>
+<violation beginline="313" endline="313" begincolumn="25" endcolumn="37" rule="NcssCount" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="changeStatus" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#ncsscount" priority="3">
+The method 'changeStatus(Long, TaskStatus)' has a NCSS line count of 41.
+</violation>
+<violation beginline="313" endline="313" begincolumn="25" endcolumn="37" rule="CyclomaticComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="changeStatus" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'changeStatus(Long, TaskStatus)' has a cyclomatic complexity of 18.
+</violation>
+<violation beginline="313" endline="313" begincolumn="25" endcolumn="37" rule="NPathComplexity" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="changeStatus" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'changeStatus(Long, TaskStatus)' has an NPath complexity of 360, current threshold is 200
+</violation>
+<violation beginline="388" endline="390" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="canView" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return {condition} || {elseBranch};`
+</violation>
+<violation beginline="395" endline="397" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="tn.essat.projectflow.service" class="TaskService" method="canManage" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.7.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return {condition} || {elseBranch};`
+</violation>
+</file>
+</pmd>

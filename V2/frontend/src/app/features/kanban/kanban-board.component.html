@@ -1,0 +1,50 @@
+<app-page-header title="Kanban" subtitle="Glissez une carte pour changer le statut de la tâche.">
+  @if (auth.canManageProjects()) {
+    <button mat-flat-button (click)="create()"><mat-icon>add_task</mat-icon> Nouvelle tâche</button>
+  }
+</app-page-header>
+
+<app-task-filters [showStatus]="false" [showDates]="false" [initialProjectId]="initialProjectId()"
+  (filterChange)="onFilterChange($event)" />
+
+@if (loading()) {
+  <app-loading-state label="Chargement du tableau…" />
+} @else if (error()) {
+  <p class="overdue">{{ error() }}</p>
+} @else {
+  <div class="board" cdkDropListGroup>
+    @for (column of columns; track column.status) {
+      <section class="column" [class]="'column col-' + column.status.toLowerCase()">
+        <header>
+          <mat-icon>{{ column.icon }}</mat-icon>
+          <h2>{{ column.title }}</h2>
+          <span class="count">{{ board()[column.status].length }}</span>
+        </header>
+        <div class="drop-zone" cdkDropList [cdkDropListData]="board()[column.status]"
+          (cdkDropListDropped)="drop($event, column.status)" [attr.aria-label]="'Colonne ' + column.title">
+          @for (task of board()[column.status]; track task.id) {
+            <article class="task-card" cdkDrag [cdkDragData]="task" [cdkDragDisabled]="!canDrag(task)">
+              <div class="top">
+                <span class="chip" [class]="'chip priority-' + task.priority.toLowerCase()">{{ task.priority | taskPriorityLabel }}</span>
+                @if (task.overdue) { <mat-icon class="overdue" matTooltip="En retard">schedule</mat-icon> }
+              </div>
+              <h3>{{ task.title }}</h3>
+              <small class="muted">{{ task.projectName }}</small>
+              <div class="bottom">
+                <span class="due" [class.overdue]="task.overdue">
+                  <mat-icon>event</mat-icon>{{ task.dueDate ? (task.dueDate | date: 'dd MMM') : 'Sans échéance' }}
+                </span>
+                @if (task.assignee) {
+                  <app-user-avatar [name]="task.assignee.fullName" [size]="26" />
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="empty-col">Aucune tâche</p>
+          }
+        </div>
+      </section>
+    }
+  </div>
+  <p class="muted">{{ total() }} tâche(s) affichée(s)</p>
+}

@@ -1,0 +1,58 @@
+<form class="filters card" [formGroup]="form" aria-label="Filtres des tâches">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher par titre</mat-label>
+    <input matInput formControlName="search" />
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Projet</mat-label>
+    <mat-select formControlName="projectId">
+      <mat-option [value]="null">Tous</mat-option>
+      @for (project of projects(); track project.id) {
+        <mat-option [value]="project.id">{{ project.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if (showStatus()) {
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Statut</mat-label>
+      <mat-select formControlName="status">
+        <mat-option [value]="null">Tous</mat-option>
+        @for (status of statuses; track status.value) {
+          <mat-option [value]="status.value">{{ status.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Priorité</mat-label>
+    <mat-select formControlName="priority">
+      <mat-option [value]="null">Toutes</mat-option>
+      @for (priority of priorities; track priority.value) {
+        <mat-option [value]="priority.value">{{ priority.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Membre</mat-label>
+    <mat-select formControlName="assigneeId">
+      <mat-option [value]="null">Tous</mat-option>
+      @for (user of users(); track user.id) {
+        <mat-option [value]="user.id">{{ user.fullName }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  @if (showDates()) {
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Échéance entre</mat-label>
+      <mat-date-range-input [rangePicker]="rangePicker">
+        <input matStartDate formControlName="dueFrom" placeholder="Début" />
+        <input matEndDate formControlName="dueTo" placeholder="Fin" />
+      </mat-date-range-input>
+      <mat-datepicker-toggle matIconSuffix [for]="rangePicker" />
+      <mat-date-range-picker #rangePicker />
+    </mat-form-field>
+    <mat-checkbox formControlName="overdue">En retard uniquement</mat-checkbox>
+  }
+  <button mat-button type="button" (click)="reset()"><mat-icon>filter_alt_off</mat-icon> Réinitialiser</button>
+</form>

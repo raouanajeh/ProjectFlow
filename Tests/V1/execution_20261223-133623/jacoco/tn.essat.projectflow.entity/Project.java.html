@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Project.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.entity</a> &gt; <span class="el_source">Project.java</span></div><h1>Project.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.entity;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Table;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Projet piloté par un responsable (owner) et réalisé par des membres.
+ */
+@Entity
+@Table(name = &quot;projects&quot;)
+<span class="fc" id="L29">public class Project {</span>
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 120)
+    private String name;
+
+    @Column(length = 2000)
+    private String description;
+
+    @Column(name = &quot;start_date&quot;, nullable = false)
+    private LocalDate startDate;
+
+    @Column(nullable = false)
+    private LocalDate deadline;
+
+<span class="fc" id="L47">    @Enumerated(EnumType.STRING)</span>
+    @Column(nullable = false, length = 20)
+    private ProjectStatus status = ProjectStatus.ACTIVE;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;owner_id&quot;, nullable = false)
+    private User owner;
+
+<span class="fc" id="L55">    @OneToMany(mappedBy = &quot;project&quot;, cascade = CascadeType.ALL, orphanRemoval = true)</span>
+    private List&lt;ProjectMember&gt; members = new ArrayList&lt;&gt;();
+
+<span class="fc" id="L58">    @OneToMany(mappedBy = &quot;project&quot;, cascade = CascadeType.ALL, orphanRemoval = true)</span>
+    private List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();
+
+    @Column(name = &quot;created_at&quot;, nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = &quot;updated_at&quot;, nullable = false)
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    void onCreate() {
+<span class="fc" id="L69">        createdAt = LocalDateTime.now();</span>
+<span class="fc" id="L70">        updatedAt = createdAt;</span>
+<span class="fc" id="L71">    }</span>
+
+    @PreUpdate
+    void onUpdate() {
+<span class="fc" id="L75">        updatedAt = LocalDateTime.now();</span>
+<span class="fc" id="L76">    }</span>
+
+    public boolean isOwnedBy(User user) {
+<span class="nc bnc" id="L79" title="All 6 branches missed.">        return owner != null &amp;&amp; user != null &amp;&amp; Objects.equals(owner.getId(), user.getId());</span>
+    }
+
+    public boolean hasMember(User user) {
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        return user != null &amp;&amp; members.stream()</span>
+<span class="fc bfc" id="L84" title="All 2 branches covered.">                .anyMatch(member -&gt; Objects.equals(member.getUser().getId(), user.getId()));</span>
+    }
+
+    public void addMember(ProjectMember member) {
+<span class="fc" id="L88">        members.add(member);</span>
+<span class="fc" id="L89">        member.setProject(this);</span>
+<span class="fc" id="L90">    }</span>
+
+<span class="fc" id="L92">    public Long getId() { return id; }</span>
+<span class="fc" id="L93">    public void setId(Long id) { this.id = id; }</span>
+<span class="fc" id="L94">    public String getName() { return name; }</span>
+<span class="fc" id="L95">    public void setName(String name) { this.name = name; }</span>
+<span class="fc" id="L96">    public String getDescription() { return description; }</span>
+<span class="fc" id="L97">    public void setDescription(String description) { this.description = description; }</span>
+<span class="fc" id="L98">    public LocalDate getStartDate() { return startDate; }</span>
+<span class="fc" id="L99">    public void setStartDate(LocalDate startDate) { this.startDate = startDate; }</span>
+<span class="fc" id="L100">    public LocalDate getDeadline() { return deadline; }</span>
+<span class="fc" id="L101">    public void setDeadline(LocalDate deadline) { this.deadline = deadline; }</span>
+<span class="fc" id="L102">    public ProjectStatus getStatus() { return status; }</span>
+<span class="fc" id="L103">    public void setStatus(ProjectStatus status) { this.status = status; }</span>
+<span class="fc" id="L104">    public User getOwner() { return owner; }</span>
+<span class="fc" id="L105">    public void setOwner(User owner) { this.owner = owner; }</span>
+<span class="fc" id="L106">    public List&lt;ProjectMember&gt; getMembers() { return members; }</span>
+<span class="fc" id="L107">    public List&lt;Task&gt; getTasks() { return tasks; }</span>
+<span class="fc" id="L108">    public LocalDateTime getCreatedAt() { return createdAt; }</span>
+<span class="nc" id="L109">    public LocalDateTime getUpdatedAt() { return updatedAt; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

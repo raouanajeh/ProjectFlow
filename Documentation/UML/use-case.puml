@@ -1,0 +1,81 @@
+@startuml use-case
+' ProjectFlow - Diagramme de cas d'utilisation
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EEF0FF
+  BorderColor #5B5BD6
+}
+
+actor "Visiteur" as V
+actor "Utilisateur authentifié" as U
+actor "Membre d'équipe" as M
+actor "Responsable de projet" as RP
+actor "Administrateur" as A
+
+M -|> U
+RP -|> U
+A -|> RP
+
+rectangle "ProjectFlow" {
+  usecase "S'inscrire" as UC_REG
+  usecase "Se connecter" as UC_LOGIN
+  usecase "S'authentifier (JWT)" as UC_AUTH
+
+  usecase "Gérer son profil" as UC_PROFILE
+  usecase "Consulter le tableau de bord" as UC_DASH
+  usecase "Consulter ses projets" as UC_VIEWPROJ
+  usecase "Rechercher et filtrer les tâches" as UC_SEARCH
+  usecase "Filtrer par échéance / retard" as UC_FILTER_DUE
+  usecase "Consulter le Kanban" as UC_KANBAN
+  usecase "Changer le statut d'une tâche" as UC_STATUS
+  usecase "Consulter ses notifications" as UC_NOTIF
+
+  usecase "Créer / modifier un projet" as UC_PROJ
+  usecase "Archiver / supprimer un projet" as UC_ARCH
+  usecase "Gérer les membres du projet" as UC_MEMBERS
+  usecase "Créer / modifier / supprimer une tâche" as UC_TASK
+  usecase "Affecter une tâche à un membre" as UC_ASSIGN
+  usecase "Vérifier l'appartenance au projet" as UC_CHECK
+  usecase "Notifier le membre" as UC_NOTIFY
+  usecase "Valider une tâche (DONE)" as UC_VALIDATE
+  usecase "Consulter les tâches d'un membre" as UC_MEMBER_TASKS
+
+  usecase "Gérer les comptes utilisateurs" as UC_USERS
+  usecase "Attribuer les rôles / activer un compte" as UC_ROLES
+}
+
+V --> UC_REG
+V --> UC_LOGIN
+UC_LOGIN ..> UC_AUTH : <<include>>
+
+U --> UC_PROFILE
+U --> UC_DASH
+U --> UC_VIEWPROJ
+U --> UC_SEARCH
+U --> UC_KANBAN
+U --> UC_NOTIF
+M --> UC_STATUS
+RP --> UC_STATUS
+
+RP --> UC_PROJ
+RP --> UC_ARCH
+RP --> UC_MEMBERS
+RP --> UC_TASK
+RP --> UC_ASSIGN
+RP --> UC_VALIDATE
+RP --> UC_MEMBER_TASKS
+
+A --> UC_USERS
+UC_ROLES .> UC_USERS : <<extend>>
+
+UC_FILTER_DUE .> UC_SEARCH : <<extend>>
+UC_ASSIGN ..> UC_CHECK : <<include>>
+UC_NOTIFY .> UC_ASSIGN : <<extend>>
+UC_VALIDATE .> UC_STATUS : <<extend>>
+UC_KANBAN ..> UC_AUTH : <<include>>
+UC_DASH ..> UC_AUTH : <<include>>
+
+
+@enduml

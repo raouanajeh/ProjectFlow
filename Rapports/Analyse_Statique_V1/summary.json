@@ -1,0 +1,81 @@
+{
+  "backend": {
+    "fichiers_java": 74,
+    "loc_physiques": 3110,
+    "nloc_lizard": 1347,
+    "methodes": 248,
+    "cc_moyenne": 1.76,
+    "cc_max": 38,
+    "cc_max_methode": "TaskService::searchTasks",
+    "methodes_cc_sup_10": 5,
+    "imbrication_max": 5,
+    "imbrication_max_methode": "DashboardService::getDashboard",
+    "methodes_imbrication_sup_3": 2,
+    "methode_plus_longue_nloc": 97,
+    "methode_plus_longue": "DashboardService::getDashboard",
+    "methodes_nloc_sup_40": 5,
+    "methodes_params_sup_5": 6,
+    "cpd_blocs_dupliques": 10,
+    "cpd_lignes_dupliquees": 238,
+    "duplication_pourcent": 7.65,
+    "mi_moyen": 54.5,
+    "mi_pondere_loc": 34.67,
+    "mi_min": 7.32,
+    "mi_min_fichier": "TaskService.java",
+    "mi_fichiers": {
+      "TaskService.java": 7.32,
+      "ProjectService.java": 17.34,
+      "DashboardService.java": 23.51,
+      "UserService.java": 30.41,
+      "Project.java": 32.57,
+      "User.java": 33.26,
+      "GlobalExceptionHandler.java": 33.29,
+      "Task.java": 33.81
+    },
+    "pmd_violations": 34,
+    "pmd_par_regle": {
+      "CyclomaticComplexity": 7,
+      "NPathComplexity": 5,
+      "ExcessiveParameterList": 4,
+      "NcssCount": 4,
+      "CognitiveComplexity": 4,
+      "SimplifyBooleanReturns": 4,
+      "CollapsibleIfStatements": 3,
+      "AvoidLiteralsInIfCondition": 1,
+      "ExcessiveImports": 1,
+      "AvoidDuplicateLiterals": 1
+    },
+    "checkstyle_alertes": 38,
+    "checkstyle_par_regle": {
+      "MagicNumber": 20,
+      "ParameterNumber": 6,
+      "CyclomaticComplexity": 5,
+      "MethodLength": 5,
+      "FileLength": 1,
+      "ReturnCount": 1
+    },
+    "tests": 70,
+    "tests_echecs": 0,
+    "couverture_lignes": 91.9,
+    "couverture_branches": 64.6
+  },
+  "frontend": {
+    "loc_physiques": 2687,
+    "fonctions": 283,
+    "cc_moyenne": 1.55,
+    "cc_max": 7,
+    "imbrication_max": 2,
+    "eslint_erreurs": 0,
+    "eslint_avertissements": 11,
+    "eslint_par_regle": {
+      "no-magic-numbers": 9,
+      "max-lines-per-function": 1,
+      "complexity": 1
+    },
+    "jscpd_clones": 8,
+    "jscpd_lignes_dupliquees": 151,
+    "duplication_pourcent": 5.62,
+    "couverture_lignes": 25.33,
+    "jest": "22 passed, 22 total"
+  }
+}

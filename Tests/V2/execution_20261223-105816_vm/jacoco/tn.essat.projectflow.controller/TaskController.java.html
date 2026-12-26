@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.controller</a> &gt; <span class="el_source">TaskController.java</span></div><h1>TaskController.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import tn.essat.projectflow.dto.task.AssignTaskRequest;
+import tn.essat.projectflow.dto.task.TaskFilter;
+import tn.essat.projectflow.dto.task.TaskRequest;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.dto.task.UpdateTaskStatusRequest;
+import tn.essat.projectflow.service.TaskCommandService;
+import tn.essat.projectflow.service.TaskQueryService;
+import tn.essat.projectflow.service.TaskWorkflowService;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+@Tag(name = &quot;Tâches&quot;)
+public class TaskController {
+
+    private final TaskQueryService queryService;
+    private final TaskCommandService commandService;
+    private final TaskWorkflowService workflowService;
+
+    public TaskController(TaskQueryService queryService, TaskCommandService commandService,
+<span class="fc" id="L39">                          TaskWorkflowService workflowService) {</span>
+<span class="fc" id="L40">        this.queryService = queryService;</span>
+<span class="fc" id="L41">        this.commandService = commandService;</span>
+<span class="fc" id="L42">        this.workflowService = workflowService;</span>
+<span class="fc" id="L43">    }</span>
+
+    @GetMapping
+    @Operation(summary = &quot;Rechercher et filtrer les tâches visibles&quot;)
+    public List&lt;TaskResponse&gt; search(@ParameterObject @ModelAttribute TaskFilter filter) {
+<span class="fc" id="L48">        return queryService.search(filter);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public TaskResponse get(@PathVariable Long id) {
+<span class="fc" id="L53">        return queryService.getTask(id);</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = &quot;Créer une tâche&quot;)
+    public TaskResponse create(@Valid @RequestBody TaskRequest request) {
+<span class="fc" id="L60">        return commandService.create(request);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    public TaskResponse update(@PathVariable Long id, @Valid @RequestBody TaskRequest request) {
+<span class="fc" id="L65">        return commandService.update(id, request);</span>
+    }
+
+    @PatchMapping(&quot;/{id}/status&quot;)
+    @Operation(summary = &quot;Changer le statut d'une tâche&quot;)
+    public TaskResponse changeStatus(@PathVariable Long id, @Valid @RequestBody UpdateTaskStatusRequest request) {
+<span class="fc" id="L71">        return workflowService.changeStatus(id, request.status());</span>
+    }
+
+    @PatchMapping(&quot;/{id}/assignee&quot;)
+    @Operation(summary = &quot;Affecter une tâche à un membre&quot;)
+    public TaskResponse assign(@PathVariable Long id, @RequestBody AssignTaskRequest request) {
+<span class="fc" id="L77">        return workflowService.assign(id, request.assigneeId());</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+<span class="fc" id="L83">        commandService.delete(id);</span>
+<span class="fc" id="L84">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

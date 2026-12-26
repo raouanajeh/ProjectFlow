@@ -1,0 +1,79 @@
+@startuml erd
+' ProjectFlow - Modèle physique des données (PostgreSQL, migration Flyway V1)
+hide circle
+skinparam linetype ortho
+entity users {
+  * id : BIGINT <<PK>>
+  --
+  * first_name : VARCHAR(60)
+  * last_name : VARCHAR(60)
+  * email : VARCHAR(120) <<UNIQUE>>
+  * password_hash : VARCHAR(100)
+  * role : VARCHAR(20) <<CHECK>>
+  job_title : VARCHAR(80)
+  * active : BOOLEAN
+  * created_at / updated_at : TIMESTAMP
+}
+entity projects {
+  * id : BIGINT <<PK>>
+  --
+  * name : VARCHAR(120)
+  description : VARCHAR(2000)
+  * start_date : DATE
+  * deadline : DATE <<CHECK deadline >= start_date>>
+  * status : VARCHAR(20) <<CHECK>>
+  * owner_id : BIGINT <<FK>>
+  * created_at / updated_at : TIMESTAMP
+}
+entity project_members {
+  * id : BIGINT <<PK>>
+  --
+  * project_id : BIGINT <<FK, CASCADE>>
+  * user_id : BIGINT <<FK, CASCADE>>
+  * joined_at : TIMESTAMP
+  <<UNIQUE (project_id, user_id)>>
+}
+entity tasks {
+  * id : BIGINT <<PK>>
+  --
+  * title : VARCHAR(150)
+  description : VARCHAR(4000)
+  * status : VARCHAR(20) <<CHECK>>
+  * priority : VARCHAR(20) <<CHECK>>
+  due_date : DATE
+  * project_id : BIGINT <<FK, CASCADE>>
+  assignee_id : BIGINT <<FK, SET NULL>>
+  * created_by_id : BIGINT <<FK>>
+  * created_at / updated_at : TIMESTAMP
+  completed_at : TIMESTAMP
+}
+entity notifications {
+  * id : BIGINT <<PK>>
+  --
+  * recipient_id : BIGINT <<FK, CASCADE>>
+  * type : VARCHAR(30)
+  * message : VARCHAR(500)
+  task_id : BIGINT <<FK, SET NULL>>
+  * is_read : BOOLEAN
+  * created_at : TIMESTAMP
+}
+entity activities {
+  * id : BIGINT <<PK>>
+  --
+  * type : VARCHAR(40)
+  * description : VARCHAR(500)
+  actor_id : BIGINT <<FK, SET NULL>>
+  project_id : BIGINT <<FK, CASCADE>>
+  * created_at : TIMESTAMP
+}
+users ||--o{ projects : owner_id
+projects ||--o{ project_members
+users ||--o{ project_members
+projects ||--o{ tasks
+users |o--o{ tasks : assignee_id
+users ||--o{ tasks : created_by_id
+users ||--o{ notifications
+tasks |o--o{ notifications
+users |o--o{ activities
+projects |o--o{ activities
+@enduml

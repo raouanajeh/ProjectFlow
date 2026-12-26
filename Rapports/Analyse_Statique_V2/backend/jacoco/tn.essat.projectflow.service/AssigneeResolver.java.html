@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AssigneeResolver.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">AssigneeResolver.java</span></div><h1>AssigneeResolver.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import org.springframework.stereotype.Component;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.repository.UserRepository;
+
+/** Règles d'affectation d'une tâche (utilisées à la création, à la modification et à l'affectation). */
+@Component
+public class AssigneeResolver {
+
+    private final UserRepository userRepository;
+
+<span class="fc" id="L16">    public AssigneeResolver(UserRepository userRepository) {</span>
+<span class="fc" id="L17">        this.userRepository = userRepository;</span>
+<span class="fc" id="L18">    }</span>
+
+    /** Retourne l'utilisateur affectable, ou null si aucun identifiant n'est fourni. */
+    public User resolve(Project project, Long assigneeId) {
+<span class="fc bfc" id="L22" title="All 2 branches covered.">        if (assigneeId == null) {</span>
+<span class="fc" id="L23">            return null;</span>
+        }
+<span class="fc" id="L25">        User assignee = userRepository.findById(assigneeId)</span>
+<span class="pc" id="L26">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, assigneeId));</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (!project.acceptsAssignee(assignee)) {</span>
+<span class="fc" id="L28">            throw new BusinessRuleException(&quot;La tâche doit être affectée à un membre du projet&quot;);</span>
+        }
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">        if (!assignee.isActive()) {</span>
+<span class="nc" id="L31">            throw new BusinessRuleException(&quot;Impossible d'affecter une tâche à un compte désactivé&quot;);</span>
+        }
+<span class="fc" id="L33">        return assignee;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

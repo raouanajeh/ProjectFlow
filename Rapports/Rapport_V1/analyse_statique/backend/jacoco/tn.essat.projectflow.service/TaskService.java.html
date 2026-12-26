@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskService.java</span></div><h1>TaskService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.dto.user.UserSummary;
+import tn.essat.projectflow.entity.ActivityType;
+import tn.essat.projectflow.entity.Notification;
+import tn.essat.projectflow.entity.NotificationType;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.entity.Role;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskPriority;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.exception.ForbiddenOperationException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.repository.ActivityRepository;
+import tn.essat.projectflow.repository.NotificationRepository;
+import tn.essat.projectflow.repository.ProjectRepository;
+import tn.essat.projectflow.repository.TaskRepository;
+import tn.essat.projectflow.repository.UserRepository;
+import tn.essat.projectflow.security.CurrentUserService;
+
+/**
+ * Gestion des tâches : création, modification, recherche, affectation,
+ * changement de statut, notifications et journalisation.
+ */
+@Service
+public class TaskService {
+
+    private final TaskRepository taskRepository;
+    private final ProjectRepository projectRepository;
+    private final UserRepository userRepository;
+    private final NotificationRepository notificationRepository;
+    private final CurrentUserService currentUserService;
+    private final ActivityLogger activityLogger;
+
+    public TaskService(TaskRepository taskRepository, ProjectRepository projectRepository,
+                       UserRepository userRepository, NotificationRepository notificationRepository,
+<span class="fc" id="L49">                       ActivityRepository activityRepository, CurrentUserService currentUserService) {</span>
+<span class="fc" id="L50">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L51">        this.projectRepository = projectRepository;</span>
+<span class="fc" id="L52">        this.userRepository = userRepository;</span>
+<span class="fc" id="L53">        this.notificationRepository = notificationRepository;</span>
+<span class="fc" id="L54">        this.currentUserService = currentUserService;</span>
+<span class="fc" id="L55">        this.activityLogger = new ActivityLogger(activityRepository);</span>
+<span class="fc" id="L56">    }</span>
+
+    /**
+     * Recherche des tâches visibles par l'utilisateur connecté avec filtres optionnels.
+     */
+    @Transactional(readOnly = true)
+    public List&lt;TaskResponse&gt; searchTasks(String search, String status, String priority, Long projectId,
+                                          Long assigneeId, LocalDate dueFrom, LocalDate dueTo, Boolean overdue) {
+<span class="fc" id="L64">        User user = currentUserService.getCurrentUser();</span>
+        List&lt;Project&gt; projects;
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L67">            projects = projectRepository.findAll();</span>
+        } else {
+<span class="fc" id="L69">            projects = projectRepository.findVisibleForUser(user.getId());</span>
+        }
+<span class="fc" id="L71">        List&lt;Long&gt; projectIds = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        for (Project project : projects) {</span>
+<span class="fc" id="L73">            projectIds.add(project.getId());</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L76">            return List.of();</span>
+        }
+<span class="fc" id="L78">        TaskStatus statusFilter = null;</span>
+<span class="pc bpc" id="L79" title="1 of 4 branches missed.">        if (status != null &amp;&amp; !status.isBlank()) {</span>
+            try {
+<span class="fc" id="L81">                statusFilter = TaskStatus.valueOf(status.trim().toUpperCase(Locale.ROOT));</span>
+<span class="fc" id="L82">            } catch (IllegalArgumentException ex) {</span>
+<span class="fc" id="L83">                throw new BusinessRuleException(&quot;Statut inconnu : &quot; + status);</span>
+<span class="fc" id="L84">            }</span>
+        }
+<span class="fc" id="L86">        TaskPriority priorityFilter = null;</span>
+<span class="pc bpc" id="L87" title="1 of 4 branches missed.">        if (priority != null &amp;&amp; !priority.isBlank()) {</span>
+            try {
+<span class="fc" id="L89">                priorityFilter = TaskPriority.valueOf(priority.trim().toUpperCase(Locale.ROOT));</span>
+<span class="nc" id="L90">            } catch (IllegalArgumentException ex) {</span>
+<span class="nc" id="L91">                throw new BusinessRuleException(&quot;Priorité inconnue : &quot; + priority);</span>
+<span class="fc" id="L92">            }</span>
+        }
+<span class="fc" id="L94">        List&lt;Task&gt; tasks = taskRepository.findByProjectIdIn(projectIds);</span>
+<span class="fc" id="L95">        List&lt;Task&gt; filtered = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L96">        LocalDate today = LocalDate.now();</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        for (Task task : tasks) {</span>
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">            if (search != null &amp;&amp; !search.isBlank()) {</span>
+<span class="fc" id="L99">                String term = search.trim().toLowerCase(Locale.ROOT);</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">                if (!task.getTitle().toLowerCase(Locale.ROOT).contains(term)) {</span>
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">                    if (task.getDescription() == null</span>
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">                            || !task.getDescription().toLowerCase(Locale.ROOT).contains(term)) {</span>
+<span class="fc" id="L103">                        continue;</span>
+                    }
+                }
+            }
+<span class="pc bpc" id="L107" title="1 of 4 branches missed.">            if (statusFilter != null &amp;&amp; task.getStatus() != statusFilter) {</span>
+<span class="nc" id="L108">                continue;</span>
+            }
+<span class="fc bfc" id="L110" title="All 4 branches covered.">            if (priorityFilter != null &amp;&amp; task.getPriority() != priorityFilter) {</span>
+<span class="fc" id="L111">                continue;</span>
+            }
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">            if (projectId != null &amp;&amp; !task.getProject().getId().equals(projectId)) {</span>
+<span class="nc" id="L114">                continue;</span>
+            }
+<span class="fc bfc" id="L116" title="All 2 branches covered.">            if (assigneeId != null) {</span>
+<span class="pc bpc" id="L117" title="1 of 4 branches missed.">                if (task.getAssignee() == null || !task.getAssignee().getId().equals(assigneeId)) {</span>
+<span class="nc" id="L118">                    continue;</span>
+                }
+            }
+<span class="pc bpc" id="L121" title="1 of 4 branches missed.">            if (dueFrom != null || dueTo != null) {</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">                if (task.getDueDate() == null) {</span>
+<span class="fc" id="L123">                    continue;</span>
+                } else {
+<span class="pc bpc" id="L125" title="2 of 4 branches missed.">                    if (dueFrom != null &amp;&amp; task.getDueDate().isBefore(dueFrom)) {</span>
+<span class="nc" id="L126">                        continue;</span>
+                    }
+<span class="pc bpc" id="L128" title="1 of 4 branches missed.">                    if (dueTo != null &amp;&amp; task.getDueDate().isAfter(dueTo)) {</span>
+<span class="fc" id="L129">                        continue;</span>
+                    }
+                }
+            }
+<span class="pc bpc" id="L133" title="3 of 4 branches missed.">            if (overdue != null &amp;&amp; overdue) {</span>
+<span class="nc bnc" id="L134" title="All 4 branches missed.">                if (task.getDueDate() == null || !task.getDueDate().isBefore(today)</span>
+<span class="nc bnc" id="L135" title="All 2 branches missed.">                        || task.getStatus() == TaskStatus.DONE) {</span>
+<span class="nc" id="L136">                    continue;</span>
+                }
+            }
+<span class="fc" id="L139">            filtered.add(task);</span>
+<span class="fc" id="L140">        }</span>
+<span class="fc" id="L141">        filtered.sort(Comparator.comparingInt((Task t) -&gt; priorityWeight(t.getPriority())).reversed()</span>
+<span class="fc" id="L142">                .thenComparing(Task::getDueDate, Comparator.nullsLast(Comparator.naturalOrder())));</span>
+<span class="fc" id="L143">        List&lt;TaskResponse&gt; responses = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L144" title="All 2 branches covered.">        for (Task task : filtered) {</span>
+<span class="fc" id="L145">            responses.add(toResponse(task));</span>
+<span class="fc" id="L146">        }</span>
+<span class="fc" id="L147">        return responses;</span>
+    }
+
+    @Transactional(readOnly = true)
+    public TaskResponse getTask(Long id) {
+<span class="fc" id="L152">        Task task = findTask(id);</span>
+<span class="fc" id="L153">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">        if (!canView(user, task.getProject())) {</span>
+<span class="fc" id="L155">            throw new ForbiddenOperationException(&quot;Vous n'avez pas accès à cette tâche&quot;);</span>
+        }
+<span class="fc" id="L157">        return toResponse(task);</span>
+    }
+
+    @Transactional
+    public TaskResponse createTask(String title, String description, TaskPriority priority, TaskStatus status,
+                                   LocalDate dueDate, Long projectId, Long assigneeId) {
+<span class="fc" id="L163">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc" id="L164">        Project project = projectRepository.findById(projectId)</span>
+<span class="pc" id="L165">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Projet&quot;, projectId));</span>
+<span class="fc bfc" id="L166" title="All 2 branches covered.">        if (!canManage(user, project)) {</span>
+<span class="fc" id="L167">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas créer de tâche dans ce projet&quot;);</span>
+        }
+<span class="fc bfc" id="L169" title="All 2 branches covered.">        if (project.getStatus() == ProjectStatus.ARCHIVED) {</span>
+<span class="fc" id="L170">            throw new BusinessRuleException(&quot;Impossible d'ajouter une tâche à un projet archivé&quot;);</span>
+        }
+<span class="fc bfc" id="L172" title="All 4 branches covered.">        if (dueDate != null &amp;&amp; dueDate.isAfter(project.getDeadline())) {</span>
+<span class="fc" id="L173">            throw new BusinessRuleException(&quot;L'échéance de la tâche dépasse la date limite du projet&quot;);</span>
+        }
+<span class="fc" id="L175">        Task task = new Task();</span>
+<span class="fc" id="L176">        task.setTitle(title.trim());</span>
+<span class="fc" id="L177">        task.setDescription(description);</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">        task.setPriority(priority == null ? TaskPriority.MEDIUM : priority);</span>
+<span class="pc bpc" id="L179" title="1 of 2 branches missed.">        task.setStatus(status == null ? TaskStatus.TODO : status);</span>
+<span class="fc" id="L180">        task.setDueDate(dueDate);</span>
+<span class="fc" id="L181">        task.setProject(project);</span>
+<span class="fc" id="L182">        task.setCreatedBy(user);</span>
+<span class="pc bpc" id="L183" title="1 of 2 branches missed.">        if (task.getStatus() == TaskStatus.DONE) {</span>
+<span class="nc" id="L184">            task.setCompletedAt(LocalDateTime.now());</span>
+        }
+<span class="fc bfc" id="L186" title="All 2 branches covered.">        if (assigneeId != null) {</span>
+<span class="fc" id="L187">            User assignee = userRepository.findById(assigneeId)</span>
+<span class="pc" id="L188">                    .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, assigneeId));</span>
+<span class="pc bpc" id="L189" title="3 of 4 branches missed.">            if (!project.hasMember(assignee) &amp;&amp; !project.getOwner().getId().equals(assignee.getId())) {</span>
+<span class="nc" id="L190">                throw new BusinessRuleException(&quot;La tâche doit être affectée à un membre du projet&quot;);</span>
+            }
+<span class="pc bpc" id="L192" title="1 of 2 branches missed.">            if (!assignee.isActive()) {</span>
+<span class="nc" id="L193">                throw new BusinessRuleException(&quot;Impossible d'affecter une tâche à un compte désactivé&quot;);</span>
+            }
+<span class="fc" id="L195">            task.setAssignee(assignee);</span>
+        }
+<span class="fc" id="L197">        Task saved = taskRepository.save(task);</span>
+<span class="fc" id="L198">        project.getTasks().add(saved);</span>
+<span class="pc bpc" id="L199" title="1 of 4 branches missed.">        if (saved.getAssignee() != null &amp;&amp; !saved.getAssignee().getId().equals(user.getId())) {</span>
+<span class="fc" id="L200">            Notification notification = new Notification();</span>
+<span class="fc" id="L201">            notification.setRecipient(saved.getAssignee());</span>
+<span class="fc" id="L202">            notification.setType(NotificationType.TASK_ASSIGNED);</span>
+<span class="fc" id="L203">            String message = user.getFullName() + &quot; vous a affecté la tâche « &quot; + saved.getTitle()</span>
+<span class="fc" id="L204">                    + &quot; » (projet &quot; + project.getName() + &quot;)&quot;;</span>
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">            notification.setMessage(message.length() &gt; 500 ? message.substring(0, 497) + &quot;...&quot; : message);</span>
+<span class="fc" id="L206">            notification.setTaskId(saved.getId());</span>
+<span class="fc" id="L207">            notificationRepository.save(notification);</span>
+        }
+<span class="fc" id="L209">        activityLogger.log(ActivityType.TASK_CREATED,</span>
+<span class="fc" id="L210">                user.getFullName() + &quot; a créé la tâche « &quot; + saved.getTitle() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L211">        return toResponse(saved);</span>
+    }
+
+    @Transactional
+    public TaskResponse updateTask(Long id, String title, String description, TaskPriority priority,
+                                   TaskStatus status, LocalDate dueDate, Long assigneeId) {
+<span class="fc" id="L217">        Task task = findTask(id);</span>
+<span class="fc" id="L218">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc" id="L219">        Project project = task.getProject();</span>
+<span class="pc bpc" id="L220" title="1 of 2 branches missed.">        if (!canManage(user, project)) {</span>
+<span class="nc" id="L221">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas modifier cette tâche&quot;);</span>
+        }
+<span class="pc bpc" id="L223" title="2 of 4 branches missed.">        if (dueDate != null &amp;&amp; dueDate.isAfter(project.getDeadline())) {</span>
+<span class="nc" id="L224">            throw new BusinessRuleException(&quot;L'échéance de la tâche dépasse la date limite du projet&quot;);</span>
+        }
+<span class="fc" id="L226">        task.setTitle(title.trim());</span>
+<span class="fc" id="L227">        task.setDescription(description);</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">        if (priority != null) {</span>
+<span class="fc" id="L229">            task.setPriority(priority);</span>
+        }
+<span class="pc bpc" id="L231" title="2 of 4 branches missed.">        if (status != null &amp;&amp; status != task.getStatus()) {</span>
+<span class="fc" id="L232">            task.setStatus(status);</span>
+<span class="pc bpc" id="L233" title="1 of 2 branches missed.">            if (status == TaskStatus.DONE) {</span>
+<span class="nc" id="L234">                task.setCompletedAt(LocalDateTime.now());</span>
+            } else {
+<span class="fc" id="L236">                task.setCompletedAt(null);</span>
+            }
+        }
+<span class="fc" id="L239">        task.setDueDate(dueDate);</span>
+<span class="fc" id="L240">        User previousAssignee = task.getAssignee();</span>
+<span class="pc bpc" id="L241" title="1 of 2 branches missed.">        if (assigneeId == null) {</span>
+<span class="nc" id="L242">            task.setAssignee(null);</span>
+<span class="pc bpc" id="L243" title="3 of 4 branches missed.">        } else if (previousAssignee == null || !previousAssignee.getId().equals(assigneeId)) {</span>
+<span class="fc" id="L244">            User assignee = userRepository.findById(assigneeId)</span>
+<span class="pc" id="L245">                    .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, assigneeId));</span>
+<span class="pc bpc" id="L246" title="3 of 4 branches missed.">            if (!project.hasMember(assignee) &amp;&amp; !project.getOwner().getId().equals(assignee.getId())) {</span>
+<span class="nc" id="L247">                throw new BusinessRuleException(&quot;La tâche doit être affectée à un membre du projet&quot;);</span>
+            }
+<span class="pc bpc" id="L249" title="1 of 2 branches missed.">            if (!assignee.isActive()) {</span>
+<span class="nc" id="L250">                throw new BusinessRuleException(&quot;Impossible d'affecter une tâche à un compte désactivé&quot;);</span>
+            }
+<span class="fc" id="L252">            task.setAssignee(assignee);</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">            if (!assignee.getId().equals(user.getId())) {</span>
+<span class="fc" id="L254">                Notification notification = new Notification();</span>
+<span class="fc" id="L255">                notification.setRecipient(assignee);</span>
+<span class="fc" id="L256">                notification.setType(NotificationType.TASK_ASSIGNED);</span>
+<span class="fc" id="L257">                String message = user.getFullName() + &quot; vous a affecté la tâche « &quot; + task.getTitle()</span>
+<span class="fc" id="L258">                        + &quot; » (projet &quot; + project.getName() + &quot;)&quot;;</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">                notification.setMessage(message.length() &gt; 500 ? message.substring(0, 497) + &quot;...&quot; : message);</span>
+<span class="fc" id="L260">                notification.setTaskId(task.getId());</span>
+<span class="fc" id="L261">                notificationRepository.save(notification);</span>
+            }
+        }
+<span class="fc" id="L264">        activityLogger.log(ActivityType.TASK_UPDATED,</span>
+<span class="fc" id="L265">                user.getFullName() + &quot; a modifié la tâche « &quot; + task.getTitle() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L266">        return toResponse(task);</span>
+    }
+
+    @Transactional
+    public TaskResponse assignTask(Long id, Long assigneeId) {
+<span class="fc" id="L271">        Task task = findTask(id);</span>
+<span class="fc" id="L272">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc" id="L273">        Project project = task.getProject();</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">        if (!canManage(user, project)) {</span>
+<span class="nc" id="L275">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas affecter cette tâche&quot;);</span>
+        }
+<span class="fc bfc" id="L277" title="All 2 branches covered.">        if (assigneeId == null) {</span>
+<span class="fc" id="L278">            task.setAssignee(null);</span>
+<span class="fc" id="L279">            activityLogger.log(ActivityType.TASK_ASSIGNED,</span>
+<span class="fc" id="L280">                    user.getFullName() + &quot; a retiré l'affectation de « &quot; + task.getTitle() + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L281">            return toResponse(task);</span>
+        }
+<span class="fc" id="L283">        User assignee = userRepository.findById(assigneeId)</span>
+<span class="pc" id="L284">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Utilisateur&quot;, assigneeId));</span>
+<span class="pc bpc" id="L285" title="1 of 4 branches missed.">        if (!project.hasMember(assignee) &amp;&amp; !project.getOwner().getId().equals(assignee.getId())) {</span>
+<span class="fc" id="L286">            throw new BusinessRuleException(&quot;La tâche doit être affectée à un membre du projet&quot;);</span>
+        }
+<span class="pc bpc" id="L288" title="1 of 2 branches missed.">        if (!assignee.isActive()) {</span>
+<span class="nc" id="L289">            throw new BusinessRuleException(&quot;Impossible d'affecter une tâche à un compte désactivé&quot;);</span>
+        }
+<span class="fc" id="L291">        task.setAssignee(assignee);</span>
+<span class="pc bpc" id="L292" title="1 of 2 branches missed.">        if (!assignee.getId().equals(user.getId())) {</span>
+<span class="fc" id="L293">            Notification notification = new Notification();</span>
+<span class="fc" id="L294">            notification.setRecipient(assignee);</span>
+<span class="fc" id="L295">            notification.setType(NotificationType.TASK_ASSIGNED);</span>
+<span class="fc" id="L296">            String message = user.getFullName() + &quot; vous a affecté la tâche « &quot; + task.getTitle()</span>
+<span class="fc" id="L297">                    + &quot; » (projet &quot; + project.getName() + &quot;)&quot;;</span>
+<span class="pc bpc" id="L298" title="1 of 2 branches missed.">            notification.setMessage(message.length() &gt; 500 ? message.substring(0, 497) + &quot;...&quot; : message);</span>
+<span class="fc" id="L299">            notification.setTaskId(task.getId());</span>
+<span class="fc" id="L300">            notificationRepository.save(notification);</span>
+        }
+<span class="fc" id="L302">        activityLogger.log(ActivityType.TASK_ASSIGNED,</span>
+<span class="fc" id="L303">                user.getFullName() + &quot; a affecté « &quot; + task.getTitle() + &quot; » à &quot; + assignee.getFullName(),</span>
+                user, project);
+<span class="fc" id="L305">        return toResponse(task);</span>
+    }
+
+    /**
+     * Change le statut d'une tâche. Le responsable du projet peut tout faire ;
+     * le membre affecté peut faire avancer sa tâche jusqu'à REVIEW.
+     */
+    @Transactional
+    public TaskResponse changeStatus(Long id, TaskStatus newStatus) {
+<span class="fc" id="L314">        Task task = findTask(id);</span>
+<span class="fc" id="L315">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc" id="L316">        Project project = task.getProject();</span>
+<span class="fc" id="L317">        boolean manager = canManage(user, project);</span>
+<span class="fc bfc" id="L318" title="All 4 branches covered.">        boolean assignee = task.getAssignee() != null &amp;&amp; task.getAssignee().getId().equals(user.getId());</span>
+<span class="fc bfc" id="L319" title="All 4 branches covered.">        if (!manager &amp;&amp; !assignee) {</span>
+<span class="fc" id="L320">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas modifier le statut de cette tâche&quot;);</span>
+        }
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">        if (project.getStatus() == ProjectStatus.ARCHIVED) {</span>
+<span class="nc" id="L323">            throw new BusinessRuleException(&quot;Le projet est archivé&quot;);</span>
+        }
+<span class="fc" id="L325">        TaskStatus oldStatus = task.getStatus();</span>
+<span class="pc bpc" id="L326" title="1 of 2 branches missed.">        if (oldStatus == newStatus) {</span>
+<span class="nc" id="L327">            return toResponse(task);</span>
+        }
+<span class="pc bpc" id="L329" title="2 of 5 branches missed.">        switch (newStatus) {</span>
+            case TODO:
+<span class="nc" id="L331">                task.setCompletedAt(null);</span>
+<span class="nc" id="L332">                break;</span>
+            case IN_PROGRESS:
+<span class="fc" id="L334">                task.setCompletedAt(null);</span>
+<span class="fc" id="L335">                break;</span>
+            case REVIEW:
+<span class="fc" id="L337">                task.setCompletedAt(null);</span>
+<span class="fc" id="L338">                break;</span>
+            case DONE:
+<span class="fc bfc" id="L340" title="All 2 branches covered.">                if (!manager) {</span>
+<span class="fc" id="L341">                    throw new ForbiddenOperationException(</span>
+                            &quot;Seul le responsable du projet peut valider une tâche (statut DONE)&quot;);
+                }
+<span class="fc" id="L344">                task.setCompletedAt(LocalDateTime.now());</span>
+<span class="fc" id="L345">                break;</span>
+            default:
+<span class="nc" id="L347">                throw new BusinessRuleException(&quot;Statut inconnu&quot;);</span>
+        }
+<span class="fc" id="L349">        task.setStatus(newStatus);</span>
+<span class="pc bpc" id="L350" title="2 of 6 branches missed.">        if (!manager &amp;&amp; project.getOwner() != null &amp;&amp; !project.getOwner().getId().equals(user.getId())) {</span>
+<span class="fc" id="L351">            Notification notification = new Notification();</span>
+<span class="fc" id="L352">            notification.setRecipient(project.getOwner());</span>
+<span class="fc" id="L353">            notification.setType(NotificationType.TASK_STATUS_CHANGED);</span>
+<span class="fc" id="L354">            String message = user.getFullName() + &quot; a passé « &quot; + task.getTitle() + &quot; » de &quot;</span>
+                    + oldStatus + &quot; à &quot; + newStatus;
+<span class="pc bpc" id="L356" title="1 of 2 branches missed.">            notification.setMessage(message.length() &gt; 500 ? message.substring(0, 497) + &quot;...&quot; : message);</span>
+<span class="fc" id="L357">            notification.setTaskId(task.getId());</span>
+<span class="fc" id="L358">            notificationRepository.save(notification);</span>
+        }
+<span class="fc" id="L360">        activityLogger.log(ActivityType.TASK_STATUS_CHANGED,</span>
+<span class="fc" id="L361">                user.getFullName() + &quot; a passé « &quot; + task.getTitle() + &quot; » à &quot; + newStatus, user, project);</span>
+<span class="fc" id="L362">        return toResponse(task);</span>
+    }
+
+    @Transactional
+    public void deleteTask(Long id) {
+<span class="fc" id="L367">        Task task = findTask(id);</span>
+<span class="fc" id="L368">        User user = currentUserService.getCurrentUser();</span>
+<span class="fc" id="L369">        Project project = task.getProject();</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">        if (!canManage(user, project)) {</span>
+<span class="fc" id="L371">            throw new ForbiddenOperationException(&quot;Vous ne pouvez pas supprimer cette tâche&quot;);</span>
+        }
+<span class="fc" id="L373">        String title = task.getTitle();</span>
+<span class="fc" id="L374">        project.getTasks().remove(task);</span>
+<span class="fc" id="L375">        taskRepository.delete(task);</span>
+<span class="fc" id="L376">        activityLogger.log(ActivityType.TASK_DELETED,</span>
+<span class="fc" id="L377">                user.getFullName() + &quot; a supprimé la tâche « &quot; + title + &quot; »&quot;, user, project);</span>
+<span class="fc" id="L378">    }</span>
+
+    private Task findTask(Long id) {
+<span class="fc" id="L381">        return taskRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Tâche&quot;, id));</span>
+    }
+
+    private boolean canView(User user, Project project) {
+<span class="pc bpc" id="L385" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L386">            return true;</span>
+        }
+<span class="fc bfc" id="L388" title="All 2 branches covered.">        if (project.getOwner().getId().equals(user.getId())) {</span>
+<span class="fc" id="L389">            return true;</span>
+        }
+<span class="fc" id="L391">        return project.hasMember(user);</span>
+    }
+
+    private boolean canManage(User user, Project project) {
+<span class="pc bpc" id="L395" title="1 of 2 branches missed.">        if (user.getRole() == Role.ADMIN) {</span>
+<span class="nc" id="L396">            return true;</span>
+        }
+<span class="pc bpc" id="L398" title="1 of 4 branches missed.">        return user.getRole() == Role.PROJECT_MANAGER &amp;&amp; project.getOwner().getId().equals(user.getId());</span>
+    }
+
+    private int priorityWeight(TaskPriority priority) {
+<span class="pc bpc" id="L402" title="2 of 5 branches missed.">        switch (priority) {</span>
+            case URGENT:
+<span class="fc" id="L404">                return 4;</span>
+            case HIGH:
+<span class="fc" id="L406">                return 3;</span>
+            case MEDIUM:
+<span class="nc" id="L408">                return 2;</span>
+            case LOW:
+<span class="fc" id="L410">                return 1;</span>
+            default:
+<span class="nc" id="L412">                return 0;</span>
+        }
+    }
+
+    private TaskResponse toResponse(Task task) {
+<span class="fc" id="L417">        UserSummary assignee = null;</span>
+<span class="fc bfc" id="L418" title="All 2 branches covered.">        if (task.getAssignee() != null) {</span>
+<span class="fc" id="L419">            User a = task.getAssignee();</span>
+<span class="fc" id="L420">            assignee = new UserSummary(a.getId(), a.getFirstName() + &quot; &quot; + a.getLastName(), a.getEmail(),</span>
+<span class="fc" id="L421">                    a.getRole(), a.getJobTitle());</span>
+        }
+<span class="fc" id="L423">        User c = task.getCreatedBy();</span>
+<span class="fc" id="L424">        UserSummary createdBy = new UserSummary(c.getId(), c.getFirstName() + &quot; &quot; + c.getLastName(), c.getEmail(),</span>
+<span class="fc" id="L425">                c.getRole(), c.getJobTitle());</span>
+<span class="pc bpc" id="L426" title="1 of 4 branches missed.">        boolean overdue = task.getDueDate() != null &amp;&amp; task.getDueDate().isBefore(LocalDate.now())</span>
+<span class="pc bnc" id="L427" title="All 2 branches missed.">                &amp;&amp; task.getStatus() != TaskStatus.DONE;</span>
+<span class="fc" id="L428">        return new TaskResponse(task.getId(), task.getTitle(), task.getDescription(), task.getStatus(),</span>
+<span class="fc" id="L429">                task.getPriority(), task.getDueDate(), task.getProject().getId(), task.getProject().getName(),</span>
+<span class="fc" id="L430">                assignee, createdBy, overdue, task.getCreatedAt(), task.getUpdatedAt(), task.getCompletedAt());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

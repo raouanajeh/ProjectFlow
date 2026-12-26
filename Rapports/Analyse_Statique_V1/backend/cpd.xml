@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         pmdVersion="7.7.0"
+         timestamp="2026-12-23T13:24:59.690964654+01:00"
+         version="1.0.0"
+         xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/ProjectFlowApplication.java"
+         totalNumberOfTokens="31"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/CorsProperties.java"
+         totalNumberOfTokens="19"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/JwtProperties.java"
+         totalNumberOfTokens="25"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/config/OpenApiConfig.java"
+         totalNumberOfTokens="101"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/AuthController.java"
+         totalNumberOfTokens="144"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/DashboardController.java"
+         totalNumberOfTokens="58"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/NotificationController.java"
+         totalNumberOfTokens="131"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/ProjectController.java"
+         totalNumberOfTokens="345"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/TaskController.java"
+         totalNumberOfTokens="455"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/controller/UserController.java"
+         totalNumberOfTokens="319"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/AuthResponse.java"
+         totalNumberOfTokens="46"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/LoginRequest.java"
+         totalNumberOfTokens="33"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java"
+         totalNumberOfTokens="118"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/dashboard/ActivityResponse.java"
+         totalNumberOfTokens="27"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/dashboard/DashboardResponse.java"
+         totalNumberOfTokens="55"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/notification/NotificationResponse.java"
+         totalNumberOfTokens="24"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/AddMemberRequest.java"
+         totalNumberOfTokens="16"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/MemberResponse.java"
+         totalNumberOfTokens="27"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectRequest.java"
+         totalNumberOfTokens="82"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/project/ProjectResponse.java"
+         totalNumberOfTokens="48"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/AssignTaskRequest.java"
+         totalNumberOfTokens="9"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/TaskRequest.java"
+         totalNumberOfTokens="55"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/TaskResponse.java"
+         totalNumberOfTokens="48"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/task/UpdateTaskStatusRequest.java"
+         totalNumberOfTokens="16"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/ChangePasswordRequest.java"
+         totalNumberOfTokens="60"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java"
+         totalNumberOfTokens="128"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateProfileRequest.java"
+         totalNumberOfTokens="50"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateRoleRequest.java"
+         totalNumberOfTokens="16"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UpdateStatusRequest.java"
+         totalNumberOfTokens="16"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UserResponse.java"
+         totalNumberOfTokens="33"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/UserSummary.java"
+         totalNumberOfTokens="21"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Activity.java"
+         totalNumberOfTokens="244"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ActivityType.java"
+         totalNumberOfTokens="26"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Notification.java"
+         totalNumberOfTokens="278"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/NotificationType.java"
+         totalNumberOfTokens="10"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Project.java"
+         totalNumberOfTokens="556"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ProjectMember.java"
+         totalNumberOfTokens="224"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/ProjectStatus.java"
+         totalNumberOfTokens="12"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Role.java"
+         totalNumberOfTokens="10"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Task.java"
+         totalNumberOfTokens="508"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/TaskPriority.java"
+         totalNumberOfTokens="12"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/TaskStatus.java"
+         totalNumberOfTokens="12"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/User.java"
+         totalNumberOfTokens="512"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ApiError.java"
+         totalNumberOfTokens="72"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/BusinessRuleException.java"
+         totalNumberOfTokens="19"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ConflictException.java"
+         totalNumberOfTokens="19"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ForbiddenOperationException.java"
+         totalNumberOfTokens="19"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/GlobalExceptionHandler.java"
+         totalNumberOfTokens="572"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/exception/ResourceNotFoundException.java"
+         totalNumberOfTokens="28"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/mapper/UserMapper.java"
+         totalNumberOfTokens="127"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ActivityRepository.java"
+         totalNumberOfTokens="31"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/NotificationRepository.java"
+         totalNumberOfTokens="48"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ProjectMemberRepository.java"
+         totalNumberOfTokens="42"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/ProjectRepository.java"
+         totalNumberOfTokens="38"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/TaskRepository.java"
+         totalNumberOfTokens="42"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/repository/UserRepository.java"
+         totalNumberOfTokens="34"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/AppUserDetailsService.java"
+         totalNumberOfTokens="63"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/AuthenticatedUser.java"
+         totalNumberOfTokens="198"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/CurrentUserService.java"
+         totalNumberOfTokens="109"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JsonSecurityHandlers.java"
+         totalNumberOfTokens="169"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JwtAuthenticationFilter.java"
+         totalNumberOfTokens="227"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/JwtService.java"
+         totalNumberOfTokens="241"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/security/SecurityConfig.java"
+         totalNumberOfTokens="348"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ActivityLogger.java"
+         totalNumberOfTokens="96"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/AuthService.java"
+         totalNumberOfTokens="323"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java"
+         totalNumberOfTokens="994"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/NotificationService.java"
+         totalNumberOfTokens="229"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ProjectService.java"
+         totalNumberOfTokens="1807"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"
+         totalNumberOfTokens="2981"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/UserService.java"
+         totalNumberOfTokens="647"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/DateRange.java"
+         totalNumberOfTokens="13"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/DateRangeValidator.java"
+         totalNumberOfTokens="68"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/PasswordPolicy.java"
+         totalNumberOfTokens="40"/>
+   <file path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/validation/ValidDateRange.java"
+         totalNumberOfTokens="63"/>
+   <duplication lines="19" tokens="192">
+      <file begintoken="12441"
+            column="13"
+            endcolumn="14"
+            endline="262"
+            endtoken="12632"
+            line="244"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <file begintoken="12769"
+            column="9"
+            endcolumn="10"
+            endline="301"
+            endtoken="12960"
+            line="283"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[            User assignee = userRepository.findById(assigneeId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur", assigneeId));
+            if (!project.hasMember(assignee) && !project.getOwner().getId().equals(assignee.getId())) {
+                throw new BusinessRuleException("La tâche doit être affectée à un membre du projet");
+            }
+            if (!assignee.isActive()) {
+                throw new BusinessRuleException("Impossible d'affecter une tâche à un compte désactivé");
+            }
+            task.setAssignee(assignee);
+            if (!assignee.getId().equals(user.getId())) {
+                Notification notification = new Notification();
+                notification.setRecipient(assignee);
+                notification.setType(NotificationType.TASK_ASSIGNED);
+                String message = user.getFullName() + " vous a affecté la tâche « " + task.getTitle()
+                        + " » (projet " + project.getName() + ")";
+                notification.setMessage(message.length() > 500 ? message.substring(0, 497) + "..." : message);
+                notification.setTaskId(task.getId());
+                notificationRepository.save(notification);
+            }
+]]></codefragment>
+   </duplication>
+   <duplication lines="11" tokens="154">
+      <file begintoken="8421"
+            column="13"
+            endcolumn="59"
+            endline="116"
+            endtoken="8574"
+            line="106"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java"/>
+      <file begintoken="13664"
+            column="9"
+            endcolumn="55"
+            endline="427"
+            endtoken="13817"
+            line="417"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[            UserSummary assignee = null;
+            if (task.getAssignee() != null) {
+                User a = task.getAssignee();
+                assignee = new UserSummary(a.getId(), a.getFirstName() + " " + a.getLastName(), a.getEmail(),
+                        a.getRole(), a.getJobTitle());
+            }
+            User c = task.getCreatedBy();
+            UserSummary createdBy = new UserSummary(c.getId(), c.getFirstName() + " " + c.getLastName(),
+                    c.getEmail(), c.getRole(), c.getJobTitle());
+            boolean overdue = task.getDueDate() != null && task.getDueDate().isBefore(LocalDate.now())
+                    && task.getStatus() != TaskStatus.DONE;
+]]></codefragment>
+   </duplication>
+   <duplication lines="21" tokens="123">
+      <file begintoken="10427"
+            column="103"
+            endcolumn="12"
+            endline="241"
+            endtoken="10549"
+            line="221"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/ProjectService.java"/>
+      <file begintoken="13495"
+            column="99"
+            endcolumn="12"
+            endline="401"
+            endtoken="13617"
+            line="381"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[        return projectRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Projet", id));
+    }
+
+    private boolean canView(User user, Project project) {
+        if (user.getRole() == Role.ADMIN) {
+            return true;
+        }
+        if (project.getOwner().getId().equals(user.getId())) {
+            return true;
+        }
+        return project.hasMember(user);
+    }
+
+    private boolean canManage(User user, Project project) {
+        if (user.getRole() == Role.ADMIN) {
+            return true;
+        }
+        return user.getRole() == Role.PROJECT_MANAGER && project.getOwner().getId().equals(user.getId());
+    }
+
+    private ProjectResponse toResponse(Project project) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="9" tokens="104">
+      <file begintoken="1722"
+            column="30"
+            endcolumn="10"
+            endline="17"
+            endtoken="1825"
+            line="9"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/auth/RegisterRequest.java"/>
+      <file begintoken="2320"
+            column="32"
+            endcolumn="10"
+            endline="19"
+            endtoken="2423"
+            line="11"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/dto/user/CreateUserRequest.java"/>
+      <codefragment><![CDATA[public record RegisterRequest(
+        @NotBlank(message = "Le prénom est obligatoire") @Size(max = 60) String firstName,
+        @NotBlank(message = "Le nom est obligatoire") @Size(max = 60) String lastName,
+        @NotBlank(message = "L'email est obligatoire") @Email(message = "Email invalide") @Size(max = 120) String email,
+        @NotBlank(message = "Le mot de passe est obligatoire")
+        @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH,
+                message = "Le mot de passe doit contenir entre 8 et 72 caractères")
+        @Pattern(regexp = PasswordPolicy.PATTERN, message = PasswordPolicy.MESSAGE) String password,
+        @Size(max = 80) String jobTitle) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="10" tokens="86">
+      <file begintoken="11954"
+            column="31"
+            endcolumn="39"
+            endline="195"
+            endtoken="12039"
+            line="186"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <file begintoken="12439"
+            column="92"
+            endcolumn="39"
+            endline="252"
+            endtoken="12524"
+            line="243"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[        if (assigneeId != null) {
+            User assignee = userRepository.findById(assigneeId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur", assigneeId));
+            if (!project.hasMember(assignee) && !project.getOwner().getId().equals(assignee.getId())) {
+                throw new BusinessRuleException("La tâche doit être affectée à un membre du projet");
+            }
+            if (!assignee.isActive()) {
+                throw new BusinessRuleException("Impossible d'affecter une tâche à un compte désactivé");
+            }
+            task.setAssignee(assignee);
+]]></codefragment>
+   </duplication>
+   <duplication lines="9" tokens="84">
+      <file begintoken="11956"
+            column="13"
+            endcolumn="39"
+            endline="195"
+            endtoken="12039"
+            line="187"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <file begintoken="12769"
+            column="9"
+            endcolumn="35"
+            endline="291"
+            endtoken="12852"
+            line="283"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[            User assignee = userRepository.findById(assigneeId)
+                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur", assigneeId));
+            if (!project.hasMember(assignee) && !project.getOwner().getId().equals(assignee.getId())) {
+                throw new BusinessRuleException("La tâche doit être affectée à un membre du projet");
+            }
+            if (!assignee.isActive()) {
+                throw new BusinessRuleException("Impossible d'affecter une tâche à un compte désactivé");
+            }
+            task.setAssignee(assignee);
+]]></codefragment>
+   </duplication>
+   <duplication lines="4" tokens="83">
+      <file begintoken="8579"
+            column="35"
+            endcolumn="64"
+            endline="120"
+            endtoken="8661"
+            line="117"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java"/>
+      <file begintoken="13819"
+            column="16"
+            endcolumn="111"
+            endline="430"
+            endtoken="13901"
+            line="428"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[            upcomingResponses.add(new TaskResponse(task.getId(), task.getTitle(), task.getDescription(),
+                    task.getStatus(), task.getPriority(), task.getDueDate(), task.getProject().getId(),
+                    task.getProject().getName(), assignee, createdBy, overdue, task.getCreatedAt(),
+                    task.getUpdatedAt(), task.getCompletedAt()));
+]]></codefragment>
+   </duplication>
+   <duplication lines="10" tokens="71">
+      <file begintoken="7662"
+            column="59"
+            endcolumn="14"
+            endline="51"
+            endtoken="7732"
+            line="42"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/AuthService.java"/>
+      <file begintoken="14248"
+            column="70"
+            endcolumn="14"
+            endline="86"
+            endtoken="14318"
+            line="77"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/UserService.java"/>
+      <codefragment><![CDATA[        String email = request.email().trim().toLowerCase();
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new ConflictException("Un compte existe déjà avec cet email");
+        }
+        User user = new User();
+        user.setFirstName(request.firstName().trim());
+        user.setLastName(request.lastName().trim());
+        user.setEmail(email);
+        user.setJobTitle(request.jobTitle());
+        user.setPasswordHash(passwordEncoder.encode(request.password()));
+]]></codefragment>
+   </duplication>
+   <duplication lines="18" tokens="66">
+      <file begintoken="3336"
+            column="5"
+            endcolumn="11"
+            endline="78"
+            endtoken="3401"
+            line="61"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/Project.java"/>
+      <file begintoken="4636"
+            column="5"
+            endcolumn="11"
+            endline="66"
+            endtoken="4701"
+            line="49"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/entity/User.java"/>
+      <codefragment><![CDATA[    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public boolean isOwnedBy(User user) {
+]]></codefragment>
+   </duplication>
+   <duplication lines="8" tokens="51">
+      <file begintoken="7948"
+            column="43"
+            endcolumn="10"
+            endline="52"
+            endtoken="7998"
+            line="45"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/DashboardService.java"/>
+      <file begintoken="11047"
+            column="111"
+            endcolumn="10"
+            endline="70"
+            endtoken="11097"
+            line="63"
+            path="/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/backend/src/main/java/tn/essat/projectflow/service/TaskService.java"/>
+      <codefragment><![CDATA[    public DashboardResponse getDashboard() {
+        User user = currentUserService.getCurrentUser();
+        List<Project> projects;
+        if (user.getRole() == Role.ADMIN) {
+            projects = projectRepository.findAll();
+        } else {
+            projects = projectRepository.findVisibleForUser(user.getId());
+        }
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

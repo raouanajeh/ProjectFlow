@@ -1,0 +1,102 @@
+@use '@angular/material' as mat;
+
+/* ---------- Palette ProjectFlow ---------- */
+:root {
+  --pf-primary: #5b5bd6;
+  --pf-primary-soft: #eef0ff;
+  --pf-primary-soft-text: #4f46e5;
+  --pf-bg: #f6f7fb;
+  --pf-surface: #ffffff;
+  --pf-border: #e6e8ef;
+  --pf-text: #1a1d29;
+  --pf-text-muted: #6b7185;
+  --pf-sidebar: #14161f;
+  --pf-sidebar-text: #c9ccd8;
+  --pf-success: #16a34a;
+  --pf-warning: #d97706;
+  --pf-danger: #dc2626;
+  --pf-radius: 14px;
+
+  --status-todo: #64748b;
+  --status-in-progress: #2563eb;
+  --status-review: #9333ea;
+  --status-done: #16a34a;
+  --priority-low: #64748b;
+  --priority-medium: #0284c7;
+  --priority-high: #ea580c;
+  --priority-urgent: #dc2626;
+}
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$violet-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: (plain-family: 'Inter', brand-family: 'Inter'),
+    density: 0,
+  ));
+  @include mat.button-overrides((filled-container-shape: 10px, outlined-container-shape: 10px, text-container-shape: 10px));
+  @include mat.card-overrides((elevated-container-shape: 14px, outlined-container-shape: 14px));
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--pf-bg);
+  color: var(--pf-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mat-icon { font-family: 'Material Symbols Rounded'; }
+
+/* ---------- Utilitaires ---------- */
+.card {
+  background: var(--pf-surface);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 20px;
+}
+
+.grid { display: grid; gap: 16px; }
+.muted { color: var(--pf-text-muted); }
+.spacer { flex: 1 1 auto; }
+.full-width { width: 100%; }
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; > * { flex: 1 1 200px; } }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.status-todo { color: var(--status-todo); }
+.status-in_progress { color: var(--status-in-progress); }
+.status-review { color: var(--status-review); }
+.status-done { color: var(--status-done); }
+.priority-low { color: var(--priority-low); }
+.priority-medium { color: var(--priority-medium); }
+.priority-high { color: var(--priority-high); }
+.priority-urgent { color: var(--priority-urgent); }
+.overdue { color: var(--pf-danger); font-weight: 600; }
+
+.progress-track { height: 8px; border-radius: 999px; background: #eceef5; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+
+button.danger, .danger.mat-mdc-unelevated-button {
+  --mat-button-filled-container-color: var(--pf-danger);
+  --mat-button-filled-label-text-color: #fff;
+}
+
+.snack-success { --mat-snack-bar-container-color: #14532d; }
+.snack-error { --mat-snack-bar-container-color: #7f1d1d; }
+
+.mat-mdc-dialog-content { padding-top: 8px !important; }
+
+@media (max-width: 600px) {
+  .card { padding: 14px; }
+}
+.notif-menu.mat-mdc-menu-panel { max-width: 380px; min-width: 320px; }

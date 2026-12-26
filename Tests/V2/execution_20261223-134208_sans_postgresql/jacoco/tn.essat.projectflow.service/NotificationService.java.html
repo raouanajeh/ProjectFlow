@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NotificationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">NotificationService.java</span></div><h1>NotificationService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.notification.NotificationResponse;
+import tn.essat.projectflow.entity.Notification;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.mapper.NotificationMapper;
+import tn.essat.projectflow.repository.NotificationRepository;
+import tn.essat.projectflow.security.CurrentUserService;
+
+/** Consultation des notifications de l'utilisateur connecté (l'envoi passe par NotificationPublisher). */
+@Service
+public class NotificationService {
+
+    private final NotificationRepository notificationRepository;
+    private final CurrentUserService currentUserService;
+    private final NotificationMapper notificationMapper;
+
+    public NotificationService(NotificationRepository notificationRepository, CurrentUserService currentUserService,
+<span class="fc" id="L22">                               NotificationMapper notificationMapper) {</span>
+<span class="fc" id="L23">        this.notificationRepository = notificationRepository;</span>
+<span class="fc" id="L24">        this.currentUserService = currentUserService;</span>
+<span class="fc" id="L25">        this.notificationMapper = notificationMapper;</span>
+<span class="fc" id="L26">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;NotificationResponse&gt; listMine() {
+<span class="fc" id="L30">        return notificationRepository</span>
+<span class="fc" id="L31">                .findTop50ByRecipientIdOrderByCreatedAtDescIdDesc(currentUserService.getCurrentUserId())</span>
+<span class="fc" id="L32">                .stream().map(notificationMapper::toResponse).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public long countUnread() {
+<span class="fc" id="L37">        return notificationRepository.countByRecipientIdAndReadFalse(currentUserService.getCurrentUserId());</span>
+    }
+
+    @Transactional
+    public NotificationResponse markAsRead(Long id) {
+<span class="fc" id="L42">        Notification notification = notificationRepository</span>
+<span class="fc" id="L43">                .findByIdAndRecipientId(id, currentUserService.getCurrentUserId())</span>
+<span class="fc" id="L44">                .orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Notification&quot;, id));</span>
+<span class="fc" id="L45">        notification.markAsRead();</span>
+<span class="fc" id="L46">        return notificationMapper.toResponse(notification);</span>
+    }
+
+    @Transactional
+    public void markAllAsRead() {
+<span class="fc" id="L51">        notificationRepository.findByRecipientIdAndReadFalse(currentUserService.getCurrentUserId())</span>
+<span class="fc" id="L52">                .forEach(Notification::markAsRead);</span>
+<span class="fc" id="L53">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

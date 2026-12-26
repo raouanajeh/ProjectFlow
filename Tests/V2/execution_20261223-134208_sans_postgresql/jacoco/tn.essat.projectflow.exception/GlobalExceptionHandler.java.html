@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.validation.FieldError;
+import org.springframework.validation.BindException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+
+/**
+ * Traduit les exceptions en réponses HTTP homogènes ({@link ApiError}).
+ */
+@RestControllerAdvice
+<span class="fc" id="L28">public class GlobalExceptionHandler {</span>
+
+<span class="fc" id="L30">    private static final Logger LOG = LoggerFactory.getLogger(GlobalExceptionHandler.class);</span>
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleNotFound(ResourceNotFoundException ex, HttpServletRequest request) {
+<span class="fc" id="L34">        return build(HttpStatus.NOT_FOUND, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleNoResource(NoResourceFoundException ex, HttpServletRequest request) {
+<span class="nc" id="L39">        return build(HttpStatus.NOT_FOUND, &quot;Ressource introuvable&quot;, request);</span>
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity&lt;ApiError&gt; handleBusiness(BusinessRuleException ex, HttpServletRequest request) {
+<span class="fc" id="L44">        return build(HttpStatus.BAD_REQUEST, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity&lt;ApiError&gt; handleConflict(ConflictException ex, HttpServletRequest request) {
+<span class="fc" id="L49">        return build(HttpStatus.CONFLICT, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler({ForbiddenOperationException.class, AccessDeniedException.class})
+    public ResponseEntity&lt;ApiError&gt; handleForbidden(RuntimeException ex, HttpServletRequest request) {
+<span class="fc" id="L54">        return build(HttpStatus.FORBIDDEN, ex.getMessage(), request);</span>
+    }
+
+    @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
+    public ResponseEntity&lt;ApiError&gt; handleBadCredentials(RuntimeException ex, HttpServletRequest request) {
+<span class="fc" id="L59">        return build(HttpStatus.UNAUTHORIZED, &quot;Email ou mot de passe incorrect&quot;, request);</span>
+    }
+
+    @ExceptionHandler(AuthenticationCredentialsNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleMissingAuthentication(RuntimeException ex, HttpServletRequest request) {
+<span class="nc" id="L64">        return build(HttpStatus.UNAUTHORIZED, &quot;Authentification requise&quot;, request);</span>
+    }
+
+    /** Couvre MethodArgumentNotValidException (corps JSON) et les erreurs de liaison des paramètres. */
+    @ExceptionHandler(BindException.class)
+    public ResponseEntity&lt;ApiError&gt; handleValidation(BindException ex, HttpServletRequest request) {
+<span class="fc" id="L70">        Map&lt;String, String&gt; fieldErrors = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        for (FieldError error : ex.getBindingResult().getFieldErrors()) {</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">            String message = error.isBindingFailure() ? &quot;Valeur invalide&quot; : error.getDefaultMessage();</span>
+<span class="fc" id="L73">            fieldErrors.putIfAbsent(error.getField(), message);</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc" id="L75">        ex.getBindingResult().getGlobalErrors()</span>
+<span class="fc" id="L76">                .forEach(error -&gt; fieldErrors.putIfAbsent(error.getObjectName(), error.getDefaultMessage()));</span>
+<span class="fc" id="L77">        ApiError body = new ApiError(LocalDateTime.now(), HttpStatus.BAD_REQUEST.value(),</span>
+<span class="fc" id="L78">                HttpStatus.BAD_REQUEST.getReasonPhrase(), &quot;Données invalides&quot;,</span>
+<span class="fc" id="L79">                request.getRequestURI(), fieldErrors);</span>
+<span class="fc" id="L80">        return ResponseEntity.badRequest().body(body);</span>
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class,
+            MissingServletRequestParameterException.class})
+    public ResponseEntity&lt;ApiError&gt; handleUnreadable(Exception ex, HttpServletRequest request) {
+<span class="fc" id="L86">        return build(HttpStatus.BAD_REQUEST, &quot;Requête mal formée&quot;, request);</span>
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ApiError&gt; handleUnexpected(Exception ex, HttpServletRequest request) {
+<span class="nc" id="L91">        LOG.error(&quot;Erreur inattendue sur {}&quot;, request.getRequestURI(), ex);</span>
+<span class="nc" id="L92">        return build(HttpStatus.INTERNAL_SERVER_ERROR, &quot;Une erreur interne est survenue&quot;, request);</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; build(HttpStatus status, String message, HttpServletRequest request) {
+<span class="fc" id="L96">        return ResponseEntity.status(status)</span>
+<span class="fc" id="L97">                .body(ApiError.of(status.value(), status.getReasonPhrase(), message, request.getRequestURI()));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

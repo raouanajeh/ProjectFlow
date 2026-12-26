@@ -1,0 +1,7 @@
+.search { width: 100%; max-width: 420px; margin-bottom: 16px; }
+.table-wrapper { padding: 0; overflow-x: auto; }
+table { width: 100%; min-width: 760px; background: transparent; }
+.identity { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.identity div { display: flex; flex-direction: column; }
+.role { color: var(--pf-primary); }
+.role-btn { min-width: 160px; }

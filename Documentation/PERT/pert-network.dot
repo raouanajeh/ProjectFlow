@@ -1,0 +1,30 @@
+digraph PERT {
+  rankdir=TB; ranksep=0.3; nodesep=0.3;
+  node [shape=record, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica"];
+  DEBUT [shape=circle, label="Début", style=filled, fillcolor="#e0e7ff"];
+  FIN [shape=doublecircle, label="Fin", style=filled, fillcolor="#e0e7ff"];
+  A [label="{ { ES=0 | Te=2 | EF=2 } | A | { LS=0 | MT=0 ML=0 | LF=2 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  B [label="{ { ES=2 | Te=2 | EF=4 } | B | { LS=2 | MT=0 ML=0 | LF=4 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  C [label="{ { ES=2 | Te=3 | EF=5 } | C | { LS=6 | MT=4 ML=2 | LF=9 } }", style=filled, fillcolor="#ffffff", color="#475569"];
+  D [label="{ { ES=4 | Te=3 | EF=7 } | D | { LS=6 | MT=2 ML=0 | LF=9 } }", style=filled, fillcolor="#ffffff", color="#475569"];
+  E [label="{ { ES=4 | Te=3 | EF=7 } | E | { LS=4 | MT=0 ML=0 | LF=7 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  F [label="{ { ES=7 | Te=5 | EF=12 } | F | { LS=7 | MT=0 ML=0 | LF=12 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  G [label="{ { ES=7 | Te=3 | EF=10 } | G | { LS=9 | MT=2 ML=2 | LF=12 } }", style=filled, fillcolor="#ffffff", color="#475569"];
+  H [label="{ { ES=12 | Te=4 | EF=16 } | H | { LS=12 | MT=0 ML=0 | LF=16 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  I [label="{ { ES=16 | Te=2 | EF=18 } | I | { LS=16 | MT=0 ML=0 | LF=18 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  J [label="{ { ES=18 | Te=3 | EF=21 } | J | { LS=18 | MT=0 ML=0 | LF=21 } }", style=filled, fillcolor="#fee2e2", color="#dc2626"];
+  DEBUT -> A [color="#dc2626", penwidth=2];
+  A -> B [color="#dc2626", penwidth=2];
+  A -> C;
+  B -> D;
+  B -> E [color="#dc2626", penwidth=2];
+  E -> F [color="#dc2626", penwidth=2];
+  C -> G;
+  D -> G;
+  F -> H [color="#dc2626", penwidth=2];
+  G -> H;
+  H -> I [color="#dc2626", penwidth=2];
+  I -> J [color="#dc2626", penwidth=2];
+  J -> FIN [color="#dc2626", penwidth=2];
+}

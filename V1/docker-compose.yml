@@ -1,0 +1,54 @@
+# ProjectFlow V1 : PostgreSQL + API Spring Boot + frontend Angular (Nginx)
+# Ports dédiés à la V1 pour pouvoir lancer V1 et V2 en même temps :
+#   frontend http://localhost:4201  |  API http://localhost:8081/api  |  PostgreSQL localhost:5441
+# Lancement : docker compose up --build
+name: projectflow-v1
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: projectflow_v1
+      POSTGRES_USER: projectflow
+      POSTGRES_PASSWORD: projectflow
+    ports:
+      - "5441:5432"
+    volumes:
+      - pgdata_v1:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U projectflow -d projectflow_v1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SERVER_PORT: "8080"       # port interne du conteneur (publié sur 8081)
+      DB_URL: jdbc:postgresql://db:5432/projectflow_v1
+      DB_USERNAME: projectflow
+      DB_PASSWORD: projectflow
+      CORS_ORIGINS: http://localhost:4201
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4201:80"
+    depends_on:
+      - backend
+
+  # Analyse SonarQube optionnelle : docker compose --profile quality up -d sonarqube
+  sonarqube:
+    image: sonarqube:community
+    profiles: ["quality"]
+    ports:
+      - "9001:9000"
+
+volumes:
+  pgdata_v1:

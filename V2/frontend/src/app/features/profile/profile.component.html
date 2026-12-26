@@ -1,0 +1,58 @@
+<app-page-header title="Mon profil" subtitle="Gérez vos informations personnelles et votre mot de passe." />
+
+@if (user(); as current) {
+  <div class="layout">
+    <section class="card identity">
+      <app-user-avatar [name]="current.fullName" [size]="72" />
+      <h2>{{ current.fullName }}</h2>
+      <p class="muted">{{ current.email }}</p>
+      <span class="chip role">{{ current.role }}</span>
+      <small class="muted">Membre depuis le {{ current.createdAt | date: 'dd/MM/yyyy' }}</small>
+    </section>
+
+    <div class="forms">
+      <form class="card" [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+        <h3>Informations</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Prénom</mat-label>
+            <input matInput formControlName="firstName" />
+            @if (profileForm.controls.firstName.hasError('required')) { <mat-error>Obligatoire</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Nom</mat-label>
+            <input matInput formControlName="lastName" />
+            @if (profileForm.controls.lastName.hasError('required')) { <mat-error>Obligatoire</mat-error> }
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Poste</mat-label>
+          <input matInput formControlName="jobTitle" />
+        </mat-form-field>
+        <button mat-flat-button type="submit" [disabled]="savingProfile()">Enregistrer</button>
+      </form>
+
+      <form class="card" [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+        <h3>Mot de passe</h3>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mot de passe actuel</mat-label>
+          <input matInput type="password" formControlName="currentPassword" autocomplete="current-password" />
+          @if (passwordForm.controls.currentPassword.hasError('required')) { <mat-error>Obligatoire</mat-error> }
+        </mat-form-field>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Nouveau mot de passe</mat-label>
+            <input matInput type="password" formControlName="newPassword" autocomplete="new-password" />
+            @if (passwordForm.controls.newPassword.invalid) { <mat-error>8 caractères, une lettre et un chiffre</mat-error> }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Confirmation</mat-label>
+            <input matInput type="password" formControlName="confirmPassword" autocomplete="new-password" />
+            @if (passwordForm.controls.confirmPassword.hasError('mismatch')) { <mat-error>Ne correspond pas</mat-error> }
+          </mat-form-field>
+        </div>
+        <button mat-stroked-button type="submit" [disabled]="savingPassword()">Changer le mot de passe</button>
+      </form>
+    </div>
+  </div>
+}

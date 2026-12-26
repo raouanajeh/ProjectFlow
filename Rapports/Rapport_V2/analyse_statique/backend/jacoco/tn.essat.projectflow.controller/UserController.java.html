@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.controller</a> &gt; <span class="el_source">UserController.java</span></div><h1>UserController.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.controller;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+import tn.essat.projectflow.dto.user.ChangePasswordRequest;
+import tn.essat.projectflow.dto.user.CreateUserRequest;
+import tn.essat.projectflow.dto.user.UpdateProfileRequest;
+import tn.essat.projectflow.dto.user.UpdateRoleRequest;
+import tn.essat.projectflow.dto.user.UpdateStatusRequest;
+import tn.essat.projectflow.dto.user.UserResponse;
+import tn.essat.projectflow.service.UserService;
+
+@RestController
+@RequestMapping(&quot;/api/users&quot;)
+@Tag(name = &quot;Utilisateurs et équipe&quot;)
+public class UserController {
+
+    private final UserService userService;
+
+<span class="fc" id="L34">    public UserController(UserService userService) {</span>
+<span class="fc" id="L35">        this.userService = userService;</span>
+<span class="fc" id="L36">    }</span>
+
+    @GetMapping
+    @Operation(summary = &quot;Lister les membres de l'équipe&quot;)
+    public List&lt;UserResponse&gt; list(@RequestParam(required = false) String search) {
+<span class="fc" id="L41">        return userService.listUsers(search);</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public UserResponse get(@PathVariable Long id) {
+<span class="nc" id="L46">        return userService.getUser(id);</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Créer un compte (administrateur)&quot;)
+    public UserResponse create(@Valid @RequestBody CreateUserRequest request) {
+<span class="fc" id="L54">        return userService.createUser(request);</span>
+    }
+
+    @PatchMapping(&quot;/{id}/role&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Changer le rôle d'un utilisateur (administrateur)&quot;)
+    public UserResponse updateRole(@PathVariable Long id, @Valid @RequestBody UpdateRoleRequest request) {
+<span class="fc" id="L61">        return userService.updateRole(id, request.role());</span>
+    }
+
+    @PatchMapping(&quot;/{id}/status&quot;)
+    @PreAuthorize(&quot;hasRole('ADMIN')&quot;)
+    @Operation(summary = &quot;Activer ou désactiver un compte (administrateur)&quot;)
+    public UserResponse updateStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) {
+<span class="fc" id="L68">        return userService.updateStatus(id, request.active());</span>
+    }
+
+    @GetMapping(&quot;/me&quot;)
+    public UserResponse me() {
+<span class="nc" id="L73">        return userService.getCurrentProfile();</span>
+    }
+
+    @PutMapping(&quot;/me&quot;)
+    @Operation(summary = &quot;Mettre à jour son profil&quot;)
+    public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest request) {
+<span class="fc" id="L79">        return userService.updateProfile(request);</span>
+    }
+
+    @PutMapping(&quot;/me/password&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = &quot;Changer son mot de passe&quot;)
+    public void changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+<span class="fc" id="L86">        userService.changePassword(request);</span>
+<span class="fc" id="L87">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

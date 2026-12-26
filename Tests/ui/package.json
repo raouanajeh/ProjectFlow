@@ -1,0 +1,6 @@
+{
+  "name": "projectflow-captures-ui",
+  "private": true,
+  "description": "Captures réelles et scénario CRUD d'interface de ProjectFlow (Chrome piloté par puppeteer-core)",
+  "dependencies": { "puppeteer-core": "^24.0.0" }
+}

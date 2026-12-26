@@ -1,0 +1,4 @@
+# Profil de développement : ajoute le jeu de données de démonstration.
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed

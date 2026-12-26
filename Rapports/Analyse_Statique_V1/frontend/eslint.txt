@@ -1,0 +1,26 @@
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/features/auth/register/register.component.ts
+  31:66  warning  No magic number: 60  no-magic-numbers
+  32:65  warning  No magic number: 60  no-magic-numbers
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/features/dashboard/dashboard.component.ts
+  97:3  warning  Method 'renderCharts' has too many lines (42). Maximum allowed is 40  max-lines-per-function
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/features/profile/profile.component.ts
+  34:90  warning  No magic number: 60  no-magic-numbers
+  35:88  warning  No magic number: 60  no-magic-numbers
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/features/projects/project-form-dialog/project-form-dialog.component.ts
+  35:83  warning  No magic number: 120   no-magic-numbers
+  36:75  warning  No magic number: 2000  no-magic-numbers
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts
+  59:19  warning  Class field initializer has a complexity of 16. Maximum allowed is 10  complexity
+  60:80  warning  No magic number: 150                                                   no-magic-numbers
+  61:70  warning  No magic number: 4000                                                  no-magic-numbers
+
+/home/assus/Téléchargements/ProjectFlow_Livrable/02_ProjectFlow_V1/frontend/src/app/shared/components/user-avatar.component.ts
+  20:25  warning  No magic number: 32  no-magic-numbers
+
+✖ 11 problems (0 errors, 11 warnings)
+

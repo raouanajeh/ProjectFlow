@@ -1,0 +1,1 @@
+requêtes=210 moyenne=14.7 ms médiane=14.0 ms p95=22.3 ms max=26.1 ms sous 2 s=100.0 %

@@ -1,0 +1,12 @@
+.auth-card { width: 100%; max-width: 420px; }
+h1 { margin: 0 0 4px; font-size: 1.75rem; letter-spacing: -0.02em; }
+.muted { margin: 0 0 24px; }
+form { display: flex; flex-direction: column; gap: 4px; }
+.submit { height: 46px; margin-top: 8px; }
+.submit mat-spinner { margin: 0 auto; }
+.switch { text-align: center; margin-top: 20px; color: var(--pf-text-muted); }
+.switch a { color: var(--pf-primary); font-weight: 600; text-decoration: none; }
+.form-error {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 16px;
+  border-radius: 10px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
+}

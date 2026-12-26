@@ -1,0 +1,805 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-23T10:57:56.183Z",
+    "formats": {
+      "typescript": {
+        "sources": {
+          "src/app/features/team/user-form-dialog/user-form-dialog.component.ts": {
+            "lines": 102,
+            "tokens": 629,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/team/team-list/team-list.component.ts": {
+            "lines": 119,
+            "tokens": 1323,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 75,
+            "percentage": 8.4,
+            "percentageTokens": 5.67,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/team/member-tasks-dialog/member-tasks-dialog.component.ts": {
+            "lines": 58,
+            "tokens": 378,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/tasks/task-list/task-list.component.ts": {
+            "lines": 133,
+            "tokens": 1503,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 244,
+            "percentage": 20.3,
+            "percentageTokens": 16.23,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts": {
+            "lines": 156,
+            "tokens": 1842,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 110,
+            "percentage": 5.13,
+            "percentageTokens": 5.97,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/tasks/task-filters/task-filters.component.ts": {
+            "lines": 89,
+            "tokens": 996,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/projects/project-list/project-list.component.ts": {
+            "lines": 94,
+            "tokens": 1009,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 75,
+            "percentage": 10.64,
+            "percentageTokens": 7.43,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/projects/project-form-dialog/project-form-dialog.component.ts": {
+            "lines": 67,
+            "tokens": 852,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 8,
+            "duplicatedTokens": 110,
+            "percentage": 11.94,
+            "percentageTokens": 12.91,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/projects/project-detail/project-detail.component.ts": {
+            "lines": 167,
+            "tokens": 1807,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/projects/add-member-dialog/add-member-dialog.component.ts": {
+            "lines": 88,
+            "tokens": 780,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/auth/register/register.component.ts": {
+            "lines": 56,
+            "tokens": 688,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 7,
+            "duplicatedTokens": 110,
+            "percentage": 12.5,
+            "percentageTokens": 15.99,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/auth/login/login.component.ts": {
+            "lines": 51,
+            "tokens": 563,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 7,
+            "duplicatedTokens": 110,
+            "percentage": 13.73,
+            "percentageTokens": 19.54,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/utils/validators.ts": {
+            "lines": 54,
+            "tokens": 647,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/utils/labels.ts": {
+            "lines": 42,
+            "tokens": 376,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/utils/constraints.ts": {
+            "lines": 15,
+            "tokens": 87,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/pipes/label.pipes.ts": {
+            "lines": 33,
+            "tokens": 314,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/components/user-avatar.component.ts": {
+            "lines": 36,
+            "tokens": 310,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/components/page-header.component.ts": {
+            "lines": 35,
+            "tokens": 100,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/components/loading-state.component.ts": {
+            "lines": 24,
+            "tokens": 103,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/components/empty-state.component.ts": {
+            "lines": 34,
+            "tokens": 135,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/shared/components/confirm-dialog.component.ts": {
+            "lines": 30,
+            "tokens": 159,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/layouts/main-layout/main-layout.component.ts": {
+            "lines": 107,
+            "tokens": 1208,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/layouts/auth-layout/auth-layout.component.ts": {
+            "lines": 13,
+            "tokens": 102,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/profile/profile.component.ts": {
+            "lines": 85,
+            "tokens": 946,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/kanban/kanban-board.component.ts": {
+            "lines": 121,
+            "tokens": 1533,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 27,
+            "duplicatedTokens": 244,
+            "percentage": 22.31,
+            "percentageTokens": 15.92,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/dashboard/dashboard.component.ts": {
+            "lines": 83,
+            "tokens": 895,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/features/dashboard/dashboard-charts.ts": {
+            "lines": 57,
+            "tokens": 573,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/user.service.ts": {
+            "lines": 46,
+            "tokens": 528,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/token-storage.service.ts": {
+            "lines": 48,
+            "tokens": 438,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/task.service.ts": {
+            "lines": 45,
+            "tokens": 605,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/project.service.ts": {
+            "lines": 50,
+            "tokens": 629,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/notify.service.ts": {
+            "lines": 43,
+            "tokens": 428,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/notification.service.ts": {
+            "lines": 35,
+            "tokens": 423,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/dashboard.service.ts": {
+            "lines": 14,
+            "tokens": 142,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/services/auth.service.ts": {
+            "lines": 67,
+            "tokens": 771,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/user.model.ts": {
+            "lines": 41,
+            "tokens": 265,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/task.model.ts": {
+            "lines": 45,
+            "tokens": 430,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/project.model.ts": {
+            "lines": 37,
+            "tokens": 266,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/notification.model.ts": {
+            "lines": 8,
+            "tokens": 62,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/dashboard.model.ts": {
+            "lines": 25,
+            "tokens": 189,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/auth.model.ts": {
+            "lines": 21,
+            "tokens": 126,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/models/api-error.model.ts": {
+            "lines": 8,
+            "tokens": 56,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/interceptors/error.interceptor.ts": {
+            "lines": 20,
+            "tokens": 222,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/interceptors/auth.interceptor.ts": {
+            "lines": 12,
+            "tokens": 148,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/guards/role.guard.ts": {
+            "lines": 14,
+            "tokens": 171,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/core/guards/auth.guard.ts": {
+            "lines": 18,
+            "tokens": 203,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/app.ts": {
+            "lines": 14,
+            "tokens": 104,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/app.routes.ts": {
+            "lines": 39,
+            "tokens": 632,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app/app.config.ts": {
+            "lines": 30,
+            "tokens": 274,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 2629,
+          "tokens": 26970,
+          "sources": 49,
+          "clones": 5,
+          "duplicatedLines": 52,
+          "duplicatedTokens": 539,
+          "percentage": 1.98,
+          "percentageTokens": 2,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 2629,
+      "tokens": 26970,
+      "sources": 49,
+      "clones": 5,
+      "duplicatedLines": 52,
+      "duplicatedTokens": 539,
+      "percentage": 1.98,
+      "percentageTokens": 2,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "), takeUntilDestroyed())\n      .subscribe(() => this.load());\n  }\n\n  ngOnInit(): void {\n    this.load();\n  }\n\n  load(): void {\n    this.loading.set(true);\n    this.error",
+      "tokens": 75,
+      "firstFile": {
+        "name": "src/app/features/projects/project-list/project-list.component.ts",
+        "start": 50,
+        "end": 60,
+        "startLoc": {
+          "line": 50,
+          "column": 68,
+          "position": 619
+        },
+        "endLoc": {
+          "line": 60,
+          "column": 15,
+          "position": 694
+        }
+      },
+      "secondFile": {
+        "name": "src/app/features/team/team-list/team-list.component.ts",
+        "start": 52,
+        "end": 62,
+        "startLoc": {
+          "line": 52,
+          "column": 44,
+          "position": 631
+        },
+        "endLoc": {
+          "line": 62,
+          "column": 21,
+          "position": 706
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 9,
+      "fragment": ";\nimport { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';\nimport { MatButtonModule } from '@angular/material/button';\nimport { MatDatepickerModule } from '@angular/material/datepicker';\nimport { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';\nimport { MatFormFieldModule } from '@angular/material/form-field';\nimport { MatInputModule } from '@angular/material/input';\nimport { MatSelectModule } from '@angular/material/select';\nimport { Project,",
+      "tokens": 110,
+      "firstFile": {
+        "name": "src/app/features/projects/project-form-dialog/project-form-dialog.component.ts",
+        "start": 1,
+        "end": 9,
+        "startLoc": {
+          "line": 1,
+          "column": 83,
+          "position": 20
+        },
+        "endLoc": {
+          "line": 9,
+          "column": 18,
+          "position": 130
+        }
+      },
+      "secondFile": {
+        "name": "src/app/features/tasks/task-form-dialog/task-form-dialog.component.ts",
+        "start": 2,
+        "end": 10,
+        "startLoc": {
+          "line": 2,
+          "column": 54,
+          "position": 39
+        },
+        "endLoc": {
+          "line": 10,
+          "column": 19,
+          "position": 150
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 8,
+      "fragment": "import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';\nimport { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';\nimport { MatButtonModule } from '@angular/material/button';\nimport { MatFormFieldModule } from '@angular/material/form-field';\nimport { MatIconModule } from '@angular/material/icon';\nimport { MatInputModule } from '@angular/material/input';\nimport { MatProgressSpinnerModule } from '@angular/material/progress-spinner';\nimport { ActivatedRoute",
+      "tokens": 110,
+      "firstFile": {
+        "name": "src/app/features/auth/login/login.component.ts",
+        "start": 1,
+        "end": 8,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 8,
+          "column": 24,
+          "position": 110
+        }
+      },
+      "secondFile": {
+        "name": "src/app/features/auth/register/register.component.ts",
+        "start": 1,
+        "end": 8,
+        "startLoc": {
+          "line": 1,
+          "column": 1,
+          "position": 0
+        },
+        "endLoc": {
+          "line": 8,
+          "column": 16,
+          "position": 110
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 15,
+      "fragment": ";\n  private filter: TaskFilter = {};\n\n  initialProjectId(): number | null {\n    const value = this.projectId();\n    return value ? Number(value) : null;\n  }\n\n  ngOnInit(): void {\n    this.filter = { projectId: this.initialProjectId() };\n    this.load();\n  }\n\n  onFilterChange(filter: TaskFilter): void {\n    this.filter = {",
+      "tokens": 130,
+      "firstFile": {
+        "name": "src/app/features/kanban/kanban-board.component.ts",
+        "start": 52,
+        "end": 66,
+        "startLoc": {
+          "line": 52,
+          "column": 4,
+          "position": 706
+        },
+        "endLoc": {
+          "line": 66,
+          "column": 20,
+          "position": 836
+        }
+      },
+      "secondFile": {
+        "name": "src/app/features/tasks/task-list/task-list.component.ts",
+        "start": 46,
+        "end": 60,
+        "startLoc": {
+          "line": 46,
+          "column": 36,
+          "position": 572
+        },
+        "endLoc": {
+          "line": 60,
+          "column": 25,
+          "position": 702
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 14,
+      "fragment": ");\n  }\n\n  create(): void {\n    this.dialog.open(TaskFormDialogComponent, { data: { projectId: this.filter.projectId }, width: '640px' })\n      .afterClosed().subscribe((task?: Task) => {\n        if (task) {\n          this.notify.success('Tâche créée');\n          this.load();\n        }\n      });\n  }\n\n}",
+      "tokens": 114,
+      "firstFile": {
+        "name": "src/app/features/kanban/kanban-board.component.ts",
+        "start": 108,
+        "end": 121,
+        "startLoc": {
+          "line": 108,
+          "column": 85,
+          "position": 1419
+        },
+        "endLoc": {
+          "line": 121,
+          "column": 2,
+          "position": 1533
+        }
+      },
+      "secondFile": {
+        "name": "src/app/features/tasks/task-list/task-list.component.ts",
+        "start": 76,
+        "end": 89,
+        "startLoc": {
+          "line": 76,
+          "column": 6,
+          "position": 849
+        },
+        "endLoc": {
+          "line": 89,
+          "column": 7,
+          "position": 964
+        }
+      }
+    }
+  ]
+}

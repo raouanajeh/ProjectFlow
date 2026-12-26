@@ -1,0 +1,66 @@
+<app-page-header title="Projets" subtitle="Tous les projets auxquels vous participez.">
+  @if (auth.canManageProjects()) {
+    <button mat-flat-button (click)="openCreate()"><mat-icon>add</mat-icon> Nouveau projet</button>
+  }
+</app-page-header>
+
+<div class="toolbar">
+  <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Rechercher un projet</mat-label>
+    <input matInput [formControl]="searchControl" />
+  </mat-form-field>
+  <mat-button-toggle-group [value]="statusFilter()" (change)="setStatus($event.value)" aria-label="Filtrer par statut">
+    <mat-button-toggle value="">Tous</mat-button-toggle>
+    <mat-button-toggle value="ACTIVE">Actifs</mat-button-toggle>
+    <mat-button-toggle value="ON_HOLD">En pause</mat-button-toggle>
+    <mat-button-toggle value="COMPLETED">Terminés</mat-button-toggle>
+    <mat-button-toggle value="ARCHIVED">Archivés</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>
+
+@if (loading()) {
+  <app-loading-state label="Chargement des projets…" />
+} @else if (error()) {
+  <app-empty-state icon="cloud_off" title="Erreur" [message]="error()!">
+    <button mat-stroked-button (click)="load()">Réessayer</button>
+  </app-empty-state>
+} @else {
+  <div class="grid-cards">
+    @for (project of projects(); track project.id) {
+      <article class="project card" tabindex="0" role="link" (click)="open(project)" (keydown.enter)="open(project)">
+        <div class="head">
+          <span class="chip" [class]="'chip p-' + project.status.toLowerCase()">{{ project.status | projectStatusLabel }}</span>
+          @if (project.overdue) { <span class="chip overdue">En retard</span> }
+        </div>
+        <h3>{{ project.name }}</h3>
+        <p class="desc">{{ project.description || 'Aucune description' }}</p>
+        <div class="progress-line">
+          <div class="progress-track"><div class="progress-fill" [style.width.%]="project.progress"></div></div>
+          <span>{{ project.progress }}%</span>
+        </div>
+        <div class="meta">
+          <span><mat-icon>checklist</mat-icon>{{ project.completedTaskCount }}/{{ project.taskCount }} tâches</span>
+          <span><mat-icon>event</mat-icon>{{ project.deadline | date: 'dd/MM/yyyy' }}</span>
+        </div>
+        <div class="footer">
+          <div class="avatars">
+            <app-user-avatar [name]="project.owner.fullName" [size]="28" />
+            @for (member of project.members.slice(0, 4); track member.userId) {
+              <app-user-avatar [name]="member.fullName" [size]="28" />
+            }
+            @if (project.members.length > 4) { <span class="more">+{{ project.members.length - 4 }}</span> }
+          </div>
+          <small class="muted">{{ project.owner.fullName }}</small>
+        </div>
+      </article>
+    } @empty {
+      <app-empty-state icon="folder_off" title="Aucun projet"
+        message="Aucun projet ne correspond à vos critères.">
+        @if (auth.canManageProjects()) {
+          <button mat-flat-button (click)="openCreate()">Créer un projet</button>
+        }
+      </app-empty-state>
+    }
+  </div>
+}

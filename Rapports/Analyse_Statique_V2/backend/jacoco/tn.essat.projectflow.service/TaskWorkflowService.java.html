@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskWorkflowService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskWorkflowService.java</span></div><h1>TaskWorkflowService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.exception.BusinessRuleException;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.mapper.TaskMapper;
+import tn.essat.projectflow.repository.TaskRepository;
+import tn.essat.projectflow.security.ProjectAccessPolicy;
+
+/** Cycle de vie d'une tâche : affectation à un membre et changement de statut. */
+@Service
+@Transactional
+public class TaskWorkflowService {
+
+    private final TaskRepository taskRepository;
+    private final ProjectAccessPolicy accessPolicy;
+    private final AssigneeResolver assigneeResolver;
+    private final TaskEventPublisher events;
+    private final TaskMapper taskMapper;
+
+    public TaskWorkflowService(TaskRepository taskRepository, ProjectAccessPolicy accessPolicy,
+<span class="fc" id="L27">                               AssigneeResolver assigneeResolver, TaskEventPublisher events, TaskMapper taskMapper) {</span>
+<span class="fc" id="L28">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L29">        this.accessPolicy = accessPolicy;</span>
+<span class="fc" id="L30">        this.assigneeResolver = assigneeResolver;</span>
+<span class="fc" id="L31">        this.events = events;</span>
+<span class="fc" id="L32">        this.taskMapper = taskMapper;</span>
+<span class="fc" id="L33">    }</span>
+
+    /** Affecte la tâche à un membre du projet, ou retire l'affectation si assigneeId est null. */
+    public TaskResponse assign(Long id, Long assigneeId) {
+<span class="fc" id="L37">        Task task = findTask(id);</span>
+<span class="fc" id="L38">        User actor = accessPolicy.currentUser();</span>
+<span class="fc" id="L39">        accessPolicy.requireManage(actor, task.getProject(), &quot;Vous ne pouvez pas affecter cette tâche&quot;);</span>
+<span class="fc" id="L40">        task.setAssignee(assigneeResolver.resolve(task.getProject(), assigneeId));</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (task.getAssignee() == null) {</span>
+<span class="fc" id="L42">            events.unassigned(task, actor);</span>
+        } else {
+<span class="fc" id="L44">            events.assigned(task, actor);</span>
+        }
+<span class="fc" id="L46">        return taskMapper.toResponse(task);</span>
+    }
+
+    public TaskResponse changeStatus(Long id, TaskStatus newStatus) {
+<span class="fc" id="L50">        Task task = findTask(id);</span>
+<span class="fc" id="L51">        User actor = accessPolicy.currentUser();</span>
+<span class="fc" id="L52">        accessPolicy.requireStatusParticipant(actor, task);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (task.getProject().isArchived()) {</span>
+<span class="fc" id="L54">            throw new BusinessRuleException(&quot;Le projet est archivé&quot;);</span>
+        }
+<span class="fc" id="L56">        TaskStatus previous = task.getStatus();</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (previous == newStatus) {</span>
+<span class="fc" id="L58">            return taskMapper.toResponse(task);</span>
+        }
+<span class="fc" id="L60">        accessPolicy.requireApproval(actor, task, newStatus);</span>
+<span class="fc" id="L61">        task.changeStatus(newStatus);</span>
+<span class="fc" id="L62">        events.statusChanged(task, previous, actor, accessPolicy.canManage(actor, task.getProject()));</span>
+<span class="fc" id="L63">        return taskMapper.toResponse(task);</span>
+    }
+
+    private Task findTask(Long id) {
+<span class="pc" id="L67">        return taskRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Tâche&quot;, id));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

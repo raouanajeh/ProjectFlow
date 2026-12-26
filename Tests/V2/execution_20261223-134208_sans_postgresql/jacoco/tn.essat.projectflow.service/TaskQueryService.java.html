@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskQueryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">TaskQueryService.java</span></div><h1>TaskQueryService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.dto.task.TaskFilter;
+import tn.essat.projectflow.dto.task.TaskResponse;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.Task;
+import tn.essat.projectflow.exception.ResourceNotFoundException;
+import tn.essat.projectflow.mapper.TaskMapper;
+import tn.essat.projectflow.repository.TaskRepository;
+import tn.essat.projectflow.repository.spec.TaskSpecifications;
+import tn.essat.projectflow.security.ProjectAccessPolicy;
+
+/** Consultation et recherche des tâches (lecture seule). */
+@Service
+@Transactional(readOnly = true)
+public class TaskQueryService {
+
+    /** Les plus prioritaires d'abord, puis par échéance (les tâches sans échéance en dernier). */
+<span class="fc" id="L25">    static final Comparator&lt;Task&gt; DISPLAY_ORDER =</span>
+<span class="fc" id="L26">            Comparator.comparingInt((Task task) -&gt; task.getPriority().weight()).reversed()</span>
+<span class="fc" id="L27">                    .thenComparing(Task::getDueDate, Comparator.nullsLast(Comparator.naturalOrder()));</span>
+
+    private final TaskRepository taskRepository;
+    private final ProjectAccessPolicy accessPolicy;
+    private final TaskMapper taskMapper;
+    private final Clock clock;
+
+    public TaskQueryService(TaskRepository taskRepository, ProjectAccessPolicy accessPolicy, TaskMapper taskMapper,
+<span class="fc" id="L35">                            Clock clock) {</span>
+<span class="fc" id="L36">        this.taskRepository = taskRepository;</span>
+<span class="fc" id="L37">        this.accessPolicy = accessPolicy;</span>
+<span class="fc" id="L38">        this.taskMapper = taskMapper;</span>
+<span class="fc" id="L39">        this.clock = clock;</span>
+<span class="fc" id="L40">    }</span>
+
+    public List&lt;TaskResponse&gt; search(TaskFilter filter) {
+<span class="fc" id="L43">        List&lt;Long&gt; projectIds = accessPolicy.visibleProjects(accessPolicy.currentUser()).stream()</span>
+<span class="fc" id="L44">                .map(Project::getId)</span>
+<span class="fc" id="L45">                .toList();</span>
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (projectIds.isEmpty()) {</span>
+<span class="fc" id="L47">            return List.of();</span>
+        }
+<span class="fc" id="L49">        return taskRepository.findAll(TaskSpecifications.matching(filter, projectIds, LocalDate.now(clock)))</span>
+<span class="fc" id="L50">                .stream()</span>
+<span class="fc" id="L51">                .sorted(DISPLAY_ORDER)</span>
+<span class="fc" id="L52">                .map(taskMapper::toResponse)</span>
+<span class="fc" id="L53">                .toList();</span>
+    }
+
+    public TaskResponse getTask(Long id) {
+<span class="fc" id="L57">        Task task = taskRepository.findById(id).orElseThrow(() -&gt; new ResourceNotFoundException(&quot;Tâche&quot;, id));</span>
+<span class="fc" id="L58">        accessPolicy.requireView(accessPolicy.currentUser(), task.getProject(), &quot;Vous n'avez pas accès à cette tâche&quot;);</span>
+<span class="fc" id="L59">        return taskMapper.toResponse(task);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

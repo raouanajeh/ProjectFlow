@@ -1,0 +1,16 @@
+.auth-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.brand-panel {
+  display: flex; flex-direction: column; justify-content: space-between; padding: 40px 48px;
+  color: #e7e8f5; background: radial-gradient(circle at 20% 20%, #3b3ba8 0%, #1b1c3a 55%, #11121f 100%);
+}
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; }
+.pitch h2 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; color: #fff; }
+.pitch p { color: #b8bbd6; max-width: 420px; }
+.pitch ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.pitch li { display: flex; align-items: center; gap: 10px; }
+small { color: #8c8fb0; }
+.form-panel { display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .brand-panel { display: none; }
+}

@@ -1,0 +1,1 @@
+(ESLint n'a signalé aucun problème : la commande n'a rien affiché. Détail au format JSON : eslint.json)

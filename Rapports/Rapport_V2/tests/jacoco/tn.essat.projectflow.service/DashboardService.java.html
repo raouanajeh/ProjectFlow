@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DashboardService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.service</a> &gt; <span class="el_source">DashboardService.java</span></div><h1>DashboardService.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.service;
+
+import java.util.List;
+import java.util.Map;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import tn.essat.projectflow.common.Percentages;
+import tn.essat.projectflow.config.DashboardProperties;
+import tn.essat.projectflow.dto.dashboard.ActivityResponse;
+import tn.essat.projectflow.dto.dashboard.DashboardResponse;
+import tn.essat.projectflow.entity.Project;
+import tn.essat.projectflow.entity.ProjectStatus;
+import tn.essat.projectflow.entity.Role;
+import tn.essat.projectflow.entity.TaskStatus;
+import tn.essat.projectflow.entity.User;
+import tn.essat.projectflow.mapper.ActivityMapper;
+import tn.essat.projectflow.repository.ActivityRepository;
+import tn.essat.projectflow.security.ProjectAccessPolicy;
+
+/** Assemble les indicateurs du tableau de bord de l'utilisateur connecté. */
+@Service
+@Transactional(readOnly = true)
+public class DashboardService {
+
+    private final ProjectAccessPolicy accessPolicy;
+    private final TaskStatisticsService statistics;
+    private final ActivityRepository activityRepository;
+    private final ActivityMapper activityMapper;
+    private final DashboardProperties properties;
+
+    public DashboardService(ProjectAccessPolicy accessPolicy, TaskStatisticsService statistics,
+                            ActivityRepository activityRepository, ActivityMapper activityMapper,
+<span class="fc" id="L34">                            DashboardProperties properties) {</span>
+<span class="fc" id="L35">        this.accessPolicy = accessPolicy;</span>
+<span class="fc" id="L36">        this.statistics = statistics;</span>
+<span class="fc" id="L37">        this.activityRepository = activityRepository;</span>
+<span class="fc" id="L38">        this.activityMapper = activityMapper;</span>
+<span class="fc" id="L39">        this.properties = properties;</span>
+<span class="fc" id="L40">    }</span>
+
+    public DashboardResponse getDashboard() {
+<span class="fc" id="L43">        User user = accessPolicy.currentUser();</span>
+<span class="fc" id="L44">        List&lt;Project&gt; visible = accessPolicy.visibleProjects(user);</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">        List&lt;Project&gt; current = visible.stream().filter(project -&gt; !project.isArchived()).toList();</span>
+<span class="fc" id="L46">        List&lt;Long&gt; ids = current.stream().map(Project::getId).toList();</span>
+<span class="pc bpc" id="L47" title="1 of 2 branches missed.">        long activeProjects = current.stream().filter(project -&gt; project.getStatus() == ProjectStatus.ACTIVE).count();</span>
+<span class="fc" id="L48">        Map&lt;TaskStatus, Long&gt; byStatus = statistics.countByStatus(ids);</span>
+<span class="fc" id="L49">        long total = byStatus.values().stream().mapToLong(Long::longValue).sum();</span>
+<span class="fc" id="L50">        long completed = byStatus.get(TaskStatus.DONE);</span>
+<span class="fc" id="L51">        return new DashboardResponse(current.size(), activeProjects, total, completed,</span>
+<span class="fc" id="L52">                statistics.countOverdue(ids), Percentages.of(completed, total),</span>
+<span class="fc" id="L53">                statistics.countOpenAssignedTo(ids, user.getId()), byStatus, statistics.countByPriority(ids),</span>
+<span class="fc" id="L54">                recentActivities(user, visible), statistics.upcomingDeadlines(ids));</span>
+    }
+
+    /** Toutes les activités pour l'administrateur, sinon celles de ses projets (archivés compris). */
+    private List&lt;ActivityResponse&gt; recentActivities(User user, List&lt;Project&gt; visible) {
+<span class="fc" id="L59">        PageRequest page = PageRequest.of(0, properties.recentActivityLimit());</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        if (user.hasRole(Role.ADMIN)) {</span>
+<span class="nc" id="L61">            return activityRepository.findRecent(page).stream().map(activityMapper::toResponse).toList();</span>
+        }
+<span class="fc" id="L63">        List&lt;Long&gt; ids = visible.stream().map(Project::getId).toList();</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">        if (ids.isEmpty()) {</span>
+<span class="fc" id="L65">            return List.of();</span>
+        }
+<span class="fc" id="L67">        return activityRepository.findRecentForProjects(ids, page).stream().map(activityMapper::toResponse).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>{{ project ? 'Modifier le projet' : 'Nouveau projet' }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    @if (errorMessage()) {
+      <p class="overdue" role="alert">{{ errorMessage() }}</p>
+    }
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nom du projet</mat-label>
+      <input matInput formControlName="name" />
+      @if (form.controls.name.hasError('required')) { <mat-error>Le nom est obligatoire</mat-error> }
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput rows="3" formControlName="description"></textarea>
+    </mat-form-field>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Date de début</mat-label>
+        <input matInput [matDatepicker]="startPicker" formControlName="startDate" />
+        <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+        <mat-datepicker #startPicker />
+        @if (form.controls.startDate.hasError('required')) { <mat-error>Date obligatoire</mat-error> }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Date limite</mat-label>
+        <input matInput [matDatepicker]="deadlinePicker" formControlName="deadline" />
+        <mat-datepicker-toggle matIconSuffix [for]="deadlinePicker" />
+        <mat-datepicker #deadlinePicker />
+        @if (form.controls.deadline.hasError('required')) { <mat-error>Date obligatoire</mat-error> }
+      </mat-form-field>
+    </div>
+    @if (form.hasError('dateRange')) {
+      <p class="overdue">La date limite doit être postérieure à la date de début.</p>
+    }
+    @if (project) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Statut</mat-label>
+        <mat-select formControlName="status">
+          @for (status of statuses; track status.value) {
+            <mat-option [value]="status.value">{{ status.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Annuler</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">Enregistrer</button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProjectMember.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProjectFlow Backend</a> &gt; <a href="index.source.html" class="el_package">tn.essat.projectflow.entity</a> &gt; <span class="el_source">ProjectMember.java</span></div><h1>ProjectMember.java</h1><pre class="source lang-java linenums">package tn.essat.projectflow.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import java.time.LocalDateTime;
+
+/**
+ * Entité d'association entre un projet et un utilisateur membre.
+ */
+@Entity
+@Table(name = &quot;project_members&quot;,
+        uniqueConstraints = @UniqueConstraint(name = &quot;uk_members_project_user&quot;, columnNames = {&quot;project_id&quot;, &quot;user_id&quot;}))
+public class ProjectMember {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;project_id&quot;, nullable = false)
+    private Project project;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = &quot;user_id&quot;, nullable = false)
+    private User user;
+
+    @Column(name = &quot;joined_at&quot;, nullable = false, updatable = false)
+    private LocalDateTime joinedAt;
+
+<span class="fc" id="L39">    public ProjectMember() {</span>
+        // requis par JPA
+<span class="fc" id="L41">    }</span>
+
+<span class="fc" id="L43">    public ProjectMember(Project project, User user) {</span>
+<span class="fc" id="L44">        this.project = project;</span>
+<span class="fc" id="L45">        this.user = user;</span>
+<span class="fc" id="L46">    }</span>
+
+    @PrePersist
+    void onCreate() {
+<span class="fc" id="L50">        joinedAt = LocalDateTime.now();</span>
+<span class="fc" id="L51">    }</span>
+
+<span class="nc" id="L53">    public Long getId() { return id; }</span>
+<span class="nc" id="L54">    public Project getProject() { return project; }</span>
+<span class="fc" id="L55">    public void setProject(Project project) { this.project = project; }</span>
+<span class="fc" id="L56">    public User getUser() { return user; }</span>
+<span class="nc" id="L57">    public void setUser(User user) { this.user = user; }</span>
+<span class="fc" id="L58">    public LocalDateTime getJoinedAt() { return joinedAt; }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>

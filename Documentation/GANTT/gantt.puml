@@ -1,0 +1,40 @@
+@startgantt gantt-mvp
+' Généré par scripts/pert.py : ordonnancement au plus tôt
+printscale daily
+scale 2
+[A - Finaliser besoins & contrat d'API (OpenAPI)] as [A] lasts 2 days
+[B - Conception de la base de données (Flyway)] as [B] lasts 2 days
+[C - Conception des interfaces UI (maquettes, thème)] as [C] lasts 3 days
+[D - Sécurité : authentification JWT et rôles (US-01)] as [D] lasts 3 days
+[E - API Projets et membres (US-02)] as [E] lasts 3 days
+[F - API Tâches : affectation, statuts, notifications (US-03, US-04)] as [F] lasts 5 days
+[G - Frontend : socle, connexion, navigation] as [G] lasts 3 days
+[H - Frontend : projets, tâches et Kanban] as [H] lasts 4 days
+[I - Intégration Frontend / Backend] as [I] lasts 2 days
+[J - Tests automatisés et corrections] as [J] lasts 3 days
+[B] starts at [A]'s end
+[C] starts at [A]'s end
+[D] starts at [B]'s end
+[E] starts at [B]'s end
+[F] starts at [E]'s end
+[G] starts at [C]'s end
+[G] starts at [D]'s end
+[H] starts at [F]'s end
+[H] starts at [G]'s end
+[I] starts at [H]'s end
+[J] starts at [I]'s end
+[A] is colored in #fca5a5
+[B] is colored in #fca5a5
+[E] is colored in #fca5a5
+[F] is colored in #fca5a5
+[H] is colored in #fca5a5
+[I] is colored in #fca5a5
+[J] is colored in #fca5a5
+[J1 - Conception validée] happens at [B]'s end
+[J1 - Conception validée] happens at [C]'s end
+[J2 - API MVP prête] happens at [F]'s end
+[J3 - MVP livré (Sprint 1)] happens at [J]'s end
+legend
+Rouge : tâches critiques (marge totale nulle)
+endlegend
+@endgantt

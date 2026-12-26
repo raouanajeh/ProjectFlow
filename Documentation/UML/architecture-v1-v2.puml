@@ -1,0 +1,69 @@
+@startuml architecture-v1-v2
+' Comparaison de la couche service des tâches : v1 (God Class) / v2 (responsabilités séparées)
+skinparam classAttributeIconSize 0
+hide empty members
+package "Version v1 - avant refactoring" as V1 {
+  class TaskService_v1 as "TaskService" <<God Class>> {
+    + searchTasks(search, status, priority, projectId, assigneeId, dueFrom, dueTo, overdue)
+    + createTask(title, description, priority, status, dueDate, projectId, assigneeId)
+    + updateTask(id, title, description, priority, status, dueDate, assigneeId)
+    + assignTask(id, assigneeId)
+    + changeStatus(id, status)
+    + deleteTask(id)
+    - canView() / canManage()  // copiés dans ProjectService
+    - priorityWeight()  // switch
+    - toResponse()  // copié dans DashboardService
+  }
+  class ActivityLogger_v1 as "ActivityLogger"
+  TaskService_v1 ..> ActivityLogger_v1 : new ActivityLogger(...)
+  TaskService_v1 ..> "NotificationRepository" : crée les Notification
+}
+package "Version v2 - après refactoring" as V2 {
+  class TaskQueryService {
+    + search(TaskFilter)
+    + getTask(id)
+  }
+  class TaskCommandService {
+    + create(TaskRequest)
+    + update(id, TaskRequest)
+    + delete(id)
+  }
+  class TaskWorkflowService {
+    + assign(id, assigneeId)
+    + changeStatus(id, TaskStatus)
+  }
+  class ProjectAccessPolicy {
+    + canView() / canManage()
+    + loadManageable() / requireApproval()
+  }
+  class AssigneeResolver {
+    + resolve(project, assigneeId)
+  }
+  class TaskEventPublisher
+  interface NotificationPublisher {
+    + publish(recipient, type, message, taskId)
+  }
+  interface ActivityRecorder {
+    + record(type, description, actor, project)
+  }
+  class DatabaseNotificationPublisher
+  class DatabaseActivityRecorder
+  class TaskSpecifications <<JPA Specification>>
+  class TaskMapper
+  TaskQueryService --> ProjectAccessPolicy
+  TaskQueryService --> TaskSpecifications
+  TaskQueryService --> TaskMapper
+  TaskCommandService --> ProjectAccessPolicy
+  TaskCommandService --> AssigneeResolver
+  TaskCommandService --> TaskEventPublisher
+  TaskCommandService --> TaskMapper
+  TaskWorkflowService --> ProjectAccessPolicy
+  TaskWorkflowService --> AssigneeResolver
+  TaskWorkflowService --> TaskEventPublisher
+  TaskWorkflowService --> TaskMapper
+  TaskEventPublisher --> NotificationPublisher
+  TaskEventPublisher --> ActivityRecorder
+  NotificationPublisher <|.. DatabaseNotificationPublisher
+  ActivityRecorder <|.. DatabaseActivityRecorder
+}
+@enduml

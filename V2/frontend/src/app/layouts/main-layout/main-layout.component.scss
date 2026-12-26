@@ -1,0 +1,35 @@
+.shell { height: 100vh; background: var(--pf-bg); }
+.sidebar {
+  width: 248px; background: var(--pf-sidebar); color: var(--pf-sidebar-text); border-right: none;
+  display: flex; flex-direction: column;
+  --mat-sidenav-container-shape: 0;
+}
+.sidebar ::ng-deep .mat-drawer-inner-container { display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 8px; padding: 22px 20px; color: #fff; font-weight: 700; font-size: 1.15rem; }
+.brand mat-icon { color: #a5b4fc; }
+nav { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; flex: 1; }
+.nav-link {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+  color: var(--pf-sidebar-text); text-decoration: none; font-weight: 500; transition: background 0.15s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.nav-link.active { background: rgba(129, 140, 248, 0.18); color: #fff; }
+.nav-link.active mat-icon { color: #a5b4fc; }
+.sidebar-footer { padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.profile-link { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; color: inherit; text-decoration: none; }
+.profile-link:hover { background: rgba(255, 255, 255, 0.06); }
+.profile-text { display: flex; flex-direction: column; overflow: hidden; }
+.profile-text strong { color: #fff; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-text small { font-size: 0.75rem; }
+.topbar {
+  position: sticky; top: 0; z-index: 2; background: rgba(246, 247, 251, 0.85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pf-border); height: 60px;
+}
+.content { padding: 28px 32px 48px; max-width: 1400px; margin: 0 auto; }
+.notif-header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 8px 16px; gap: 12px; }
+.notif-item { height: auto !important; min-height: 56px; padding-top: 8px; padding-bottom: 8px; white-space: normal; }
+.notif-item.unread { background: var(--pf-primary-soft); }
+.notif-message { display: block; line-height: 1.35; }
+.notif-item small { color: var(--pf-text-muted); }
+.notif-empty { padding: 16px; margin: 0; color: var(--pf-text-muted); }
+@media (max-width: 600px) { .content { padding: 16px 12px 32px; } }
